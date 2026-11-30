@@ -1,12 +1,12 @@
 <script>
   // The process page as a route sheet for a ride: the nine stages drawn as a route from the start
   // flag to the finish flag, split into three legs; the key numbers on instrument drums; the
-  // detailed road with the tachometer; the workshop photos as a photographer's contact sheet
-  // with a grease-pencil mark; the clips on film; the result and the questions.
+  // detailed road with the tachometer; an inspection of a finished build with a lamp in a
+  // dark box; the clips on film; the result and the questions.
   import { base } from '$app/paths'
   import ProcessRoad from '$lib/site/ProcessRoad.svelte'
   import ProjectCard from '$lib/site/ProjectCard.svelte'
-  import Photo from '$lib/site/Photo.svelte'
+  import InspectionLamp from '$lib/site/InspectionLamp.svelte'
   import Odometer from '$lib/site/Odometer.svelte'
   import Faq from '$lib/site/Faq.svelte'
   import VideoReel from '$lib/site/VideoReel.svelte'
@@ -22,7 +22,6 @@
     { name: 'Постройка и после', from: 6, to: 8 },
   ]
   const hex = '5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96'
-  const sheet = ['/images/photos/home/16', '/images/photos/home/11', '/images/photos/48nardogray/04', '/images/photos/rocket/03', '/images/photos/tg-453/02', '/images/photos/tg-384/02']
 </script>
 
 <svelte:head>
@@ -78,26 +77,10 @@
   <div class="wrap"><ProcessRoad /></div>
 </section>
 
-<!-- A photographer's contact sheet from the workshop, one frame marked with a grease pencil. -->
 <section class="section">
   <div class="wrap">
-    <h2 class="h2 head">Из мастерской</h2>
-    <div class="contact-sheet">
-      <span class="sheet-label" aria-hidden="true">BROBOBBER · WORKSHOP · ROLL 07</span>
-      <ul>
-        {#each sheet as photo, i}
-          <li class:marked={i === 0}>
-            <span class="frame"><Photo base={photo} alt="Работа в мастерской Brobobber" sizes="(max-width: 700px) 46vw, 30vw" cover /></span>
-            <span class="frame-no" aria-hidden="true">{i + 12}<i>▸</i>{i + 12}A</span>
-            {#if i === 0}
-              <svg class="pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M50 4 C 82 2, 98 22, 96 52 C 94 82, 72 98, 46 96 C 18 94, 2 74, 4 46 C 6 22, 24 6, 56 7" />
-              </svg>
-            {/if}
-          </li>
-        {/each}
-      </ul>
-    </div>
+    <h2 class="h2 head">Осмотр с лампой</h2>
+    <InspectionLamp />
     <h3 class="h3 reel-title">Как это выглядит в работе</h3>
     <VideoReel />
   </div>
@@ -155,19 +138,6 @@
   .gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
   .gauges > :global(*) { padding: 20px 22px; background: #0e0e0e; border: 1px solid var(--rule); border-radius: 3px; }
 
-  /* Contact sheet */
-  .contact-sheet { position: relative; padding: 38px clamp(14px, 2vw, 26px) 26px; background: #ebe8e1; border-radius: 3px; box-shadow: 0 30px 50px -30px #000; }
-  .sheet-label { position: absolute; left: clamp(14px, 2vw, 26px); top: 12px; font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 11px; letter-spacing: .2em; color: #141414; }
-  .contact-sheet ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; padding: 12px; background: #0b0b0b; border-radius: 2px; }
-  .contact-sheet li { position: relative; display: grid; gap: 6px; }
-  .frame { display: block; aspect-ratio: 3 / 2; overflow: hidden; }
-  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .frame-no { display: flex; gap: 8px; font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 10px; letter-spacing: .16em; color: #d23f2ab3; }
-  .frame-no i { font-style: normal; color: #ebebea80; }
-  /* The grease-pencil circle around the pick of the roll. */
-  .pencil { position: absolute; left: -4%; top: -6%; width: 108%; height: 104%; overflow: visible; pointer-events: none; }
-  .pencil path { fill: none; stroke: var(--signal); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .9; }
-
   @media (max-width: 1000px) {
     .intro { grid-template-columns: 1fr; }
     .route { grid-template-columns: 1fr; gap: 26px; }
@@ -176,7 +146,6 @@
   }
   @media (max-width: 700px) {
     .gauges { grid-template-columns: 1fr; }
-    .contact-sheet ul { grid-template-columns: 1fr 1fr; }
     .two { grid-template-columns: 1fr; }
   }
 </style>
