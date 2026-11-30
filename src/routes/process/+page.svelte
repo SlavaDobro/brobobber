@@ -1,12 +1,12 @@
 <script>
   // The process page as a route sheet for a ride: the nine stages drawn as a route from the start
   // flag to the finish flag, split into three legs; the key numbers on instrument drums; the
-  // detailed road with the tachometer; an inspection of a finished build with a lamp in a
-  // dark box; the clips on film; the result and the questions.
+  // detailed road with the tachometer; a drawing that turns into the finished bike under one
+  // drag; the clips on film; the result and the questions.
   import { base } from '$app/paths'
   import ProcessRoad from '$lib/site/ProcessRoad.svelte'
   import ProjectCard from '$lib/site/ProjectCard.svelte'
-  import InspectionLamp from '$lib/site/InspectionLamp.svelte'
+  import IdeaSlider from '$lib/site/IdeaSlider.svelte'
   import Odometer from '$lib/site/Odometer.svelte'
   import Faq from '$lib/site/Faq.svelte'
   import VideoReel from '$lib/site/VideoReel.svelte'
@@ -79,8 +79,8 @@
 
 <section class="section">
   <div class="wrap">
-    <h2 class="h2 head">Осмотр с лампой</h2>
-    <InspectionLamp />
+    <h2 class="h2 head">Было идеей — стало мотоциклом</h2>
+    <IdeaSlider />
     <h3 class="h3 reel-title">Как это выглядит в работе</h3>
     <VideoReel />
   </div>
