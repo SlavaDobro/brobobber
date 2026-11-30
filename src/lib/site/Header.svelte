@@ -5,14 +5,14 @@
   // otherwise become their containing block and squash them.
   import { base } from '$app/paths'
   import { page } from '$app/state'
-  import { Menu, X, ChevronDown, Phone, LayoutGrid, Wrench, Send, Clock, MapPin as Pin, House, Users, Motorbike, Tag, Route, MapPin, SlidersHorizontal } from '@lucide/svelte'
+  import { Menu, X, ChevronDown, Phone, LayoutGrid, Wrench, Send, Clock, MapPin as Pin, House, Users, Motorbike, Tag, Route, MapPin } from '@lucide/svelte'
   import Logo from './Logo.svelte'
   import { nav, services, styles, contacts, mapLinks } from './data.js'
 
   /** Phone menu: each section gets its own icon inside the hex nut from the logo. */
   /** @type {Record<string, typeof House>} */
-  const sheetIcons = { '/': House, '/o-nas': Users, '/uslugi': Wrench, '/motocikly': Motorbike, '/proekty': LayoutGrid, '/v-nalichii': Tag, '/process': Route, '/kontakty': MapPin, '/konfigurator': SlidersHorizontal }
-  const sheetLinks = [{ href: '/', label: 'Главная' }, ...nav, { href: '/konfigurator', label: 'Конфигуратор V-Rod' }]
+  const sheetIcons = { '/': House, '/o-nas': Users, '/uslugi': Wrench, '/motocikly': Motorbike, '/proekty': LayoutGrid, '/v-nalichii': Tag, '/process': Route, '/kontakty': MapPin }
+  const sheetLinks = [{ href: '/', label: 'Главная' }, ...nav]
     .map(item => ({ ...item, icon: sheetIcons[item.href] ?? Wrench }))
 
   let open = $state(false)

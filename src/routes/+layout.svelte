@@ -12,10 +12,8 @@
   /** @type {Shutter} */
   let shutter
 
-  // The configurator is a full-screen tool with its own top bar.
   // The route id does not depend on the base path, which is relative while pages are prerendered.
   let route = $derived(page.route.id ?? '')
-  let bare = $derived(route.startsWith('/konfigurator'))
 
   // Page width without the scrollbar (100vw includes it): full-width rows use it to stay on screen.
   $effect(() => {
@@ -63,15 +61,13 @@
 </script>
 
 <a class="skip-link" href="#content">Перейти к содержанию</a>
-{#if !bare}<Header />{/if}
+<Header />
 <Shutter bind:this={shutter} />
 
 <main id="content">
   {@render children()}
 </main>
 
-{#if !bare}
-  <RequestForm topic={page.data?.topic ?? ''} title={page.data?.requestTitle} />
-  {#if !route.startsWith('/kontakty')}<MapBlock />{/if}
-  <Footer />
-{/if}
+<RequestForm topic={page.data?.topic ?? ''} title={page.data?.requestTitle} />
+{#if !route.startsWith('/kontakty')}<MapBlock />{/if}
+<Footer />

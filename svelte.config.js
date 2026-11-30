@@ -6,7 +6,7 @@ export default {
     // Every page is prerendered to plain HTML; nginx serves the files.
     // 404.html renders SvelteKit's error page for unknown addresses.
     adapter: adapter({ pages: 'build', assets: 'build', fallback: '404.html', strict: true }),
-    // Images and generated layers already live in public/ (the configurator scripts use it).
+    // Images already live in public/.
     files: { assets: 'public' },
     // GitHub Pages serves the site from /brobobber; Docker and a real domain use the root.
     paths: { base: process.env.BASE_PATH ?? '' },

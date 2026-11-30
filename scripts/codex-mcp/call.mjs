@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Calls a tool of the Codex MCP server from the command line (same code path Claude uses).
 // Usage: node scripts/codex-mcp/call.mjs <tool> '<json arguments>'
-//   node scripts/codex-mcp/call.mjs codex_image '{"prompt":"...","output_path":"tmp/x.png","reference_images":["public/images/vrod/right.png"]}'
+//   node scripts/codex-mcp/call.mjs codex_image '{"prompt":"...","output_path":"tmp/x.png","reference_images":["public/images/idea/vrod-bike-1320.webp"]}'
 import { spawn } from 'node:child_process'
 import readline from 'node:readline'
 import path from 'node:path'

@@ -15,7 +15,6 @@
       <h2>Разделы</h2>
       <ul>
         {#each nav as item}<li><a href={base + item.href}>{item.label}</a></li>{/each}
-        <li><a href="{base}/konfigurator">Конфигуратор V-Rod</a></li>
       </ul>
     </nav>
     <nav aria-label="Популярные услуги">

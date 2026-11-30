@@ -37,7 +37,6 @@
   crumbs={[{ href: '/', label: 'Главная' }, { href: '/uslugi', label: 'Услуги' }]}>
   <div class="actions">
     <a class="btn btn-signal" href="#zayavka">Оставить заявку</a>
-    {#if service.slug === 'kastomizaciya'}<a class="btn btn-line" href="{base}/konfigurator">Конфигуратор V-Rod</a>{/if}
   </div>
 </PageHero>
 

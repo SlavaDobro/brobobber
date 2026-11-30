@@ -98,7 +98,6 @@
     <div class="section-head">
       <h2 class="h2">Что делаем</h2>
       <p>Выберите отметку на мотоцикле — покажем, какие узлы мы дорабатываем.</p>
-      <a class="link-steel" href="{base}/konfigurator">Соберите свой V-Rod в конфигураторе</a>
     </div>
     <ServiceBike />
   </div>

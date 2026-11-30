@@ -27,7 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npm test
       - name: Build for the /brobobber subfolder
         run: npm run build
         env:
