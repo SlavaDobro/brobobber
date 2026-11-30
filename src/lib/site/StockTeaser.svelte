@@ -62,7 +62,6 @@
   }
   @media (max-width: 640px) {
     .showroom { grid-template-columns: 1fr; gap: 28px; }
-    .shot { aspect-ratio: 4 / 3; }
     .more-in { aspect-ratio: auto; }
   }
 </style>

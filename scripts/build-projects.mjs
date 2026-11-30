@@ -10,13 +10,13 @@ const photos = JSON.parse(readFileSync('src/lib/site/photos.json', 'utf8'))
 // Specs come from the old project pages; Scrambler, Sportster 883 and 48 had identical
 // copy-pasted numbers there, so those three show the work list only.
 const meta = {
-  'v-rod': { cover: '05', name: 'Harley-Davidson V-Rod', brand: 'Harley-Davidson', style: 'maskl', year: null, specs: [['1130', 'см³', 'объём двигателя'], ['115', 'л. с.', 'мощность'], ['300', 'мм', 'заднее колесо']] },
-  rocket: { cover: '08', name: 'Triumph Rocket 3R', brand: 'Triumph', style: 'maskl', specs: [['2458', 'см³', 'объём двигателя'], ['182', 'л. с.', 'мощность'], ['225', 'Н·м', 'крутящий момент']] },
+  'v-rod': { cover: '06', name: 'Harley-Davidson V-Rod', brand: 'Harley-Davidson', style: 'maskl', year: null, specs: [['1130', 'см³', 'объём двигателя'], ['115', 'л. с.', 'мощность'], ['300', 'мм', 'заднее колесо']] },
+  rocket: { cover: '01', name: 'Triumph Rocket 3R', brand: 'Triumph', style: 'maskl', specs: [['2458', 'см³', 'объём двигателя'], ['182', 'л. с.', 'мощность'], ['225', 'Н·м', 'крутящий момент']] },
   scrambler: { name: 'Harley-Davidson Scrambler', brand: 'Harley-Davidson', style: 'skrembler', specs: [] },
   yamahaxvs100: { name: 'Yamaha XVS 1100 Ripe Cherry', brand: 'Yamaha', style: null, specs: [['1063', 'см³', 'объём двигателя'], ['62', 'л. с.', 'мощность'], ['17', 'л', 'бак']] },
   sportster883: { name: 'Harley-Davidson Sportster 883', brand: 'Harley-Davidson', style: 'bobber', specs: [] },
   triumphboneville: { cover: '08', name: 'Triumph Bonneville Bobber Black', brand: 'Triumph', style: 'bobber', specs: [['1510', 'мм', 'база'], ['690', 'мм', 'высота по седлу'], ['12', 'л', 'бак']] },
-  t100: { name: 'Triumph Bonneville T100 Bobber', brand: 'Triumph', style: 'bobber', specs: [['1500', 'мм', 'база'], ['740', 'мм', 'высота по седлу'], ['16', 'л', 'бак']] },
+  t100: { cover: '02', name: 'Triumph Bonneville T100 Bobber', brand: 'Triumph', style: 'bobber', specs: [['1500', 'мм', 'база'], ['740', 'мм', 'высота по седлу'], ['16', 'л', 'бак']] },
   hd114: { name: 'Harley-Davidson Heritage Classic 114', brand: 'Harley-Davidson', style: null, specs: [['1868', 'см³', 'объём двигателя'], ['93', 'л. с.', 'мощность'], ['155', 'Н·м', 'крутящий момент']] },
   suzukim109r: { name: 'Suzuki Boulevard M109R', brand: 'Suzuki', style: 'maskl', specs: [['1710', 'мм', 'колёсная база'], ['160', 'Н·м', 'крутящий момент'], ['300', 'мм', 'заднее колесо']] },
   bmvk100: { name: 'BMW K100', brand: 'BMW', style: 'kafe-reyser', specs: [['987', 'см³', 'объём двигателя'], ['90', 'л. с.', 'мощность'], ['810', 'мм', 'высота сиденья']] },

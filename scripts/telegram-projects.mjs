@@ -15,11 +15,11 @@ export const telegramProjects = [
   { slug: 'suzuki-dr-z400', name: 'Suzuki DR-Z400', brand: 'Suzuki', style: 'skrembler', posts: [580], year: 2026 },
   { slug: 'harley-davidson-fat-boy', name: 'Harley-Davidson Fat Boy 2021', brand: 'Harley-Davidson', style: null, posts: [513], year: 2026 },
   { slug: 'suzuki-boulevard-m50', name: 'Suzuki Boulevard M50', brand: 'Suzuki', style: 'bobber', posts: [480], year: 2026 },
-  { slug: 'triumph-bobber-total-black', name: 'Triumph Bonneville Bobber Total Black', brand: 'Triumph', style: 'bobber', posts: [532], year: 2026 },
+  { slug: 'triumph-bobber-total-black', name: 'Triumph Bonneville Bobber Total Black', brand: 'Triumph', style: 'bobber', posts: [532], year: 2026, cover: 1 },
   { slug: 'indian-scout-bobber', name: 'Indian Scout Bobber', brand: 'Indian', style: 'bobber', posts: [488], year: 2026 },
   { slug: 'harley-davidson-sportster-48-2026', name: 'Harley-Davidson Sportster 48', brand: 'Harley-Davidson', style: 'bobber', posts: [470], year: 2026, cover: 1 },
   { slug: 'harley-davidson-sportster-883-2008', name: 'Harley-Davidson Sportster 883, 2008', brand: 'Harley-Davidson', style: 'bobber', posts: [505], year: 2026 },
-  { slug: 'harley-davidson-sportster-1200-full-back', name: 'Harley-Davidson Sportster 1200 Full Back', brand: 'Harley-Davidson', style: null, posts: [453], year: 2026 },
+  { slug: 'harley-davidson-sportster-1200-full-back', name: 'Harley-Davidson Sportster 1200 Full Back', brand: 'Harley-Davidson', style: null, posts: [453], year: 2026, cover: 2 },
   { slug: 'harley-davidson-sportster-1200-2019', name: 'Harley-Davidson Sportster 1200, 2019', brand: 'Harley-Davidson', style: null, posts: [464], year: 2026 },
 ]
 
@@ -35,6 +35,9 @@ export const extraPhotos = {
   'harley-davidson-heritage-114': [114],
   'suzuki-boulevard-m109r': [179],
 }
+
+/** Old projects whose whole bike is seen best on a channel photo: [post, index in the post]. */
+const extraCovers = { 'triumph-bonneville-bobber': [14, 0], 'suzuki-boulevard-m109r': [179, 2] }
 
 /** Channel posts whose photos illustrate service pages (see `gallery` in src/lib/site/data.js). */
 export const servicePosts = [585, 350, 541, 591, 384]
@@ -94,7 +97,11 @@ export function mergeTelegram(projects, photosByPost) {
   const all = posts()
   for (const [slug, ids] of Object.entries(extraPhotos)) {
     const project = projects.find(p => p.slug === slug)
-    if (project) project.gallery.push(...ids.flatMap(id => photosByPost[id] || []))
+    if (!project) continue
+    project.gallery.push(...ids.flatMap(id => photosByPost[id] || []))
+    const [post, index] = extraCovers[slug] ?? []
+    const photo = photosByPost[post]?.[index]
+    if (photo) project.gallery = coverFirst(project.gallery, project.gallery.indexOf(photo))
   }
   const fresh = telegramProjects.map(meta => {
     const post = all.get(meta.posts[0])

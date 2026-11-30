@@ -35,7 +35,7 @@
 
 <!-- The gate: a workshop photo with the club badge and the name like a sign over the door. -->
 <section class="gate">
-  <div class="gate-photo"><Photo base="/images/photos/home/11" alt="Мастерская Brobobber изнутри" sizes="100vw" eager cover /></div>
+  <div class="gate-photo"><div class="pic"><Photo base="/images/photos/home/11" alt="Мастерская Brobobber изнутри" sizes="(max-width: 900px) 100vw, 50vw" eager cover /></div></div>
   <div class="wrap gate-in">
     <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span aria-hidden="true">/</span></nav>
     <div class="sign">
@@ -132,17 +132,19 @@
 
   /* Gate */
   .gate { position: relative; min-height: min(86svh, 820px); display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--rule); }
-  .gate-photo { position: absolute; inset: 0; }
+  /* The whole photo at the right edge (above the sign on phones), melting into the dark. */
+  .gate-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; display: grid; place-items: center end; container-type: size; }
+  .pic { aspect-ratio: 3 / 4; width: min(100cqw, 100cqh * .75); -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%); }
   .gate-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .gate::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, #131313f0 0, #131313b3 40%, #13131300 75%), linear-gradient(180deg, #131313e6 0, #13131340 30%, #13131399 62%, #131313 100%), repeating-linear-gradient(180deg, #0000 0 46px, #00000040 46px 48px); }
+    background: linear-gradient(180deg, #131313cc 0, #13131300 26%, #13131300 70%, #131313 100%), repeating-linear-gradient(180deg, #0000 0 46px, #00000040 46px 48px); }
   .gate-in { position: relative; z-index: 1; display: grid; gap: 22px; padding-top: calc(var(--header) + 40px); padding-bottom: clamp(40px, 6vw, 80px); container-type: inline-size; }
   .crumbs { display: flex; gap: 8px; font-size: 14px; color: var(--concrete); }
   .crumbs a:hover { color: var(--paper); }
   .sign { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
   .sign :global(.logo-mark) { flex: none; }
   .since { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--signal); }
-  .sign .h1 { margin-top: 8px; font-size: clamp(34px, min(6vw, 9cqi), 84px); max-width: 14em; }
+  .sign .h1 { margin-top: 8px; font-size: clamp(34px, min(4.6vw, 9cqi), 72px); max-width: 11em; }
   .gate .lead { max-width: 52ch; }
 
   /* Papers: the registration document and the pass, side by side. */
@@ -182,18 +184,25 @@
   .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; border-radius: 0 0 10px 10px; background: repeating-linear-gradient(135deg, var(--signal) 0 12px, #141414 12px 24px); }
 
   /* Philosophy on the wall */
-  .wall .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .wall .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
   .creed-in { display: grid; gap: 20px; }
   .kicker { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--signal); }
   .creed { font-family: var(--display); font-weight: 700; font-stretch: 96%; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.12; text-wrap: balance; }
   .creed em { font-style: normal; color: var(--signal); }
-  .creed-photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; transform: rotate(-2deg); box-shadow: 0 30px 50px -30px #000; border: 6px solid #e6e2da; }
+  .creed-photo { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 3px; transform: rotate(-2deg); box-shadow: 0 30px 50px -30px #000; border: 6px solid #e6e2da; }
   .creed-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
   @media (max-width: 960px) {
     .papers, .wall .wrap { grid-template-columns: 1fr; }
     .pass { max-width: 420px; }
-    .creed-photo { max-width: 360px; }
+    .creed-photo { max-width: 560px; }
+  }
+  @media (max-width: 900px) {
+    .gate { min-height: 0; }
+    .gate::after { background: linear-gradient(180deg, #131313cc 0, transparent 18%); }
+    .gate-photo { position: relative; width: 100%; display: block; container-type: normal; }
+    .pic { width: 100%; aspect-ratio: 5 / 6; -webkit-mask: linear-gradient(180deg, #000 70%, transparent); mask: linear-gradient(180deg, #000 70%, transparent); }
+    .gate-in { padding-top: 0; margin-top: -28px; }
   }
   @media (max-width: 640px) {
     .sign { flex-direction: column; align-items: flex-start; }

@@ -9,7 +9,7 @@
   import Faq from '$lib/site/Faq.svelte'
   import PhotoCredit from '$lib/site/PhotoCredit.svelte'
   import { Armchair, Frame, Wind, Puzzle, ChevronLeft, ChevronRight } from '@lucide/svelte'
-  import { styles, projects, cardStyle, plural } from '$lib/site/data.js'
+  import { styles, projects, cardStyle, plural, photoAspect, photoSrc } from '$lib/site/data.js'
   import { styleFaq } from '$lib/site/faq.js'
 
   let { data } = $props()
@@ -29,7 +29,8 @@
 </svelte:head>
 
 <section class="hero">
-  <div class="hero-photo"><Photo base={style.image} alt={`Мотоцикл в стиле ${style.name.toLowerCase()}`} sizes="100vw" eager cover /></div>
+  <div class="hero-blur" style:background-image={`url("${photoSrc(style.image).blur}")`} aria-hidden="true"></div>
+  <div class="hero-photo" style={`--a:${photoAspect(style.image)}`}><div class="pic"><Photo base={style.image} alt={`Мотоцикл в стиле ${style.name.toLowerCase()}`} sizes="(max-width: 900px) 100vw, 62vw" eager cover /></div></div>
   <div class="wrap hero-in">
     <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span aria-hidden="true">/</span><a href="{base}/motocikly">Мотоциклы</a><span aria-hidden="true">/</span></nav>
     <div class="engaged">
@@ -117,12 +118,16 @@
 <style>
   .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; }
 
-  /* Hero: the photo full-width, the style as an engaged gear. */
+  /* Hero: the whole motorcycle beside the style's name (above it on phones), never cut by the
+     frame; its edges melt into a blurred copy of the same photo. */
   .hero { position: relative; min-height: min(88svh, 860px); display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--rule); }
-  .hero-photo { position: absolute; inset: 0; }
+  .hero-blur { position: absolute; inset: 0; background: center / cover no-repeat; filter: grayscale(1); opacity: .4; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #131313f5 0, #131313cc 45%, #13131366 100%), linear-gradient(180deg, #131313b3 0, transparent 30%, transparent 55%, #131313 100%); }
+  .hero-photo { position: absolute; z-index: 1; top: var(--header); right: 0; bottom: 0; width: 62%; display: grid; place-items: center end; container-type: size; }
+  .pic { aspect-ratio: var(--a); width: min(100cqw, 100cqh * var(--a)); -webkit-mask: linear-gradient(90deg, transparent, #000 20%) intersect, linear-gradient(180deg, transparent, #000 12%, #000 86%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 20%) intersect, linear-gradient(180deg, transparent, #000 12%, #000 86%, transparent); }
   .hero-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #131313f2 0, #131313b3 38%, #13131320 70%), linear-gradient(180deg, #131313cc 0, transparent 28%, transparent 60%, #131313 100%); }
-  .hero-in { position: relative; z-index: 1; display: grid; gap: 18px; justify-items: start; padding-top: calc(var(--header) + 40px); padding-bottom: clamp(40px, 6vw, 80px); container-type: inline-size; }
+  .hero-in { position: relative; z-index: 2; display: grid; gap: 18px; justify-items: start; padding-top: calc(var(--header) + 40px); padding-bottom: clamp(40px, 6vw, 80px); container-type: inline-size; }
   .crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--concrete); }
   .crumbs a:hover { color: var(--paper); }
   .engaged { display: flex; align-items: center; gap: 14px; }
@@ -131,8 +136,8 @@
   .gear polygon { fill: var(--signal); }
   .gear b { position: relative; font-family: var(--display); font-weight: 800; font-size: 22px; color: #fff; }
   .gear-label { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--paper); }
-  .name { font-family: var(--display); font-weight: 800; font-stretch: 104%; font-size: clamp(48px, min(9vw, 14cqi), 140px); line-height: .92; letter-spacing: -.01em; }
-  .hero .lead { max-width: 46ch; }
+  .name { font-family: var(--display); font-weight: 800; font-stretch: 104%; font-size: clamp(44px, min(6.4vw, 14cqi), 112px); line-height: .92; letter-spacing: -.01em; }
+  .hero .lead { max-width: 34ch; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 6px; }
   .shift { display: flex; gap: 8px; }
   .shift a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid #ebebea40; border-radius: 3px; background: #131313b3; backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
@@ -171,7 +176,16 @@
     .traits { grid-template-columns: 1fr 1fr; }
     .gears { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .two { grid-template-columns: 1fr; }
+    .hero { min-height: 0; padding-top: var(--header); }
+    .hero::before { background: linear-gradient(180deg, #131313b3 0, transparent 30%, #131313 75%); }
+    .hero-photo { position: relative; top: 0; width: 100%; display: block; container-type: normal; }
+    .pic { width: 100%; -webkit-mask: linear-gradient(180deg, #000 80%, transparent); mask: linear-gradient(180deg, #000 80%, transparent); }
+    .hero-in { padding-top: 18px; }
+    .hero .lead { max-width: 46ch; }
+    .name { font-size: clamp(44px, 14cqi, 96px); }
+  }
   @media (max-width: 560px) {
     .gears { grid-template-columns: 1fr 1fr; }
     .traits { grid-template-columns: 1fr; }

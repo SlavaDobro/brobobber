@@ -80,6 +80,11 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .justified { --h: clamp(230px, 26vw, 380px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 16px; }
 .justified:not(.fill)::after { content: ''; flex: 999 1 0; }
 .justified > li { flex: var(--a) 1 calc(var(--a) * var(--h)); min-width: 0; max-width: min(100%, calc(var(--a) * var(--h) * 1.65)); }
+/* On phones a card left alone in its row fills the row. */
+@media (max-width: 560px) {
+  .justified:not(.fill)::after { content: none; }
+  .justified > li { flex-grow: calc(var(--a) * 10); max-width: 100%; }
+}
 
 /* Buttons: one red action per screen, everything else is an outline. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 4px; font-weight: 600; font-size: 15px; transition: background-color .2s, color .2s, border-color .2s; white-space: nowrap; }
