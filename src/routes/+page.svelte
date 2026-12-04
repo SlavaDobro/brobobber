@@ -11,6 +11,7 @@
   import PhotoSlides from '$lib/site/PhotoSlides.svelte'
   import StockTeaser from '$lib/site/StockTeaser.svelte'
   import WhyPlates from '$lib/site/WhyPlates.svelte'
+  import ModelRange from '$lib/site/ModelRange.svelte'
   import Logo from '$lib/site/Logo.svelte'
   import { Check, Phone, Send } from '@lucide/svelte'
   import { projects, contacts } from '$lib/site/data.js'
@@ -37,7 +38,7 @@
 <HeroDoor>
   <div class="hero-copy">
     <h1 class="hero-title">Кастом-ателье мотоциклов в Москве</h1>
-    <p class="lead">Строим, тюнингуем и обслуживаем мотоциклы. Harley-Davidson, Triumph, Yamaha, BMW — и любой байк, который вы привезёте.</p>
+    <p class="lead">Строим кастомы, ставим тюнинг, обслуживаем и ремонтируем мотоциклы. Чаще всего это Harley-Davidson, Triumph, Yamaha и BMW, но берём и другие марки.</p>
     <div class="hero-actions">
       <a class="btn btn-signal" href="#zayavka">Обсудить проект</a>
       <a class="btn btn-line" href="{base}/proekty">Смотреть проекты</a>
@@ -50,7 +51,7 @@
     <div class="manifesto-top">
       <!-- A neon sign on the workshop's brick wall. -->
       <div class="wall">
-        <p class="statement">Место, где мотоциклы <span class="neon">превращаются в шедевры</span>. Каждый проект — под характер владельца.</p>
+        <p class="statement">Посадка, свет, звук и цвет: здесь мотоцикл <span class="neon">пересобирают под владельца.</span></p>
       </div>
       <PhotoSlides items={showcase} />
     </div>
@@ -68,17 +69,24 @@
   </div>
 </ProjectRail>
 
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="h2">Модельный ряд</h2><p>На этих мотоциклах мы знаем каждый узел: с них начинается большинство наших проектов.</p></div>
+    <ModelRange />
+  </div>
+</section>
+
 <section class="section about">
   <div class="wrap grid">
     <!-- A photo of the workshop taped to the wall like a print. -->
     <figure class="print">
       <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
-      <span class="print-pic"><Photo base="/images/photos/home/24" alt="Мастера Brobobber в мастерской" sizes="(max-width: 900px) 92vw, 40vw" cover /></span>
-      <figcaption>Мастерская · Москва, Марьино</figcaption>
+      <span class="print-pic"><Photo base="/images/photos/team/alexey" alt="Алексей, мастер Brobobber, на Harley-Davidson Fat Boy" sizes="(max-width: 900px) 92vw, 40vw" cover /></span>
+      <figcaption>Алексей · Brobobber, Москва</figcaption>
     </figure>
     <div class="about-copy">
       <h2 class="h2">Кастом-мастерская в Москве</h2>
-      <p class="lead">Brobobber — мастерская кастомных мотоциклов в Москве, в Марьино (Новая Москва). Объединяем техническое мастерство и стильный дизайн.</p>
+      <p class="lead">Brobobber — мастерская кастомных мотоциклов в Марьино (Новая Москва). Работаем с 2016 года, основное делаем своими руками.</p>
       <!-- Clipboard: what is done in-house. -->
       <div class="clipboard">
         <span class="clip" aria-hidden="true"></span>

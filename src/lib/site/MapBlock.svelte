@@ -12,6 +12,7 @@
       <h2 class="h3" id="map-title">Как доехать</h2>
       <a class="address" href={mapLinks.yandex} target="_blank" rel="noopener"><MapPin size={18} />{contacts.address}</a>
       <p class="address hours"><Clock size={18} />{contacts.hours}</p>
+      <p class="muted">{contacts.visit}.</p>
       <p class="muted">Мотоцикл можно привезти своим ходом или на нашем мотоэвакуаторе.</p>
       <div class="links">
         <a class="btn btn-line" href={mapLinks.yandex} target="_blank" rel="noopener"><Navigation size={17} />Яндекс Карты</a>

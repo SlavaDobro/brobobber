@@ -63,8 +63,8 @@
     <div class="wrap two clip">
       <div class="clip-copy">
         <h2 class="h2">Как это делаем</h2>
-        <p class="muted">{clip.title}. Ролик из нашего Telegram-канала.</p>
-        <a class="link-steel" href={clip.post} target="_blank" rel="noopener">Открыть пост</a>
+        <p class="muted">{clip.title}.{#if clip.post} Ролик из нашего Telegram-канала.{/if}</p>
+        {#if clip.post}<a class="link-steel" href={clip.post} target="_blank" rel="noopener">Открыть пост</a>{/if}
       </div>
       <!-- svelte-ignore a11y_media_has_caption -->
       <video class="clip-video" src={`${base + clip.src}#t=0.6`} controls playsinline preload="metadata"></video>
@@ -76,7 +76,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="h2">Как работаем</h2>
-      {#if service.slug === 'kastomizaciya'}<a class="link-steel" href="{base}/process">Все девять этапов кастома</a>{/if}
+      {#if service.slug === 'kastomizaciya'}<a class="link-steel" href="{base}/process">Все этапы кастома</a>{/if}
     </div>
     <ol class="steps">
       {#each steps as step, i}{@const Icon = [Send, Search, Wrench, KeyRound][i]}<li><span class="num" aria-hidden="true"><svg class="hex" viewBox="-12 -12 24 24"><polygon points={hexPoints} /></svg><Icon size={18} /></span><h3 class="h3">{step.title}</h3><p class="muted">{step.text}</p></li>{/each}
@@ -106,7 +106,7 @@
   <div class="wrap two">
     <div class="estimate-copy">
       <h2 class="h2">Сколько стоит</h2>
-      <p class="muted">Цена зависит от мотоцикла и деталей, поэтому мы считаем её под задачу. Пришлите мастеру четыре вещи — и он назовёт стоимость и сроки.</p>
+      <p class="muted">Цена зависит от мотоцикла и деталей, поэтому мы считаем её под задачу. Пришлите мастеру четыре вещи, и он назовёт стоимость и сроки.</p>
     </div>
     <ol class="estimate">
       {#each estimate as item, i}<li><span>{i + 1}</span>{item}</li>{/each}

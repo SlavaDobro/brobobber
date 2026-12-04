@@ -8,6 +8,7 @@
   import ServiceBike from '$lib/site/ServiceBike.svelte'
   import ProjectCard from '$lib/site/ProjectCard.svelte'
   import PhotoCredit from '$lib/site/PhotoCredit.svelte'
+  import ModelRange from '$lib/site/ModelRange.svelte'
   import { ArrowRight } from '@lucide/svelte'
   import { styles, projects, cardStyle, plural } from '$lib/site/data.js'
 
@@ -74,6 +75,13 @@
         </div>
       {/key}
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="h2">Модельный ряд</h2><p>На этих мотоциклах мы знаем каждый узел: с них начинается большинство наших проектов.</p></div>
+    <ModelRange />
   </div>
 </section>
 

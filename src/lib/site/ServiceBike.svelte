@@ -10,7 +10,7 @@
 
   /** @type {Record<string, typeof Truck>} */
   const icons = { kursy: GraduationCap, dopolnitelnye: PackagePlus, motoevakuator: Truck }
-  const photo = '/images/photos/poster/sportster'
+  const photo = '/images/photos/poster/sportster-48'
 
   const spotted = services.filter(s => s.spot)
   const rest = services.filter(s => !s.spot)
@@ -28,8 +28,8 @@
 <div class="bike-map">
   <div class="poster" role="group" aria-label="Услуги на мотоцикле" onmouseleave={() => active = -1}>
     <picture>
-      <img src="{base}{photo}-1600.webp" srcset="{base}{photo}-800.webp 800w, {base}{photo}-1600.webp 1280w" sizes="(max-width: 1168px) 100vw, 1120px"
-        alt="Harley-Davidson Sportster в стиле боббер с надписями BROBOBBER на шинах и отмеченными узлами" width="1280" height="960" loading="lazy" decoding="async" />
+      <img src="{base}{photo}-1600.webp" srcset="{base}{photo}-800.webp 800w, {base}{photo}-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px"
+        alt="Harley-Davidson Sportster Forty Eight из мастерской Brobobber с отмеченными узлами" width="1600" height="1200" loading="lazy" decoding="async" />
     </picture>
     <svg class="leaders" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">
       {#each spotted as service, i}

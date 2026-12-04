@@ -2,15 +2,17 @@
   // A card price tag on a string, the kind a workshop hangs on a mirror: punched hole, kind of
   // offer, price, year and mileage. Place it inside a positioned element; it hangs from the top
   // edge and swings back a little when its parent (any element with .tag-host) is hovered.
-  /** @type {{ kind: string, price: number, year: number, km?: number, swing?: number, size?: 'm' | 'l' }} */
-  let { kind, price, year, km = 0, swing = -6, size = 'm' } = $props()
-  const money = (/** @type {number} */ n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
+  /** `was`: the first price of a sold bike, shown struck through. */
+  /** @type {{ kind: string, price: number, was?: number, year: number, km?: number, swing?: number, size?: 'm' | 'l' }} */
+  let { kind, price, was = 0, year, km = 0, swing = -6, size = 'm' } = $props()
+  const money = (/** @type {number} */ n) => !n ? 'Цена по запросу' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
 </script>
 
 <span class={`hang ${size}`} style={`--swing:${swing}deg`} aria-hidden="true">
   <span class="tag">
     <span class="hole"></span>
     <small>{kind}</small>
+    {#if was && was !== price}<s>{money(was)}</s>{/if}
     <strong>{money(price)}</strong>
     <span class="specs">{year}{#if km} · {km.toLocaleString('ru-RU')} км{/if}</span>
   </span>
@@ -25,6 +27,7 @@
   .hole { position: absolute; left: 50%; top: 8px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #131313; box-shadow: inset 0 1px 2px #000, 0 0 0 2px #c9c5bb; }
   small { font-family: var(--display); font-weight: 700; font-stretch: 108%; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); }
   strong { font-family: var(--display); font-weight: 800; font-stretch: 104%; font-size: 21px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  s { font-size: 12px; color: #6a6a6a; font-variant-numeric: tabular-nums; }
   .specs { font-size: 12.5px; color: #4a4a4a; font-variant-numeric: tabular-nums; }
   .l { top: 34px; right: 24px; transform-origin: 50% -34px; }
   .l::before { top: -34px; height: 46px; }

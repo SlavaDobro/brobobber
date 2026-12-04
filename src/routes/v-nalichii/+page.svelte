@@ -7,28 +7,30 @@
   import PriceTag from '$lib/site/PriceTag.svelte'
   import Odometer from '$lib/site/Odometer.svelte'
   import Faq from '$lib/site/Faq.svelte'
-  import { ArrowUpRight, Check, Send } from '@lucide/svelte'
+  import { ArrowUpRight, Check, Send, ShieldCheck, MapPin, Clock } from '@lucide/svelte'
   import { contacts, plural } from '$lib/site/data.js'
-  import { stock } from '$lib/site/stock.js'
+  import { stock, stockKinds, stockPlaces, stockAds } from '$lib/site/stock.js'
   import { stockFaq } from '$lib/site/faq.js'
 
-  const kinds = { project: 'Готовый проект', donor: 'Донор под проект' }
-  const live = stock.filter(bike => bike.active)
+  // For sale now, and sold ones kept on their own tab so the history of the builds stays.
+  const live = stock.filter(bike => bike.status === 'sale')
+  const sold = stock.filter(bike => bike.status === 'sold')
   const count = (/** @type {string} */ k) => live.filter(bike => bike.kind === k).length
   const latest = live.map(bike => bike.date).sort().at(-1)
+  /** '' — everything for sale, a kind, or 'sold'. */
   let kind = $state('')
-  let shown = $derived(live.filter(bike => !kind || bike.kind === kind))
+  let shown = $derived(kind === 'sold' ? sold : live.filter(bike => !kind || bike.kind === kind))
   /** @type {Record<string, number>} */
   let frame = $state({})
 
-  const money = (/** @type {number} */ n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
+  const money = (/** @type {number} */ n) => !n ? 'по запросу' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
   const day = (/** @type {string} */ d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
   const hex = '5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96'
 </script>
 
 <svelte:head>
   <title>Мотоциклы в наличии — Brobobber</title>
-  <meta name="description" content="Кастомные мотоциклы и доноры под проект, которые можно купить в мастерской Brobobber в Москве: фото, пробег, цена и список работ." />
+  <meta name="description" content="Мотоциклы, которые можно купить в мастерской Brobobber в Москве: новые проекты мастерской, проекты клиентов на комиссии и б/у. Фото, пробег, цена, гарантия и где посмотреть." />
 </svelte:head>
 
 <section class="garage">
@@ -36,7 +38,7 @@
     <div class="copy">
       <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span aria-hidden="true">/</span></nav>
       <h1 class="h1">Мотоциклы в наличии</h1>
-      <p class="lead">Готовые проекты, на которых можно сразу ехать, и мотоциклы-доноры под ваш будущий кастом. Берёте донора под постройку у нас — предложим хорошую цену на работы.</p>
+      <p class="lead">Новые проекты мастерской, мотоциклы клиентов на комиссии и б/у на реализации. На каждой карточке видно, где стоит мотоцикл и какая на него гарантия.</p>
       <div class="actions">
         <a class="btn btn-signal" href="#zayavka">Спросить о мотоцикле</a>
         <a class="btn btn-line" href={contacts.channel.href} target="_blank" rel="noopener"><Send size={16} />Telegram-канал</a>
@@ -49,8 +51,8 @@
       <span class="board-title">Гараж · учёт</span>
       <Odometer value={String(live.length)} label={plural(live.length, ['мотоцикл в наличии', 'мотоцикла в наличии', 'мотоциклов в наличии'])} />
       <ul class="tally">
-        <li><span class="dot"></span>Готовые проекты<b>{count('project')}</b></li>
-        <li><span class="dot donor"></span>Доноры под проект<b>{count('donor')}</b></li>
+        {#each Object.entries(stockKinds) as [key, item]}{#if count(key)}<li><span class={`dot ${key}`}></span>{item.short}<b>{count(key)}</b></li>{/if}{/each}
+        {#if sold.length}<li class="sold-row"><span class="dot sold"></span>Продано<b>{sold.length}</b></li>{/if}
       </ul>
       {#if latest}<span class="updated">Обновлено {day(latest)}</span>{/if}
     </aside>
@@ -59,22 +61,24 @@
 
 <section class="section lots-section">
   <div class="wrap">
-    {#if live.length}
-      <div class="switch" role="group" aria-label="Тип">
-        <button class:on={!kind} aria-pressed={!kind} onclick={() => kind = ''}>Все<i>{live.length}</i></button>
-        {#each Object.entries(kinds) as [key, label]}
-          {#if count(key)}<button class:on={kind === key} aria-pressed={kind === key} onclick={() => kind = kind === key ? '' : key}>{label}<i>{count(key)}</i></button>{/if}
+    {#if live.length || sold.length}
+      <div class="switch" role="group" aria-label="Категория">
+        <button class:on={!kind} aria-pressed={!kind} onclick={() => kind = ''}>В продаже<i>{live.length}</i></button>
+        {#each Object.entries(stockKinds) as [key, item]}
+          {#if count(key)}<button class:on={kind === key} aria-pressed={kind === key} onclick={() => kind = kind === key ? '' : key}>{item.short}<i>{count(key)}</i></button>{/if}
         {/each}
+        {#if sold.length}<button class="sold-tab" class:on={kind === 'sold'} aria-pressed={kind === 'sold'} onclick={() => kind = kind === 'sold' ? '' : 'sold'}>Продано<i>{sold.length}</i></button>{/if}
       </div>
 
       <ol class="lots">
         {#each shown as bike, i (bike.slug)}
           {@const n = frame[bike.slug] ?? 0}
-          <li class="lot" class:flip={i % 2 === 1}>
+          {@const sale = bike.status === 'sale'}
+          <li class="lot" class:flip={i % 2 === 1} class:gone={!sale}>
             <div class="gallery">
               <div class="shot tag-host">
                 <Photo base={bike.photos[n]} alt={`${bike.name}, фото ${n + 1}`} sizes="(max-width: 900px) 100vw, 46vw" />
-                <PriceTag kind={kinds[bike.kind]} price={bike.price} year={bike.year} km={bike.km} swing={i % 2 ? 5 : -6} size="l" />
+                <PriceTag kind={sale ? stockKinds[bike.kind].short : 'Продан'} price={sale ? bike.price : bike.sold ?? bike.price} was={sale ? 0 : bike.price} year={bike.year} km={bike.km} swing={i % 2 ? 5 : -6} size="l" />
               </div>
               {#if bike.photos.length > 1}
                 <div class="frames" role="group" aria-label="Фото">
@@ -87,18 +91,28 @@
 
             <div class="sheet">
               <div class="sheet-top">
-                <span class="kind" class:donor={bike.kind === 'donor'}>{kinds[bike.kind]}</span>
+                <span class={`kind ${bike.kind}`}>{stockKinds[bike.kind].name}</span>
+                {#if sale}
+                  <span class="place" class:away={bike.place === 'owner'}><MapPin size={14} /><b>{stockPlaces[bike.place].name}</b> · {stockPlaces[bike.place].note}</span>
+                {:else}
+                  <span class="place away"><b>Продан</b></span>
+                {/if}
               </div>
               <h2 class="name">{bike.name}</h2>
               <p class="text">{bike.text}</p>
               <dl class="dash">
                 <div><dt>Год</dt><dd>{bike.year}</dd></div>
                 <div><dt>Пробег</dt><dd>{bike.km ? bike.km.toLocaleString('ru-RU') : '—'}<small>{bike.km ? 'км' : ''}</small></dd></div>
-                <div class="price"><dt>Цена</dt><dd>{money(bike.price)}</dd></div>
+                {#if sale}
+                  <div class="price"><dt>Цена</dt><dd>{money(bike.price)}</dd></div>
+                {:else}
+                  <div class="price"><dt>Продан за</dt><dd>{#if bike.sold && bike.sold !== bike.price}<s>{money(bike.price)}</s> {/if}{money(bike.sold ?? bike.price)}</dd></div>
+                {/if}
               </dl>
+              {#if sale}<p class="warranty"><ShieldCheck size={17} />{stockKinds[bike.kind].warranty}</p>{/if}
               {#if bike.works.length}
                 <div class="works">
-                  <span class="works-title">{bike.kind === 'donor' ? 'Что важно' : 'Сделано в мастерской'}</span>
+                  <span class="works-title">{bike.kind === 'used' ? 'Что важно' : 'Сделано в мастерской'}</span>
                   <ul>
                     {#each bike.works as work}
                       <li><span class="nut" aria-hidden="true"><svg viewBox="-12 -12 24 24"><polygon points={hex} /></svg><Check size={11} strokeWidth={3} /></span>{work}</li>
@@ -106,15 +120,34 @@
                   </ul>
                 </div>
               {/if}
-              <p class="date">Цена и наличие на {day(bike.date)}. Уточняйте у мастера.</p>
-              <div class="actions">
-                <a class="btn btn-signal" href="#zayavka">Узнать о мотоцикле</a>
-                <a class="link-steel" href={`${contacts.channel.href}/${bike.post}`} target="_blank" rel="noopener">Объявление в канале <ArrowUpRight size={14} /></a>
-              </div>
+              {#if sale}
+                <p class="date"><Clock size={13} />Цена и наличие на {day(bike.date)}. {contacts.visit}.</p>
+                <div class="actions">
+                  <a class="btn btn-signal" href="#zayavka">Узнать о мотоцикле</a>
+                  <a class="link-steel" href={`${contacts.channel.href}/${bike.post}`} target="_blank" rel="noopener">Пост в канале <ArrowUpRight size={14} /></a>
+                  {#if bike.ad}<a class="link-steel" href={bike.ad} target="_blank" rel="noopener">Объявление на Авито <ArrowUpRight size={14} /></a>{/if}
+                </div>
+              {:else}
+                <p class="date">Продан {day(bike.date)}. Нужен похожий — подберём или построим.</p>
+                <div class="actions"><a class="btn btn-line" href="#zayavka">Хочу такой же</a></div>
+              {/if}
             </div>
           </li>
         {/each}
       </ol>
+
+      {#if kind !== 'sold' && stockAds.length}
+        <!-- The rest of the selection, without photos yet: a plain list of listings. -->
+        <div class="more-ads">
+          <h2 class="h3">Ещё в продаже</h2>
+          <p class="muted">Фото, цена и подробности — в объявлениях. Спросите мастера: расскажем о мотоцикле и покажем вживую.</p>
+          <ul>
+            {#each stockAds as ad}
+              <li><a href={ad.ad} target="_blank" rel="noopener"><span class="ad-name">{ad.name}</span><span class="ad-meta">{ad.year} · {ad.km.toLocaleString('ru-RU')} км</span><ArrowUpRight size={16} /></a></li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
     {:else}
       <div class="empty">
         <span class="rivets" aria-hidden="true"></span>
@@ -158,7 +191,10 @@
   .tally li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 15px; color: var(--concrete); }
   .tally b { margin-left: auto; font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--paper); font-variant-numeric: tabular-nums; }
   .dot { width: 10px; height: 10px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: var(--signal); }
-  .dot.donor { background: var(--concrete); }
+  .dot.commission { background: var(--steel); }
+  .dot.used { background: var(--concrete); }
+  .dot.sold { background: #3a3a3a; box-shadow: inset 0 0 0 1px #ebebea40; }
+  .sold-row { opacity: .7; }
   .updated { font-size: 12.5px; color: var(--concrete); }
 
   /* Type switch: a toggle with a red hex on the chosen side. */
@@ -185,7 +221,18 @@
   .sheet { display: grid; gap: 18px; justify-items: start; min-width: 0; }
   .sheet-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .kind { padding: 4px 10px; border: 1.5px solid var(--signal); border-radius: 2px; font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); transform: rotate(-3deg); }
-  .kind.donor { border-color: var(--concrete); color: var(--concrete); }
+  .kind.commission { border-color: var(--steel); color: var(--steel); }
+  .kind.used { border-color: var(--concrete); color: var(--concrete); }
+  /* Where the bike is: a key tag colour — green-grey for the workshop, dim for an owner's garage. */
+  .place { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--concrete); }
+  .place b { color: var(--paper); font-weight: 600; }
+  .place :global(svg) { color: var(--signal); flex: none; }
+  .place.away :global(svg) { color: var(--concrete); }
+  .warranty { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-left: 2px solid var(--signal); background: #ffffff08; font-size: 14.5px; }
+  .warranty :global(svg) { color: var(--signal); flex: none; }
+  .dash dd s { font-size: .62em; color: var(--concrete); font-weight: 600; margin-right: 4px; }
+  .sold-tab i { background: #3a3a3a; }
+  .lot.gone .shot :global(img) { filter: grayscale(1) brightness(.75); }
   .name { font-family: var(--display); font-weight: 700; font-stretch: 96%; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; }
   .text { color: var(--concrete); font-size: 17px; max-width: 48ch; }
   /* Instrument row */
@@ -205,7 +252,16 @@
   .nut svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .nut polygon { fill: #1c1c1c; stroke: #ebebea4d; stroke-width: 1.4; stroke-linejoin: round; }
   .nut :global(svg.lucide) { position: relative; }
-  .date { font-size: 13px; color: var(--concrete); }
+  .more-ads { margin-top: clamp(64px, 8vw, 120px); display: grid; gap: 12px; max-width: 860px; }
+  .more-ads ul { display: grid; margin-top: 8px; border-top: 1px solid var(--rule); }
+  .more-ads a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px; min-height: 56px; padding: 12px 4px; border-bottom: 1px solid var(--rule); transition: background-color .2s; }
+  .more-ads a:hover { background: #ffffff06; }
+  .ad-name { font-family: var(--display); font-weight: 650; font-size: 17px; }
+  .ad-meta { font-size: 14px; color: var(--concrete); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .more-ads a :global(svg) { color: var(--concrete); }
+  @media (max-width: 560px) { .more-ads a { grid-template-columns: minmax(0, 1fr) auto; } .ad-meta { grid-column: 1; grid-row: 2; } }
+  .date { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--concrete); }
+  .date :global(svg) { flex: none; }
 
   .empty { position: relative; display: grid; gap: 20px; justify-items: start; max-width: 720px; padding: 40px 36px; background: linear-gradient(155deg, #1f1f1f, #141414); border: 1px solid var(--rule); border-radius: 3px; }
   .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: start; }

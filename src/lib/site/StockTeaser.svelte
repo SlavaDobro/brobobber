@@ -7,12 +7,11 @@
   import Photo from './Photo.svelte'
   import PriceTag from './PriceTag.svelte'
   import { contacts } from './data.js'
-  import { stock } from './stock.js'
+  import { stock, stockKinds } from './stock.js'
 
-  const live = stock.filter(bike => bike.active)
+  const live = stock.filter(bike => bike.status === 'sale')
   const shown = live.slice(0, 3)
-  const kinds = { project: 'Готовый проект', donor: 'Донор под проект' }
-  const money = (/** @type {number} */ n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
+  const money = (/** @type {number} */ n) => !n ? 'цена по запросу' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
 </script>
 
 <ul class="showroom">
@@ -20,9 +19,9 @@
     <li>
       <a class="bike tag-host" href="{base}/v-nalichii">
         <span class="shot"><Photo base={bike.photos[0]} alt={bike.name} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 26vw" cover /></span>
-        <PriceTag kind={kinds[bike.kind]} price={bike.price} year={bike.year} km={bike.km} swing={[-7, 5, -4][i % 3]} />
+        <PriceTag kind={stockKinds[bike.kind].short} price={bike.price} year={bike.year} km={bike.km} swing={[-7, 5, -4][i % 3]} />
         <span class="name">{bike.name}</span>
-        <span class="sr-only">{kinds[bike.kind]}, {money(bike.price)}, {bike.year} год</span>
+        <span class="sr-only">{stockKinds[bike.kind].name}, {money(bike.price)}, {bike.year} год</span>
       </a>
     </li>
   {/each}

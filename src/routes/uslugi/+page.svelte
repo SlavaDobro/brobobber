@@ -25,7 +25,7 @@
     { text: 'BROBOBBER · МОСКВА', size: 's', seed: 1 },
     { text: 'УСЛУГИ', size: 'l', seed: 2, h1: true },
     { text: 'МАСТЕРСКОЙ', size: 'l', seed: 3, h1: true },
-    { text: 'ОТ ЛАМПОЧКИ ДО КАСТОМА С НУЛЯ', size: 'm', seed: 4 },
+    { text: 'РЕМОНТ, ТЮНИНГ, КАСТОМ С НУЛЯ', size: 'm', seed: 4 },
   ]
 </script>
 
@@ -70,7 +70,7 @@
         <li>
           <a class="drawer ask" href="#zayavka">
             <span class="label"><span class="tool" aria-hidden="true"><svg class="hex" viewBox="-12 -12 24 24"><polygon points={hex} /></svg><Search size={13} strokeWidth={2.2} /></span>Не нашли нужное?</span>
-            <span class="inside">Опишите задачу — скажем, беремся ли и сколько это стоит.</span>
+            <span class="inside">Опишите задачу, и мы скажем, возьмёмся ли и сколько это стоит.</span>
             <span class="go" aria-hidden="true"><ArrowRight size={18} /></span>
             <span class="handle" aria-hidden="true"></span>
           </a>
@@ -121,7 +121,7 @@
   .letterboard { display: grid; justify-items: center; gap: clamp(6px, 1vw, 12px); padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px); container-type: inline-size;
     background: repeating-linear-gradient(180deg, #0b0b0b 0 5px, #050505 5px 7px), #0a0a0a; border: clamp(10px, 1.2vw, 16px) solid; border-image: linear-gradient(135deg, #d9dcdf, #7e8388 40%, #c4c7cb 60%, #6c7075) 1;
     box-shadow: inset 0 0 40px #000, 0 30px 50px -30px #000; }
-  .line { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; font-family: var(--display); font-weight: 700; font-stretch: 100%; color: #f2f0ea; line-height: 1.15; text-align: center; }
+  .line { display: flex; white-space: nowrap; justify-content: center; margin: 0; font-family: var(--display); font-weight: 700; font-stretch: 100%; color: #f2f0ea; line-height: 1.15; text-align: center; }
   .line span { display: inline-block; transform: translateY(var(--y)) rotate(var(--t)); text-shadow: 0 2px 0 #00000080, 0 0 1px #fff4; }
   .line.l { font-size: min(13cqi, 120px); letter-spacing: .06em; line-height: 1; }
   .line.m { font-size: min(4.2cqi, 34px); letter-spacing: .12em; margin-top: clamp(6px, 1.2vw, 14px); color: #e8e4da; }
@@ -167,6 +167,7 @@
   @media (max-width: 760px) {
     .drawers { grid-template-columns: 1fr; }
     .line.s { font-size: min(3.6cqi, 18px); letter-spacing: .18em; }
-    .line.m { font-size: min(5cqi, 34px); letter-spacing: .06em; }
+    .line.m { font-size: min(4.2cqi, 34px); letter-spacing: .04em; }
+    .line.l { font-size: 11.4cqi; }
   }
 </style>

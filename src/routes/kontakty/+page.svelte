@@ -4,10 +4,14 @@
   // on a pegboard (the board by the door where the bike keys wait for their owners), then the map.
   import { base } from '$app/paths'
   import MapBlock from '$lib/site/MapBlock.svelte'
-  import { Phone, Mail, Send, MapPin, Clock, Radio, FileText, KeyRound } from '@lucide/svelte'
+  import { Phone, Mail, Send, MapPin, Clock, Radio, FileText, KeyRound, Copy, Check } from '@lucide/svelte'
   import { contacts, mapLinks } from '$lib/site/data.js'
 
   const master = contacts.phones[0]
+  let copied = $state(false)
+  async function copy() {
+    try { await navigator.clipboard.writeText(contacts.requisites.map(([l, v]) => `${l}: ${v}`).join(String.fromCharCode(10))); copied = true; setTimeout(() => copied = false, 2200) } catch {}
+  }
   const fobs = [
     { tone: 'red', icon: Send, title: 'Мастеру в Telegram', value: `@${master.telegram}`, note: 'Фото мотоцикла и идея — быстрее всего сюда.', href: `https://t.me/${master.telegram}`, ext: true },
     { tone: 'paper', icon: Mail, title: 'Почта', value: contacts.email, note: 'Для заявок, фото и вопросов по проекту.', href: `mailto:${contacts.email}` },
@@ -31,6 +35,7 @@
       <span class="number">{master.phone}</span>
       <span class="sign-foot"><Phone size={16} /><b>{master.name}</b> · звонки и Telegram · <span class="hours"><Clock size={14} />{contacts.hoursShort}</span></span>
     </a>
+    <p class="visit">{contacts.hours}. {contacts.visit}.</p>
   </div>
 </section>
 
@@ -52,18 +57,22 @@
           </a>
         </li>
       {/each}
-      {#if contacts.legal}
-        <li style="--swing:-3deg">
-          <span class="hook" aria-hidden="true"></span>
-          <div class="fob paper">
-            <span class="ring" aria-hidden="true"></span>
-            <span class="fob-icon"><FileText size={22} /></span>
-            <span class="fob-title">Реквизиты</span>
-            <span class="fob-note">{contacts.legal}</span>
-          </div>
-        </li>
-      {/if}
     </ul>
+  </div>
+</section>
+
+<!-- Requisites: the workshop's papers, laid out like a bank form. -->
+<section class="section tight">
+  <div class="wrap">
+    <div class="papers">
+      <div class="papers-head">
+        <h2 class="h3"><FileText size={20} />Реквизиты</h2>
+        <button class="copy" onclick={copy}>{#if copied}<Check size={16} />Скопировано{:else}<Copy size={16} />Скопировать{/if}</button>
+      </div>
+      <dl>
+        {#each contacts.requisites as [label, value]}<div><dt>{label}</dt><dd>{value}</dd></div>{/each}
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -88,6 +97,18 @@
   .sign-foot b { color: var(--paper); font-weight: 600; }
   .sign-foot :global(svg) { color: var(--signal); }
   .hours { display: inline-flex; align-items: center; gap: 6px; }
+  .visit { margin-top: 14px; font-size: 15px; color: var(--concrete); }
+  .papers { max-width: 860px; padding: clamp(22px, 3vw, 32px); background: #0e0e0e; border: 1px solid var(--rule); border-radius: 4px; }
+  .papers-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .papers-head .h3 { display: inline-flex; align-items: center; gap: 10px; }
+  .papers-head .h3 :global(svg) { color: var(--signal); }
+  .copy { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 3px; font-size: 14px; color: var(--paper); transition: border-color .2s; }
+  .copy:hover { border-color: var(--steel); }
+  .papers dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .papers dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ebebea1a; }
+  .papers dt { font-size: 13px; color: var(--concrete); }
+  .papers dd { font-family: var(--display); font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .papers dl { grid-template-columns: 1fr; } .papers dl > div { grid-template-columns: 1fr; gap: 2px; } }
 
   /* Pegboard with hooks and key fobs. */
   .rack { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); padding: 46px clamp(16px, 2.4vw, 32px) 34px; border-radius: 4px; border: 1px solid var(--rule);

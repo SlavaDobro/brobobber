@@ -15,18 +15,18 @@
   import { processFaq } from '$lib/site/faq.js'
 
   // Short names for the route; full titles and texts are in the road below.
-  const short = ['Консультация', 'Материалы', 'Концепция', 'Донор', 'Техзадание', 'Договор', 'Работы', 'Выдача', 'Сервис']
+  const short = ['Консультация', 'Материалы', 'Концепция', 'Донор', 'Техзадание', 'Договор', 'Работы', 'Контроль', 'Выдача', 'Сервис']
   const legs = [
     { name: 'Идея', from: 0, to: 2 },
     { name: 'Проект и договор', from: 3, to: 5 },
-    { name: 'Постройка и после', from: 6, to: 8 },
+    { name: 'Постройка и после', from: 6, to: 9 },
   ]
   const hex = '5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96'
 </script>
 
 <svelte:head>
   <title>Процесс: от идеи до готового мотоцикла — Brobobber</title>
-  <meta name="description" content="Девять этапов кастомизации в Brobobber: консультация, референсы и концепция, подбор мотоцикла-донора, техзадание и смета, договор, работы, проверка и передача, обслуживание после." />
+  <meta name="description" content="Десять этапов кастомизации в Brobobber: консультация, референсы и концепция, подбор мотоцикла-донора, техзадание и смета, договор, работы, контроль качества, подготовка и передача, поддержка после." />
 </svelte:head>
 
 <section class="route-hero">
@@ -38,7 +38,7 @@
         <h1 class="h1">От идеи до готового мотоцикла</h1>
       </div>
       <div class="intro-side">
-        <p class="lead">Девять этапов, на каждом вы знаете, что происходит с мотоциклом. Свой мотоцикл не обязателен: подберём донора под концепцию.</p>
+        <p class="lead">Десять этапов, на каждом вы знаете, что происходит с мотоциклом. Свой мотоцикл не обязателен: подберём донора под концепцию.</p>
         <a class="btn btn-signal" href="#zayavka">Обсудить проект</a>
       </div>
     </div>
@@ -47,7 +47,7 @@
     <ol class="route" aria-label="Этапы">
       <li class="flag start" aria-hidden="true"><Flag size={18} /><span>Старт</span></li>
       {#each legs as leg, l}
-        <li class="leg">
+        <li class="leg" style={`--n:${leg.to - leg.from + 1}`}>
           <span class="leg-name"><b>{['I', 'II', 'III'][l]}</b>{leg.name}</span>
           <ol>
             {#each process.slice(leg.from, leg.to + 1) as step, k}
@@ -66,7 +66,7 @@
     </ol>
 
     <div class="gauges">
-      <Odometer value="09" label="этапов от идеи до ключей" />
+      <Odometer value={String(process.length).padStart(2, '0')} label="этапов от идеи до ключей" />
       <Odometer value="1–2" unit="мес." label="постройка, когда детали на месте" />
       <Odometer value="1" unit="год" label="гарантии на работы и запчасти" />
     </div>
@@ -114,7 +114,7 @@
   .intro-side { display: grid; gap: 22px; justify-items: start; }
 
   /* The route line: flags at the ends, legs with their roman numbers, nodes as hex nuts. */
-  .route { display: grid; grid-template-columns: auto minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) auto; align-items: end; gap: 0; margin-top: clamp(44px, 6vw, 80px); position: relative; }
+  .route { display: grid; grid-template-columns: auto minmax(0, 3fr) minmax(0, 3fr) minmax(0, 4fr) auto; align-items: end; gap: 0; margin-top: clamp(44px, 6vw, 80px); position: relative; }
   .route::before { content: ''; position: absolute; left: 20px; right: 20px; bottom: 27px; height: 2px;
     background: repeating-linear-gradient(90deg, var(--signal) 0 14px, transparent 14px 22px); opacity: .85; }
   .flag { position: relative; display: grid; justify-items: center; gap: 10px; padding-bottom: 6px; font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--concrete); }
@@ -124,7 +124,7 @@
   .leg { display: grid; gap: 18px; padding: 0 8px; }
   .leg-name { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font-family: var(--display); font-weight: 650; font-stretch: 100%; font-size: 15px; color: var(--paper); }
   .leg-name b { font-weight: 800; font-stretch: 112%; color: var(--signal); font-size: 13px; letter-spacing: .1em; }
-  .leg ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .leg ol { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
   .leg ol a { display: grid; justify-items: center; gap: 10px; padding: 4px 2px 6px; text-align: center; }
   .node { position: relative; width: 44px; height: 44px; display: grid; place-items: center; order: 2; }
   .node svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform .45s var(--ease); }

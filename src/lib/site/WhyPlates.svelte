@@ -2,7 +2,8 @@
   // Reasons to choose the workshop as stamped steel plates from the workshop wall: rivets in the
   // corners, a punched number tag, a measuring scale, and the icon in the logo's hex nut, which
   // takes a sixth of a turn when the plate is under the cursor. Icons follow `advantages` in data.js.
-  import { Cog, Motorbike, PencilRuler, Drill, Shapes, ShieldCheck } from '@lucide/svelte'
+  import { base } from '$app/paths'
+  import { Cog, Motorbike, PencilRuler, Drill, Shapes, ShieldCheck, ArrowRight } from '@lucide/svelte'
   import { advantages } from './data.js'
 
   const whyIcons = [Cog, Motorbike, PencilRuler, Drill, Shapes, ShieldCheck]
@@ -23,6 +24,7 @@
       </span>
       <h3 class="h3">{item.title}</h3>
       <p class="muted">{item.text}</p>
+      {#if item.href}<a class="more" href={base + item.href}>Подробнее об условиях <ArrowRight size={16} /></a>{/if}
     </li>
   {/each}
 </ul>
@@ -57,6 +59,10 @@
   .nut :global(svg.lucide) { position: relative; }
   .plate .h3 { position: relative; max-width: 15em; }
   .plate p { position: relative; max-width: 34ch; }
+  /* The plate with conditions behind it gets a real button, not a hint. */
+  .more { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 16px; border: 1px solid var(--signal); border-radius: 3px;
+    font-family: var(--display); font-weight: 650; font-size: 14px; color: var(--paper); background: #d23f2a1a; transition: background-color .2s, gap .2s; }
+  .more:hover { background: var(--signal); gap: 12px; }
   .plate:hover { border-color: #ebebea33; transform: translateY(-3px); box-shadow: inset 0 1px 0 #ffffff12, 0 26px 40px -26px #000; }
   .plate:hover::after { transform: none; }
   .plate:hover .serial { color: var(--paper); }
