@@ -12,7 +12,7 @@ function bbc_tabs() {
 	return array(
 		'contacts' => 'Контакты',
 		'texts'    => 'Тексты страниц',
-		'lists'    => 'Этапы, FAQ, отзывы',
+		'lists'    => 'Этапы, вопросы, отзывы',
 		'images'   => 'Фото страниц',
 		'videos'   => 'Ролики',
 		'import'   => 'Импорт',
@@ -41,15 +41,19 @@ function bbc_contact_fields() {
 		array( 'address', 'textarea', 'Адрес полностью' ),
 		array( 'address_short', 'text', 'Адрес коротко (в шапке)' ),
 		array( 'postal', 'text', 'Индекс' ),
+		array( 'yandex', 'url', 'Ссылка на Яндекс Карты (открывается по нажатию на адрес)' ),
+		array( 'legal', 'text', 'Реквизиты для подвала и контактов (ИП или ООО, ИНН, ОГРН)' ),
 	);
 }
 
 /** Editable lists. */
 function bbc_list_fields() {
 	return array(
-		array( 'process', 'rows', 'Этапы работы', array( 'title' => array( 'Этап', 'text' ), 'text' => array( 'Описание', 'textarea' ) ) ),
+		array( 'process', 'rows', 'Этапы работы', array( 'title' => array( 'Этап', 'text' ), 'short' => array( 'Коротко', 'text' ), 'text' => array( 'Описание', 'textarea' ) ) ),
 		array( 'advantages', 'rows', 'Преимущества', array( 'title' => array( 'Заголовок', 'text' ), 'text' => array( 'Текст', 'textarea' ) ) ),
 		array( 'faq', 'rows', 'Частые вопросы', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
+		array( 'process_faq', 'rows', 'Вопросы о процессе', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
+		array( 'stock_faq', 'rows', 'Вопросы о покупке («В наличии»)', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
 		array( 'reviews', 'rows', 'Отзывы', array( 'author' => array( 'Автор', 'text' ), 'text' => array( 'Отзыв', 'textarea' ) ) ),
 	);
 }
@@ -58,14 +62,9 @@ function bbc_list_fields() {
 function bbc_image_fields() {
 	return array(
 		array( 'showcase', 'rows', 'Слайды на главной', array( 'project' => array( 'Проект', 'project' ), 'photo' => array( 'Фото', 'image' ) ) ),
-		array( 'about', 'image', 'Главная и «О нас»: фото мастеров' ),
+		array( 'home', 'image', 'Главная: фото мастеров' ),
+		array( 'about', 'image', '«О нас»: верх страницы' ),
 		array( 'philosophy', 'image', '«О нас»: блок «Наша философия»' ),
-		array( 'about_hero', 'image', '«О нас»: верх страницы' ),
-		array( 'services_hero', 'image', '«Услуги»: верх страницы' ),
-		array( 'projects_hero', 'image', '«Проекты»: верх страницы' ),
-		array( 'styles_hero', 'image', '«Мотоциклы»: верх страницы' ),
-		array( 'process_hero', 'image', '«Процесс»: верх страницы' ),
-		array( 'workshop', 'gallery', '«Процесс»: фото из мастерской' ),
 		array( 'tiles', 'projects', '«Услуги»: плитка проектов' ),
 	);
 }
@@ -122,13 +121,15 @@ function bbc_settings_page() {
 			bbc_render_field( $field, $contacts[ $field[0] ] ?? '', 'bbc' );
 		}
 	} elseif ( 'texts' === $tab ) {
+		echo '<p class="description">Меняйте только то, что нужно. Пустое поле возвращает исходный текст.</p>';
 		$saved = (array) get_option( 'bbc_texts', array() );
 		foreach ( bbc_text_catalogue() as $group => $items ) {
-			echo '<h2>' . esc_html( $group ) . '</h2>';
-			foreach ( $items as $key => $item ) {
-				$type = empty( $item[2] ) ? 'text' : 'textarea';
-				bbc_render_field( array( $key, $type, $item[0] ), $saved[ $key ] ?? $item[1], 'bbc' );
+			echo '<details class="bbc-texts"><summary>' . esc_html( $group ) . '</summary>';
+			foreach ( $items as $key => $text ) {
+				$long = mb_strlen( $text ) > 70;
+				bbc_render_field( array( str_replace( '.', '_', $key ), $long ? 'textarea' : 'text', mb_strlen( $text ) > 60 ? mb_substr( $text, 0, 60 ) . '…' : $text ), $saved[ $key ] ?? $text, 'bbc' );
 			}
+			echo '</details>';
 		}
 	} elseif ( 'lists' === $tab ) {
 		foreach ( bbc_list_fields() as $field ) {
@@ -166,8 +167,11 @@ add_action(
 		} elseif ( 'texts' === $tab ) {
 			$texts = array();
 			foreach ( bbc_text_catalogue() as $items ) {
-				foreach ( $items as $key => $item ) {
-					$texts[ $key ] = bbc_clean_field( empty( $item[2] ) ? 'text' : 'textarea', $input[ $key ] ?? '' );
+				foreach ( $items as $key => $text ) {
+					$value = bbc_clean_field( 'textarea', $input[ str_replace( '.', '_', $key ) ] ?? '' );
+					if ( '' !== $value && $value !== $text ) {
+						$texts[ $key ] = $value;
+					}
 				}
 			}
 			update_option( 'bbc_texts', $texts );

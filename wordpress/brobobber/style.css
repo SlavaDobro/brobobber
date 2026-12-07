@@ -1,7 +1,7 @@
 /*
 Theme Name: Brobobber
 Description: Тема сайта кастом-ателье мотоциклов Brobobber. Контент хранится в плагине Brobobber Core.
-Version: 1.0.0
+Version: 2.0.0
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -10,3 +10,7 @@ License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: brobobber
 */
+
+/* Under the WordPress bar of a signed-in editor. */
+body.admin-bar header.header { top: var(--wp-admin--admin-bar--height, 32px); }
+html.bb-door-down::before { content: ''; position: fixed; inset: 0; z-index: 79; background: repeating-linear-gradient(180deg, #262723 0 calc(11.11vh - 2px), #1b1c19 calc(11.11vh - 2px) 11.11vh); }

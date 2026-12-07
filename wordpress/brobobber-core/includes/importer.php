@@ -111,6 +111,12 @@ function bbc_import_media_batch( $budget = 15 ) {
 function bbc_upsert( $type, $slug, $args, $meta = array(), $thumb = 0 ) {
 	$found = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
 	if ( $found ) {
+		// Edited content stays; only the fields a newer version of the plugin added are filled in.
+		foreach ( $meta as $key => $value ) {
+			if ( array() !== $value && '' !== $value && null !== $value && 0 !== $value && ! metadata_exists( 'post', $found[0], '_bb_' . $key ) ) {
+				update_post_meta( $found[0], '_bb_' . $key, wp_slash( $value ) );
+			}
+		}
 		return (int) $found[0];
 	}
 	$id = wp_insert_post( array_merge( array( 'post_type' => $type, 'post_name' => $slug, 'post_status' => 'publish' ), wp_slash( $args ) ) );
@@ -142,7 +148,7 @@ function bbc_import_content() {
 	// Set through the rewrite object: the new rules must apply within this same request.
 	global $wp_rewrite;
 	if ( ! get_option( 'permalink_structure' ) ) {
-		$wp_rewrite->set_permalink_structure( '/%postname%/' );
+		$wp_rewrite->set_permalink_structure( '/%postname%' );
 	}
 
 	$style_ids = array();
@@ -165,6 +171,7 @@ function bbc_import_content() {
 				'credit_page'    => $credit['page'] ?? '',
 				'credit_license' => $credit['license'] ?? '',
 				'credit_url'     => $credit['licenseUrl'] ?? '',
+				'faq'            => $s['faq'],
 			),
 			$img( $s['image'] )
 		);
@@ -245,8 +252,35 @@ function bbc_import_content() {
 				'projects'    => $linked,
 				'spot_x'      => $s['spot'] ? (string) $s['spot'][0] : '',
 				'spot_y'      => $s['spot'] ? (string) $s['spot'][1] : '',
+				'spot_lx'     => $s['spot'] ? (string) $s['spot'][2] : '',
+				'spot_ly'     => $s['spot'] ? (string) $s['spot'][3] : '',
+				'spot_side'   => $s['spot'] ? (string) $s['spot'][4] : '',
+				'pin'         => $s['pin'],
+				'faq'         => $s['faq'],
 			),
 			$img( $s['photo'] )
+		);
+	}
+
+	foreach ( $seed['stock'] as $i => $b ) {
+		$gallery = $imgs( $b['photos'] );
+		bbc_upsert(
+			'bb_stock',
+			$b['slug'],
+			array( 'post_title' => $b['name'], 'menu_order' => $i ),
+			array(
+				'gallery' => $gallery,
+				'kind'    => $b['kind'],
+				'price'   => (string) $b['price'],
+				'year'    => (string) $b['year'],
+				'km'      => (string) $b['km'],
+				'text'    => $b['text'],
+				'works'   => $b['works'],
+				'date'    => $b['date'],
+				'sold'    => $b['active'] ? '' : '1',
+				'post'    => $seed['contacts']['channel']['href'] . '/' . $b['post'],
+			),
+			$gallery[0] ?? 0
 		);
 	}
 
@@ -258,6 +292,7 @@ function bbc_import_content() {
 	$pages = array(
 		'glavnaya' => array( 'Главная', '', '' ),
 		'o-nas'    => array( 'О нас', '', 'templates/about.php' ),
+		'v-nalichii' => array( 'В наличии', '', 'templates/stock.php' ),
 		'process'  => array( 'Процесс', '', 'templates/process.php' ),
 		'kontakty' => array( 'Контакты', '', 'templates/contacts.php' ),
 		'politika' => array( $seed['policy']['title'], $policy, '' ),
@@ -276,29 +311,26 @@ function bbc_import_content() {
 		update_option( 'blogdescription', 'Кастом-ателье мотоциклов в Москве' );
 	}
 
-	if ( false === get_option( 'bbc_images', false ) ) {
-		$i = $seed['images'];
-		update_option(
-			'bbc_images',
+	$saved = get_option( 'bbc_images', array() );
+	$i     = $seed['images'];
+	update_option(
+		'bbc_images',
+		array_merge(
 			array(
-				'about'         => $img( $i['about'] ),
-				'philosophy'    => $img( $i['philosophy'] ),
-				'about_hero'    => $img( $i['about_hero'] ),
-				'services_hero' => $img( $i['services_hero'] ),
-				'projects_hero' => $img( $i['projects_hero'] ),
-				'styles_hero'   => $img( $i['styles_hero'] ),
-				'process_hero'  => $img( $i['process_hero'] ),
-				'workshop'      => $imgs( $i['workshop'] ),
-				'tiles'         => array_values( array_filter( array_map( static function ( $slug ) use ( $project_ids ) { return $project_ids[ $slug ] ?? 0; }, $i['tiles'] ) ) ),
-				'showcase'      => array_map(
+				'home'       => $img( $i['home'] ),
+				'about'      => $img( $i['about'] ),
+				'philosophy' => $img( $i['philosophy'] ),
+				'tiles'      => array_values( array_filter( array_map( static function ( $slug ) use ( $project_ids ) { return $project_ids[ $slug ] ?? 0; }, $i['tiles'] ) ) ),
+				'showcase'   => array_map(
 					static function ( $slide ) use ( $project_ids, $img ) {
 						return array( 'project' => $project_ids[ $slide['slug'] ] ?? 0, 'photo' => $img( $slide['photo'] ) );
 					},
 					$i['showcase']
 				),
-			)
-		);
-	}
+			),
+			is_array( $saved ) ? array_filter( $saved ) : array()
+		)
+	);
 
 	bbc_import_menu( $page_ids );
 	bbc_register_content_types();
@@ -328,6 +360,7 @@ function bbc_import_menu( $pages ) {
 			array( 'archive', 'bb_service', 'Услуги' ),
 			array( 'archive', 'bb_style', 'Мотоциклы' ),
 			array( 'archive', 'bb_project', 'Наши проекты' ),
+			array( 'page', $pages['v-nalichii'], 'В наличии' ),
 			array( 'page', $pages['process'], 'Процесс' ),
 			array( 'page', $pages['kontakty'], 'Контакты' ),
 		);
@@ -353,7 +386,7 @@ add_action(
 			return;
 		}
 		$pages = array();
-		foreach ( array( 'o-nas', 'process', 'kontakty' ) as $slug ) {
+		foreach ( array( 'o-nas', 'v-nalichii', 'process', 'kontakty' ) as $slug ) {
 			$page           = get_page_by_path( $slug );
 			$pages[ $slug ] = $page ? $page->ID : 0;
 		}
@@ -371,7 +404,7 @@ function bbc_import_screen() {
 	?>
 	<div class="bbc-box bbc-import">
 		<h2>Импорт материалов сайта</h2>
-		<p>Добавит 23 проекта, 13 услуг, 8 стилей, тексты, ролики, меню и страницы, а <?php echo count( $list ) > 0 ? esc_html( count( $list ) . ' фото и видео' ) : 'медиафайлы'; ?> загрузит в медиабиблиотеку. Уже созданное и отредактированное не перезаписывается, импорт можно запускать повторно.</p>
+		<p>Добавит <?php $bbc_s = bbc_seed(); echo esc_html( count( $bbc_s['projects'] ) . ' проекта, ' . count( $bbc_s['services'] ) . ' услуг, ' . count( $bbc_s['styles'] ) . ' стилей, ' . count( $bbc_s['stock'] ) . ' мотоциклов в наличии' ); ?>, тексты, ролики, меню и страницы, а <?php echo count( $list ) > 0 ? esc_html( count( $list ) . ' фото и видео' ) : 'медиафайлы'; ?> загрузит в медиабиблиотеку. Уже созданное и отредактированное не перезаписывается, импорт можно запускать повторно.</p>
 		<p><strong>Источник файлов:</strong>
 			<?php if ( $local ) : ?>
 				папка <code>wp-content/uploads/brobobber-import</code>

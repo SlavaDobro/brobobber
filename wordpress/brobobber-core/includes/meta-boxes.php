@@ -42,8 +42,13 @@ function bbc_post_fields() {
 			array( 'video_title', 'text', 'Подпись к ролику' ),
 			array( 'video_post', 'url', 'Ссылка на пост с роликом' ),
 			array( 'projects', 'projects', 'Работы по этой услуге' ),
+			array( 'faq', 'rows', 'Вопросы об услуге', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
+			array( 'pin', 'text', 'Короткое название на схеме мотоцикла' ),
 			array( 'spot_x', 'number', 'Отметка на схеме мотоцикла: слева, % (пусто — услуга станет кнопкой под схемой)' ),
 			array( 'spot_y', 'number', 'Отметка на схеме мотоцикла: сверху, %' ),
+			array( 'spot_lx', 'number', 'Подпись отметки: слева, %' ),
+			array( 'spot_ly', 'number', 'Подпись отметки: сверху, %' ),
+			array( 'spot_side', 'select', 'Подпись отметки: с какой стороны линии', array( '' => 'Автоматически', 't' => 'Сверху', 'b' => 'Снизу', 'l' => 'Слева', 'r' => 'Справа' ) ),
 		),
 		'bb_style'   => array(
 			array( 'lead', 'textarea', 'Описание стиля' ),
@@ -56,10 +61,23 @@ function bbc_post_fields() {
 					'value' => array( 'Значение', 'text' ),
 				),
 			),
+			array( 'faq', 'rows', 'Вопросы о стиле', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
 			array( 'credit_author', 'text', 'Автор фото (если фото не ваше)' ),
 			array( 'credit_page', 'url', 'Ссылка на источник фото' ),
 			array( 'credit_license', 'text', 'Лицензия фото' ),
 			array( 'credit_url', 'url', 'Ссылка на лицензию' ),
+		),
+		'bb_stock'   => array(
+			array( 'gallery', 'gallery', 'Фотографии (первая — главная)' ),
+			array( 'sold', 'check', 'Статус', 'Продан — убрать с сайта' ),
+			array( 'kind', 'select', 'Тип', array( 'project' => 'Готовый проект', 'donor' => 'Донор под проект' ) ),
+			array( 'price', 'number', 'Цена, ₽' ),
+			array( 'year', 'number', 'Год' ),
+			array( 'km', 'number', 'Пробег, км (0 — не указан)' ),
+			array( 'text', 'textarea', 'Описание' ),
+			array( 'works', 'lines', 'Что сделано (каждый пункт с новой строки)' ),
+			array( 'date', 'date', 'Цена и наличие на дату' ),
+			array( 'post', 'url', 'Объявление в Telegram-канале (ссылка на пост)' ),
 		),
 	);
 }
@@ -117,7 +135,7 @@ add_action(
 			}
 		}
 		// The first gallery photo of a project is its cover everywhere on the site.
-		if ( 'bb_project' === $post->post_type ) {
+		if ( in_array( $post->post_type, array( 'bb_project', 'bb_stock' ), true ) ) {
 			$gallery = (array) get_post_meta( $post_id, '_bb_gallery', true );
 			if ( ! empty( $gallery[0] ) ) {
 				set_post_thumbnail( $post_id, (int) $gallery[0] );

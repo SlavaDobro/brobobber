@@ -3,7 +3,7 @@
  * Field rendering and cleaning shared by the meta boxes and the settings screens.
  *
  * A field is [name, type, label, extra]. Types: text, url, email, number, textarea, lines,
- * rows (extra = columns), image, video, gallery, style, projects.
+ * rows (extra = columns), image, video, gallery, style, projects, select (extra = options), check, date.
  *
  * @package Brobobber_Core
  */
@@ -47,6 +47,7 @@ function bbc_render_control( $type, $control, $value, $extra = null ) {
 			break;
 		case 'url':
 		case 'email':
+		case 'date':
 			echo '<input type="' . esc_attr( $type ) . '" name="' . esc_attr( $control ) . '" value="' . esc_attr( (string) $value ) . '">';
 			break;
 		case 'image':
@@ -77,6 +78,16 @@ function bbc_render_control( $type, $control, $value, $extra = null ) {
 				echo '<label><input type="checkbox" name="' . esc_attr( $control ) . '[]" value="' . (int) $project->ID . '"' . checked( in_array( $project->ID, $chosen, true ), true, false ) . '> ' . esc_html( $project->post_title ) . '</label>';
 			}
 			echo '</div>';
+			break;
+		case 'select':
+			echo '<select name="' . esc_attr( $control ) . '">';
+			foreach ( (array) $extra as $key => $label ) {
+				echo '<option value="' . esc_attr( $key ) . '"' . selected( (string) $value, (string) $key, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select>';
+			break;
+		case 'check':
+			echo '<label><input type="checkbox" name="' . esc_attr( $control ) . '" value="1"' . checked( ! empty( $value ), true, false ) . '> ' . esc_html( (string) $extra ) . '</label>';
 			break;
 		case 'rows':
 			bbc_render_rows( $control, (array) $value, $extra );
@@ -169,6 +180,12 @@ function bbc_clean_field( $type, $raw, $extra = null ) {
 			return esc_url_raw( (string) $raw );
 		case 'email':
 			return sanitize_email( (string) $raw );
+		case 'select':
+			return isset( $extra[ (string) $raw ] ) ? (string) $raw : '';
+		case 'check':
+			return empty( $raw ) ? '' : '1';
+		case 'date':
+			return preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $raw ) ? (string) $raw : '';
 		case 'number':
 			return is_numeric( $raw ) ? (string) (float) $raw : '';
 		case 'image':
@@ -207,7 +224,7 @@ add_action(
 	'admin_enqueue_scripts',
 	static function ( $hook ) {
 		$screen = get_current_screen();
-		$ours   = $screen && ( in_array( $screen->post_type, array( 'bb_project', 'bb_service', 'bb_style' ), true ) || false !== strpos( (string) $hook, 'brobobber' ) );
+		$ours   = $screen && ( in_array( $screen->post_type, array( 'bb_project', 'bb_service', 'bb_style', 'bb_stock' ), true ) || false !== strpos( (string) $hook, 'brobobber' ) );
 		if ( ! $ours ) {
 			return;
 		}
