@@ -1,8 +1,8 @@
 <script>
   // The Brobobber Custom Club badge, drawn from the club's own logo (vector from the client,
   // .local/v2/logo.eps): the lettered ring, the crossed open-end wrenches and B M C. On load (and
-  // on `rev` changes, hover or tap) the wrenches give a quarter turn and swing back while the ring
-  // rolls a little. Under 80 px the ring is too fine to read and becomes a plain rim.
+  // on `rev` changes, hover or tap) the wrenches wind back, spin one full turn and settle with a small
+  // overshoot exactly where they started, so nothing ever jumps back; the ring rolls a little. Under 80 px the ring is too fine to read and becomes a plain rim.
   import { base } from '$app/paths'
 
   /** @type {{ size?: number, word?: boolean, rev?: unknown, ring?: boolean, class?: string }} */
@@ -19,23 +19,22 @@
   function blip() {
     if (turning || !tools || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     turning = true
-    const timing = { duration: 1300, easing: 'linear' }
+    const timing = { duration: 1400, easing: 'linear' }
     const run = [
       tools.animate([
-        { transform: 'rotate(0deg)' },
-        { transform: 'rotate(-8deg)', offset: .14, easing: 'cubic-bezier(.4, 0, .2, 1)' },
-        { transform: 'rotate(96deg)', offset: .5, easing: 'cubic-bezier(.5, 0, .5, 1)' },
-        { transform: 'rotate(90deg)', offset: .6, easing: 'cubic-bezier(.6, 0, .2, 1)' },
-        { transform: 'rotate(90deg)' },
+        { transform: 'rotate(0deg)', easing: 'cubic-bezier(.4, 0, .6, 1)' },
+        { transform: 'rotate(-10deg)', offset: .14, easing: 'cubic-bezier(.3, 0, .15, 1)' },
+        { transform: 'rotate(366deg)', offset: .72, easing: 'cubic-bezier(.4, 0, .2, 1)' },
+        { transform: 'rotate(360deg)' },
       ], timing),
       rim.animate([
-        { transform: 'rotate(0deg)', offset: .14, easing: 'cubic-bezier(.4, 0, .2, 1)' },
-        { transform: 'rotate(-12deg)', offset: .55, easing: 'cubic-bezier(.3, 0, .2, 1)' },
+        { transform: 'rotate(0deg)', offset: .14, easing: 'cubic-bezier(.3, 0, .15, 1)' },
+        { transform: 'rotate(-14deg)', offset: .6, easing: 'cubic-bezier(.4, 0, .2, 1)' },
         { transform: 'rotate(0deg)' },
       ], timing),
     ]
     // A hidden tab may never finish the animations; release the lock on a timer as well.
-    Promise.race([Promise.all(run.map(r => r.finished)), new Promise(r => setTimeout(r, 1500))])
+    Promise.race([Promise.all(run.map(r => r.finished)), new Promise(r => setTimeout(r, 1600))])
       .catch(() => {}).finally(() => { run.forEach(r => r.cancel()); turning = false })
   }
 
