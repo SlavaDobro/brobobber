@@ -5,7 +5,7 @@
   import Faq from '$lib/site/Faq.svelte'
   import { services, advantages, cardStyle } from '$lib/site/data.js'
   import { serviceFaq, processFaq } from '$lib/site/faq.js'
-  import { Check, Send, Search, Wrench, KeyRound } from '@lucide/svelte'
+  import { Check, Send, Search, Wrench, KeyRound, Phone } from '@lucide/svelte'
   import { hexPoints } from '$lib/site/service-icons.js'
   import videos from '$lib/site/videos.json'
   import PhotoWall from '$lib/site/PhotoWall.svelte'
@@ -43,9 +43,17 @@
 <section class="section">
   <div class="wrap two">
     <h2 class="h2">Что входит</h2>
-    <ul class="points">
-      {#each service.points as point}<li><Check size={18} />{point}</li>{/each}
-    </ul>
+    <div class="what">
+      <ul class="points">
+        {#each service.points as point}<li><Check size={18} />{point}</li>{/each}
+      </ul>
+      {#if service.note}<p class="note">{service.note}</p>{/if}
+      {#if service.phones?.length}
+        <ul class="phones" aria-label="Телефоны">
+          {#each service.phones as item}<li><a href={item.href}><Phone size={17} /><span class="phone">{item.phone}</span><span class="who">{item.name}</span></a></li>{/each}
+        </ul>
+      {/if}
+    </div>
   </div>
 </section>
 
@@ -62,7 +70,7 @@
   <section class="section">
     <div class="wrap two clip">
       <div class="clip-copy">
-        <h2 class="h2">Как это делаем</h2>
+        <h2 class="h2">{service.clipHeading ?? 'Как это делаем'}</h2>
         <p class="muted">{clip.title}.{#if clip.post} Ролик из нашего Telegram-канала.{/if}</p>
         {#if clip.post}<a class="link-steel" href={clip.post} target="_blank" rel="noopener">Открыть пост</a>{/if}
       </div>
@@ -135,6 +143,14 @@
   .points { display: grid; gap: 4px; }
   .points li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 18px; }
   .points :global(svg) { color: var(--steel); flex: none; margin-top: 4px; }
+  .what { display: grid; gap: 24px; }
+  .note { max-width: 60ch; font-size: 18px; line-height: 1.6; color: #ebebead9; }
+  .phones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .phones a { display: grid; grid-template-columns: auto auto; column-gap: 12px; align-items: center; padding: 14px 20px; border: 1px solid var(--rule); border-radius: 4px; transition: border-color .2s; }
+  .phones a:hover { border-color: var(--signal); }
+  .phones :global(svg) { grid-row: span 2; color: var(--signal); }
+  .phones .phone { font-family: var(--display); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .phones .who { font-size: 14px; color: var(--concrete); }
   .gallery-title { margin-bottom: 28px; }
   .clip { align-items: center; }
   .clip-copy { display: grid; gap: 16px; justify-items: start; }

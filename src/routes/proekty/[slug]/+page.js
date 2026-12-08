@@ -1,13 +1,17 @@
 import { error } from '@sveltejs/kit'
-import { projects, projectBySlug } from '$lib/site/data.js'
+import { projects } from '$lib/site/data.js'
+import { models, modelBySlug, modelOfBuild } from '$lib/site/models.js'
 
-export const entries = () => projects.map(p => ({ slug: p.slug }))
+// A model page lives at the model's slug. The old project addresses (/proekty/<build>) still work:
+// they open the model page with that build picked, and point search engines to the model address.
+export const entries = () => [...new Set([...models.map(m => m.slug), ...projects.map(p => p.slug)])].map(slug => ({ slug }))
 
 export function load({ params }) {
-  const project = projectBySlug(params.slug)
-  if (!project) error(404, 'Такого проекта нет')
-  const index = projects.indexOf(project)
-  const next = projects[(index + 1) % projects.length]
-  const more = projects.filter(p => p.slug !== project.slug && (p.brand === project.brand || p.style === project.style)).slice(0, 3)
-  return { project, next, more: more.length ? more : projects.filter(p => p !== project).slice(0, 3), topic: 'Кастомизация', requestTitle: 'Хотите похожий проект?' }
+  const model = modelBySlug(params.slug) ?? modelOfBuild(params.slug)
+  if (!model) error(404, 'Такой модели нет')
+  const pick = model.slug === params.slug ? '' : params.slug
+  const index = models.indexOf(model)
+  const others = models.filter(m => m !== model)
+  const more = [...others.filter(m => m.brand === model.brand), ...others.filter(m => m.brand !== model.brand)].slice(0, 3)
+  return { model, pick, next: models[(index + 1) % models.length], more, topic: 'Кастомизация', requestTitle: `Хотите доработать свой ${model.name.replace(/^(Harley-Davidson|Triumph|Suzuki|Yamaha|Indian|BMW) /, '')}?` }
 }

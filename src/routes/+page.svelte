@@ -1,6 +1,6 @@
 <script>
   import { base } from '$app/paths'
-  import HeroDoor from '$lib/site/HeroDoor.svelte'
+  import HeroPhoto from '$lib/site/HeroPhoto.svelte'
   import ProjectRail from '$lib/site/ProjectRail.svelte'
   import ServiceBike from '$lib/site/ServiceBike.svelte'
   import ProcessRoad from '$lib/site/ProcessRoad.svelte'
@@ -35,7 +35,7 @@
   <meta name="description" content="Кастомизация, тюнинг и обслуживание мотоциклов: Harley-Davidson, Triumph, Yamaha, BMW и другие. Мастерская в Москве, Марьино, Кнутовская, 14." />
 </svelte:head>
 
-<HeroDoor>
+<HeroPhoto>
   <div class="hero-copy">
     <h1 class="hero-title">Кастом-ателье мотоциклов в Москве</h1>
     <p class="lead">Строим кастомы, ставим тюнинг, обслуживаем и ремонтируем мотоциклы. Чаще всего это Harley-Davidson, Triumph, Yamaha и BMW, но берём и другие марки.</p>
@@ -44,7 +44,7 @@
       <a class="btn btn-line" href="{base}/proekty">Смотреть проекты</a>
     </div>
   </div>
-</HeroDoor>
+</HeroPhoto>
 
 <section class="section manifesto">
   <div class="wrap">

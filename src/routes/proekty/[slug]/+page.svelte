@@ -1,86 +1,99 @@
 <script>
+  // A model page (client edits 2.0): photos of every build on this model first, a switch between
+  // the builds, then one list of what the workshop can do with the model.
   import { base } from '$app/paths'
-  import { X, ChevronLeft, ChevronRight, Check, ArrowRight } from '@lucide/svelte'
+  import { X, ChevronLeft, ChevronRight, Check, ArrowRight, ArrowUpRight } from '@lucide/svelte'
   import Photo from '$lib/site/Photo.svelte'
   import Odometer from '$lib/site/Odometer.svelte'
-  import ProjectCard from '$lib/site/ProjectCard.svelte'
-  import { styles, photoSrc, plural, cardStyle } from '$lib/site/data.js'
+  import ModelCard from '$lib/site/ModelCard.svelte'
+  import { photoSrc, plural, cardStyle } from '$lib/site/data.js'
+  import { stock } from '$lib/site/stock.js'
   import videos from '$lib/site/videos.json'
 
   let { data } = $props()
-  let project = $derived(data.project)
-  let style = $derived(styles.find(s => s.slug === project.style))
+  let model = $derived(data.model)
+  let multi = $derived(model.builds.length > 1)
+  /** The build picked in the switch; '' shows the best photos of all of them. */
+  let pick = $derived(data.pick)
+  let build = $derived(model.builds.find(b => b.slug === pick) ?? (multi ? undefined : model.builds[0]))
+  let photos = $derived(build ? build.gallery : model.gallery)
+
   // The opening row: as many photos as it takes to fill the width, each one whole.
   let opening = $derived.by(() => {
     const row = []
     let sum = 0
-    for (const photo of project.gallery) {
+    for (const photo of photos) {
       row.push(photo)
       sum += photo.w / photo.h
       if (sum >= 2.1 || row.length === 3) break
     }
     return { row, sum }
   })
-  let restStart = $derived(opening.row.length)
-  let rest = $derived(project.gallery.slice(restStart))
-  let meta = $derived([
-    project.brand + (style ? `, ${style.name.toLowerCase()}` : ''),
-    project.works.length ? `${project.works.length} ${plural(project.works.length, ['работа', 'работы', 'работ'])} по проекту` : '',
-    project.year ? `${project.year} год` : '',
-  ].filter(Boolean).join('. ') + '.')
-  // Search snippet: the work list when there is one, otherwise the opening of the story.
-  let description = $derived(project.works.length
-    ? `${project.name}: ${project.works.length} ${plural(project.works.length, ['работа', 'работы', 'работ'])} в мастерской Brobobber. ${project.works.slice(0, 3).join('. ')}.`
-    : `${project.name} — проект мастерской Brobobber. ${(project.story ?? [])[0] ?? ''}`.slice(0, 300))
-  let clip = $derived(project.post ? videos.find(v => v.post === project.post) : undefined)
+  let rest = $derived(photos.slice(opening.row.length))
+
+  const brandless = (/** @type {string} */ name) => name.replace(/^(Harley-Davidson|Triumph|Suzuki|Yamaha|Indian|BMW) /, '')
+  let short = $derived(brandless(model.name))
+  let builds = $derived(model.builds.length)
+  let meta = $derived(`${builds} ${plural(builds, ['проект', 'проекта', 'проектов'])} в мастерской, ${model.photos} фото.`)
+  let clip = $derived(build?.post ? videos.find(v => v.post === build.post) : undefined)
+  let tuningTitle = $derived(multi || model.tuning.length > 1 ? `Что можно сделать с ${short}` : 'Что сделали')
+  let description = $derived(`${model.name} в мастерской Brobobber: ${meta.toLowerCase()} ${model.tuning.flatMap(([, items]) => items).slice(0, 3).join('. ')}.`.slice(0, 300))
+  // Bikes of this model on sale now.
+  let key = $derived(short.split(' ')[0])
+  let onSale = $derived(stock.filter(bike => bike.status === 'sale' && (bike.name.includes(key) || (key === 'Sportster' && /Forty/.test(bike.name)))))
+  const money = (/** @type {number} */ n) => !n ? 'цена по запросу' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
 
   /** @type {HTMLDialogElement} */ let viewer
   let shown = $state(0)
   /** @param {number} i */
   function open(i) { shown = i; viewer.showModal() }
   /** @param {number} d */
-  function step(d) { shown = (shown + d + project.gallery.length) % project.gallery.length }
+  function step(d) { shown = (shown + d + photos.length) % photos.length }
   /** @param {KeyboardEvent} e */
   function onkeydown(e) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }
 </script>
 
 <svelte:head>
-  <title>{project.name} — проект Brobobber</title>
+  <title>{model.name} — проекты и тюнинг в Brobobber</title>
   <meta name="description" content={description} />
+  {#if data.pick}<meta name="robots" content="noindex, follow" />{/if}
 </svelte:head>
 
 <section class="project-hero">
   <div class="wrap top">
     <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span>/</span><a href="{base}/proekty">Проекты</a><span>/</span></nav>
-    <h1 class="h1">{project.name}</h1>
+    <h1 class="h1">{model.name}</h1>
     <p class="meta">{meta}</p>
+    {#if multi}
+      <div class="builds" role="group" aria-label="Проекты на этой модели">
+        <button class:on={!pick} aria-pressed={!pick} onclick={() => pick = ''}>Лучшие фото</button>
+        {#each model.builds as item}
+          <button class:on={pick === item.slug} aria-pressed={pick === item.slug} onclick={() => pick = item.slug}>{brandless(item.name)}<i>{item.gallery.length}</i></button>
+        {/each}
+      </div>
+    {/if}
   </div>
-  {#if opening.row.length}
-    <div class="cover-row" style={`--sum:${opening.sum}`}>
-      {#each opening.row as photo, i}
-        <button style={`--a:${photo.w / photo.h}`} onclick={() => open(i)} aria-label={`Фото ${i + 1} на весь экран`}>
-          <Photo base={photo.src} alt={i === 0 ? project.name : ''} sizes="50vw" eager w={photo.w} h={photo.h} />
-        </button>
-      {/each}
-    </div>
-  {/if}
+  {#key photos}
+    {#if opening.row.length}
+      <div class="cover-row" style={`--sum:${opening.sum}`}>
+        {#each opening.row as photo, i}
+          <button style={`--a:${photo.w / photo.h}`} onclick={() => open(i)} aria-label={`Фото ${i + 1} на весь экран`}>
+            <Photo base={photo.src} alt={i === 0 ? (build?.name ?? model.name) : ''} sizes="50vw" eager w={photo.w} h={photo.h} />
+          </button>
+        {/each}
+      </div>
+    {/if}
+  {/key}
 </section>
 
-{#if project.specs.length}
-  <section class="section specs">
-    <div class="wrap grid3">
-      {#each project.specs as [value, unit, label]}<Odometer {value} {unit} {label} />{/each}
-    </div>
-  </section>
-{/if}
-
-{#if project.story?.length}
-  <section class="section">
+{#if build && (build.story?.length || build.post) || model.note}
+  <section class="section story-block">
     <div class="wrap two">
-      <h2 class="h2">История проекта</h2>
+      <h2 class="h2">{build && multi ? brandless(build.name) : 'О проекте'}</h2>
       <div class="story">
-        {#each project.story as paragraph, i}<p class:first={i === 0}>{paragraph}</p>{/each}
-        {#if project.post}<a class="link-steel" href={project.post} target="_blank" rel="noopener">Пост о проекте в Telegram-канале</a>{/if}
+        {#each build?.story ?? [] as paragraph, i}<p class:first={i === 0}>{paragraph}</p>{/each}
+        {#if model.note && (!build || !multi)}<p class:first={!build?.story?.length}>{model.note}</p>{/if}
+        {#if build?.post}<a class="link-steel" href={build.post} target="_blank" rel="noopener">Пост о проекте в Telegram-канале <ArrowUpRight size={14} /></a>{/if}
         {#if clip}
           <!-- svelte-ignore a11y_media_has_caption -->
           <video class="clip" src={`${base + clip.src}#t=0.6`} controls playsinline preload="metadata"></video>
@@ -90,34 +103,64 @@
   </section>
 {/if}
 
-{#if project.works.length}
-<section class="section">
-  <div class="wrap two">
-    <div class="sticky">
-      <h2 class="h2">Что сделали</h2>
-      <p class="muted">Полный список работ по мотоциклу — так, как его записали мастера.</p>
-      <a class="btn btn-signal" href="#zayavka">Обсудить похожий проект</a>
+{#if rest.length}
+  <section class="section photos">
+    <div class="wrap">
+      {#key photos}
+        <ul class="gallery">
+          {#each rest as photo, i}
+            <li>
+              <button onclick={() => open(i + opening.row.length)} aria-label={`Фото ${i + opening.row.length + 1} из ${photos.length}`}>
+                <Photo base={photo.src} alt={`${build?.name ?? model.name}, фото ${i + opening.row.length + 1}`} sizes="(max-width: 700px) 50vw, 25vw" w={photo.w} h={photo.h} />
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {/key}
     </div>
-    <ol class="works">
-      {#each project.works as work}<li><span class="n" aria-hidden="true"></span><span>{work}</span><Check size={16} /></li>{/each}
-    </ol>
-  </div>
-</section>
+  </section>
 {/if}
 
-{#if rest.length}
+{#if model.specs.length}
+  <section class="section specs">
+    <div class="wrap grid3">
+      {#each model.specs as [value, unit, label]}<Odometer {value} {unit} {label} />{/each}
+    </div>
+  </section>
+{/if}
+
+{#if model.tuning.length}
   <section class="section">
-    <div class="wrap">
-      <h2 class="h2 head">Фотографии</h2>
-      <ul class="gallery">
-        {#each rest as photo, i}
-          <li class:tall={photo.h > photo.w}>
-            <button onclick={() => open(i + restStart)} aria-label={`Фото ${i + restStart + 1} из ${project.gallery.length}`}>
-              <Photo base={photo.src} alt={`${project.name}, фото ${i + restStart + 1}`} sizes="(max-width: 700px) 50vw, 25vw" w={photo.w} h={photo.h} />
-            </button>
-          </li>
+    <div class="wrap two">
+      <div class="sticky">
+        <h2 class="h2">{tuningTitle}</h2>
+        <p class="muted">
+          {#if multi || model.tuning.length > 1}Всё это мы уже делали на {short}. Выберите, что нравится на фото, и обсудим ваш мотоцикл.{:else}Полный список работ по мотоциклу, как его записали мастера.{/if}
+        </p>
+        <a class="btn btn-signal" href="#zayavka">Обсудить мой {short}</a>
+      </div>
+      <div class="tuning">
+        {#each model.tuning as [group, items]}
+          <div class="group">
+            {#if group}<h3>{group}</h3>{/if}
+            <ul class="works">
+              {#each items as work}<li><span class="n" aria-hidden="true"></span><span>{work}</span><Check size={16} /></li>{/each}
+            </ul>
+          </div>
         {/each}
-      </ul>
+      </div>
+    </div>
+  </section>
+{/if}
+
+{#if onSale.length}
+  <section class="section sale">
+    <div class="wrap">
+      <a class="sale-strip" href="{base}/v-nalichii">
+        <span class="sale-label">Сейчас в продаже</span>
+        <span class="sale-list">{#each onSale as bike}<span>{bike.name}, {bike.year} · {money(bike.price)}</span>{/each}</span>
+        <ArrowRight size={20} />
+      </a>
     </div>
   </section>
 {/if}
@@ -125,18 +168,18 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="h2">Ещё проекты</h2>
-      <a class="next" href={`${base}/proekty/${data.next.slug}`}>Следующий: {data.next.name}<ArrowRight size={18} /></a>
+      <h2 class="h2">Другие модели</h2>
+      <a class="next" href={`${base}/proekty/${data.next.slug}`}>Следующая: {data.next.name}<ArrowRight size={18} /></a>
     </div>
-    <ul class="justified fill">{#each data.more as item}<li style={cardStyle(item)}><ProjectCard project={item} /></li>{/each}</ul>
+    <ul class="justified fill">{#each data.more as item}<li style={cardStyle(item)}><ModelCard model={item} /></li>{/each}</ul>
   </div>
 </section>
 
 <dialog class="viewer" bind:this={viewer} {onkeydown} aria-label="Просмотр фото">
-  {#if project.gallery[shown]}
-    <img src={photoSrc(project.gallery[shown].src).src} alt={`${project.name}, фото ${shown + 1}`} />
+  {#if photos[shown]}
+    <img src={photoSrc(photos[shown].src).src} alt={`${build?.name ?? model.name}, фото ${shown + 1}`} />
   {/if}
-  <p class="counter">{shown + 1} / {project.gallery.length}</p>
+  <p class="counter">{shown + 1} / {photos.length}</p>
   <button class="close" aria-label="Закрыть" onclick={() => viewer.close()}><X size={22} /></button>
   <button class="prev" aria-label="Предыдущее фото" onclick={() => step(-1)}><ChevronLeft size={26} /></button>
   <button class="nextb" aria-label="Следующее фото" onclick={() => step(1)}><ChevronRight size={26} /></button>
@@ -149,6 +192,12 @@
   .crumbs a:hover { color: var(--paper); }
   .h1 { max-width: 22ch; text-wrap: balance; }
   .meta { color: var(--concrete); font-size: 17px; }
+  /* The build switch: one row of plain tabs with the photo count. */
+  .builds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .builds button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 100px; font-size: 14px; color: var(--concrete); transition: color .2s, border-color .2s, background-color .2s; }
+  .builds button:hover { color: var(--paper); border-color: #ebebea59; }
+  .builds button.on { color: var(--asphalt); background: var(--paper); border-color: var(--paper); }
+  .builds i { font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; }
   /* Justified row: the height is what lets all the photos fit the width at their own proportions. */
   .cover-row { display: flex; justify-content: center; gap: 6px; padding-inline: var(--gutter);
     height: min(80vh, calc((var(--page-w, 100vw) - 2 * var(--gutter) - 12px) / var(--sum))); }
@@ -157,23 +206,32 @@
   .cover-row button:nth-child(2) :global(img) { animation-delay: .12s; }
   .cover-row button:nth-child(3) :global(img) { animation-delay: .24s; }
   @keyframes rollup { from { clip-path: inset(0 0 100% 0); transform: scale(1.08); } to { clip-path: inset(0 0 0 0); transform: scale(1); } }
+  .photos { padding-top: 16px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .specs { padding: clamp(48px, 6vw, 80px) 0; }
   .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   .sticky { position: sticky; top: calc(var(--header) + 32px); display: grid; gap: 18px; justify-items: start; }
   .story { display: grid; gap: 18px; max-width: 64ch; justify-items: start; }
   .story p { font-size: 18px; line-height: 1.65; color: #ebebead9; }
-  .story .clip { width: min(100%, 320px); aspect-ratio: 9 / 16; border-radius: 6px; background: var(--asphalt-2); object-fit: cover; margin-top: 8px; }
   .story p.first { font-size: clamp(20px, 1.8vw, 24px); color: var(--paper); }
-  .works li { display: grid; grid-template-columns: 18px 1fr 18px; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--rule); font-size: 17px; align-items: start; }
+  .story .link-steel { display: inline-flex; align-items: center; gap: 6px; }
+  .story .clip { width: min(100%, 320px); aspect-ratio: 9 / 16; border-radius: 6px; background: var(--asphalt-2); object-fit: cover; margin-top: 8px; }
+  .tuning { display: grid; gap: clamp(28px, 3vw, 40px); }
+  .group h3 { font-family: var(--display); font-weight: 700; font-stretch: 108%; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); margin-bottom: 6px; }
+  .works li { display: grid; grid-template-columns: 18px 1fr 18px; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 17px; align-items: start; }
   .works .n { width: 11px; height: 10px; margin-top: 8px; background: var(--signal); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
   .works :global(svg) { color: var(--steel); margin-top: 4px; }
-  .head { margin-bottom: 32px; }
-  .gallery { columns: 3 260px; column-gap: 16px; }
-  .gallery li { break-inside: avoid; margin-bottom: 16px; }
+  .gallery { columns: 4 240px; column-gap: 14px; }
+  .gallery li { break-inside: avoid; margin-bottom: 14px; }
   .gallery button { display: block; width: 100%; overflow: hidden; border-radius: 4px; cursor: zoom-in; }
   .gallery :global(img) { width: 100%; height: auto; transition: transform .6s var(--ease); }
   .gallery button:hover :global(img) { transform: scale(1.04); }
+  .sale { padding: 0; }
+  .sale-strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 20px 24px; border: 1px solid var(--signal); border-radius: 4px; background: linear-gradient(90deg, #d23f2a1a, transparent 70%); color: var(--paper); }
+  .sale-label { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); }
+  .sale-list { display: grid; gap: 4px; font-size: 16px; }
+  .sale-strip :global(svg) { transition: transform .25s var(--ease); }
+  .sale-strip:hover :global(svg) { transform: translateX(3px); }
   .next { display: inline-flex; align-items: center; gap: 8px; color: var(--steel); }
   .viewer { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0f100ef2; color: var(--paper); }
   .viewer::backdrop { background: transparent; }
@@ -184,13 +242,24 @@
   .prev { left: 20px; top: 50%; margin-top: -26px; }
   .nextb { right: 20px; top: 50%; margin-top: -26px; }
   .counter { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--concrete); }
+  @media (prefers-reduced-motion: reduce) {
+    .cover-row :global(img) { animation: none; }
+    .gallery :global(img), .builds button { transition: none; }
+  }
   @media (max-width: 860px) {
     .two { grid-template-columns: 1fr; }
     .sticky { position: static; }
     .grid3 { grid-template-columns: 1fr; }
-    /* Phones: the first photo across the width, the others share one row at equal height. */
+    /* Phones: the build tabs scroll sideways in one row instead of stacking up. */
+    .builds { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+    .builds button { flex: none; }
+    /* The first photo across the width, the others share one row at equal height. */
     .cover-row { flex-wrap: wrap; height: auto; }
     .cover-row button { flex: var(--a) 1 0; min-width: 0; height: auto; }
     .cover-row button:first-child { flex-basis: 100%; }
+    .gallery { columns: 2; column-gap: 10px; }
+    .gallery li { margin-bottom: 10px; }
+    .sale-strip { grid-template-columns: minmax(0, 1fr) auto; }
+    .sale-label { grid-column: 1 / -1; }
   }
 </style>

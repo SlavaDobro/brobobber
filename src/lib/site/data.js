@@ -49,7 +49,7 @@ export const nav = [
   { href: '/kontakty', label: 'Контакты' },
 ]
 
-/** @typedef {{ slug: string, name: string, short: string, lead: string, points: string[], photo: string, spot?: [number, number, number, number, 't' | 'b' | 'l' | 'r'], pin?: string, projects?: string[], video?: string, gallery?: string[] }} Service */
+/** @typedef {{ slug: string, name: string, short: string, lead: string, points: string[], photo: string, spot?: [number, number, number, number, 't' | 'b' | 'l' | 'r'], pin?: string, projects?: string[], video?: string, clipHeading?: string, gallery?: string[], note?: string, phones?: { name: string, phone: string, href: string }[] }} Service */
 /** `spot`: [dot x, dot y, line end x, line end y, side] in percent of the Sportster photo
  *  (/images/photos/poster/sportster-48: the workshop's own Sportster Forty Eight in Nardo grey,
  *  photographed in the showroom; original in .local/v2/attached/37.jpg). The label sits on that
@@ -107,7 +107,12 @@ export const services = [
   { slug: 'motoevakuator', name: 'Мотоэвакуатор', short: 'Перевозка мотоцикла по Москве и в другие города.',
     lead: 'Перевезём мотоцикл после поломки, покупки или в мастерскую. Грузим и крепим так, чтобы байк доехал без царапин.',
     points: ['Помощь при поломке в дороге', 'Доставка в мастерскую и обратно', 'Перевозка после покупки', 'Перевозка в другой город'],
-    photo: '/images/photos/evac/01', video: 'evac-1', gallery: ['/images/photos/evac/02', '/images/photos/evac/03', '/images/photos/evac/04', '/images/photos/evac/06', '/images/photos/evac/05'] },
+    photo: '/images/photos/evac/01', video: 'evac-1', gallery: ['/images/photos/evac/02', '/images/photos/evac/03', '/images/photos/evac/04', '/images/photos/evac/06', '/images/photos/evac/05'] },  { slug: 'arenda', name: 'Аренда мотоциклов', short: 'Кастомный мотоцикл для съёмки или мероприятия.',
+    lead: 'Даём наши кастомные мотоциклы на мероприятия, фотосессии, рекламные и киносъёмки, в клипы. Привезём мотоцикл на площадку и будем рядом всю съёмку.',
+    points: ['Мероприятия и презентации', 'Фото- и видеосъёмки, реклама', 'Кино и музыкальные клипы', 'Доставка мотоцикла на площадку', 'Сопровождение и помощь во время съёмки'],
+    note: 'Недавно наш мотоцикл снялся в клипе певицы BEARWOLF. Расскажите, что снимаете и какая нужна картинка, и мы подберём мотоцикл под задачу.',
+    phones: [{ name: 'Алексей', phone: '+7 925 485-26-61', href: 'tel:+79254852661' }, { name: 'Михаил', phone: '+7 926 147-51-67', href: 'tel:+79261475167' }],
+    photo: '/images/photos/rent/02', video: 'rent-1', clipHeading: 'Мотоцикл в кадре' },
 ]
 
 // The workshop has no projects of its own in these four styles: open-licence photos from

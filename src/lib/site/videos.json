@@ -20,6 +20,16 @@
   "post": ""
  },
  {
+  "id": "rent-1",
+  "title": "Наш мотоцикл в клипе BEARWOLF",
+  "src": "/video/rent-1.mp4",
+  "poster": "/video/rent-1.webp",
+  "w": 360,
+  "h": 640,
+  "duration": "0:30",
+  "post": ""
+ },
+ {
   "id": "tg-513-1",
   "title": "Harley-Davidson Fat Boy 2021 — новый проект",
   "src": "/video/tg-513-1.mp4",

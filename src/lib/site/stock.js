@@ -8,10 +8,24 @@
 // latest post about the bike; the list matches the channel's selection of 3 December 2026.
 
 /** @typedef {{ slug: string, name: string, kind: 'new' | 'commission' | 'used', status: 'sale' | 'sold' | 'hidden', place: 'workshop' | 'owner',
- *  year: number, km: number, price: number, sold?: number, date: string, photos: string[], text: string, works: string[], post: number, ad?: string }} StockBike */
+ *  year: number, km: number, kmNote?: string, price: number, sold?: number, date: string, photos: string[], text: string, works: string[], post?: number, ad?: string }} StockBike */
 
 /** @type {StockBike[]} */
 export const stock = [
+  {
+    slug: 'harley-davidson-forty-eight-nardo-gray', name: 'Harley-Davidson Sportster Forty-Eight Nardo Gray', kind: 'new', status: 'sale', place: 'workshop',
+    year: 2015, km: 0, kmNote: 'до 100', price: 1490000, date: '2026-12-08',
+    photos: ['/images/photos/48nardogray/20', '/images/photos/48nardogray/18', '/images/photos/48nardogray/21', '/images/photos/48nardogray/22', '/images/photos/48nardogray/19', '/images/photos/48nardogray/03'],
+    text: 'Один владелец по ПТС. Мотоцикл разобрали полностью и собрали заново, после сборки он проехал меньше 100 км. Инжектор, 70 л. с., до сотни за 5,5 с, максимальная 180 км/ч, расход 5–7 л на 100 км, бак 12 л, снаряжённая масса 220 кг. Юридически чистый, поможем поставить на учёт, довезём мотоэвакуатором или отправим ТК по России. Тест-драйв бесплатно, по записи.',
+    works: ['Разборка и покраска рамы, мотора, дисков, вилки и ещё больше 50 деталей', 'Бак в цвете Nardo Gray, кастомный лючок', 'Прямой руль, ЧПУ-грипсы, кастомные зеркала', 'LED-фара и LED-поворотники, боковая рамка номера с подсветкой', 'Выхлоп Vance & Hines Shortshots с флейтами', 'Кастомные крылья, выносы подножек, сиденье-боббер на пружинах', 'Перебрана вилка, новые амортизаторы, перенесена приборная панель', 'Новые свечи, масла, фильтры и АКБ'],
+  },
+  {
+    slug: 'harley-davidson-sportster-1200-white', name: 'Harley-Davidson Sportster 1200 White', kind: 'new', status: 'sale', place: 'workshop',
+    year: 2015, km: 0, kmNote: 'до 100', price: 0, date: '2026-12-08',
+    photos: ['/images/photos/48white/20', '/images/photos/48white/01', '/images/photos/48white/21', '/images/photos/48white/07', '/images/photos/48white/08', '/images/photos/48white/02'],
+    text: 'Один владелец по ПТС, после полной пересборки проехал меньше 100 км. Обслужен и готов к сезону. Инжектор, 70 л. с., до сотни за 5,5 с, максимальная 180 км/ч, расход 5–7 л на 100 км, снаряжённая масса 220 кг.',
+    works: ['Разборка и покраска рамы, мотора, дисков, вилки и ещё больше 50 деталей', 'Бак в молочном цвете Harley-Davidson, кастомный лючок', 'Прямой руль, ЧПУ-грипсы, кастомные зеркала', 'LED-фара и LED-поворотники, боковая рамка номера с подсветкой', 'Выхлоп Vance & Hines Shortshot с флейтами', 'Кастомные крылья, выносы подножек, сиденье-боббер на пружинах', 'Новая резина с индивидуальным дизайном', 'Перебрана вилка, новые амортизаторы, перенесена приборная панель', 'Новые свечи, масло, фильтры и АКБ'],
+  },
   {
     slug: 'triumph-bonneville-t100-scrambler', name: 'Triumph Bonneville T100 Scrambler', kind: 'commission', status: 'sale', place: 'workshop',
     year: 2015, km: 6500, price: 1400000, date: '2026-12-03', post: 357, ad: 'https://www.avito.ru/moskovskaya_oblast_troitsk/mototsikly_i_mototehnika/triumph_bonneville_2015_6_500_km_7862775502',

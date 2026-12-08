@@ -102,7 +102,7 @@
               <p class="text">{bike.text}</p>
               <dl class="dash">
                 <div><dt>Год</dt><dd>{bike.year}</dd></div>
-                <div><dt>Пробег</dt><dd>{bike.km ? bike.km.toLocaleString('ru-RU') : '—'}<small>{bike.km ? 'км' : ''}</small></dd></div>
+                <div><dt>Пробег</dt><dd>{bike.kmNote ?? (bike.km ? bike.km.toLocaleString('ru-RU') : '—')}<small>{bike.km || bike.kmNote ? 'км' : ''}</small></dd></div>
                 {#if sale}
                   <div class="price"><dt>Цена</dt><dd>{money(bike.price)}</dd></div>
                 {:else}
@@ -124,7 +124,7 @@
                 <p class="date"><Clock size={13} />Цена и наличие на {day(bike.date)}. {contacts.visit}.</p>
                 <div class="actions">
                   <a class="btn btn-signal" href="#zayavka">Узнать о мотоцикле</a>
-                  <a class="link-steel" href={`${contacts.channel.href}/${bike.post}`} target="_blank" rel="noopener">Пост в канале <ArrowUpRight size={14} /></a>
+                  {#if bike.post}<a class="link-steel" href={`${contacts.channel.href}/${bike.post}`} target="_blank" rel="noopener">Пост в канале <ArrowUpRight size={14} /></a>{/if}
                   {#if bike.ad}<a class="link-steel" href={bike.ad} target="_blank" rel="noopener">Объявление на Авито <ArrowUpRight size={14} /></a>{/if}
                 </div>
               {:else}

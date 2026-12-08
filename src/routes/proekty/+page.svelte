@@ -1,8 +1,7 @@
 <script>
-  // The builds as the workshop's archive. A registry board with the totals on instrument drums;
-  // the biggest build as the cover story with its specs and first works; filters as chrome tank
-  // emblems (makes) and stamped tags (styles); then every build as a card with its archive number
-  // punched on a plate and the work count on the strip under the photo.
+  // The archive by model (client edits 2.0): a registry board with the totals on instrument drums;
+  // the model with the most builds as the cover story; filters as chrome tank emblems (makes) and
+  // stamped tags (styles); then one card per model with the best photos and its tuning list inside.
   import { base } from '$app/paths'
   import { flip } from 'svelte/animate'
   import { fade } from 'svelte/transition'
@@ -10,31 +9,26 @@
   import Odometer from '$lib/site/Odometer.svelte'
   import ProcessRoad from '$lib/site/ProcessRoad.svelte'
   import Faq from '$lib/site/Faq.svelte'
+  import ModelCard from '$lib/site/ModelCard.svelte'
   import { ArrowRight, Wrench } from '@lucide/svelte'
   import { projects, styles, cardStyle, plural, photoAspect } from '$lib/site/data.js'
-  import photoWidths from '$lib/site/photo-widths.json'
+  import { models } from '$lib/site/models.js'
 
-  const brands = [...new Set(projects.map(p => p.brand))]
-  const usedStyles = styles.filter(s => projects.some(p => p.style === s.slug))
-  const totalWorks = projects.reduce((sum, p) => sum + p.works.length, 0)
-  // Cover story: the build with the longest work list.
-  const cover = [...projects].sort((a, b) => b.works.length - a.works.length)[0]
-  const coverStyle = styles.find(s => s.slug === cover.style)
-  // A wide shot with the whole bike for the cover: from the gallery, or from the same photo folder.
-  const folder = cover.gallery[0].src.replace(/\/[^/]+$/, '')
-  const coverPhoto = cover.gallery.find(g => photoAspect(g.src) >= 1.25)?.src
-    ?? Object.entries(photoWidths).filter(([k, v]) => ('/images/photos/' + k).startsWith(folder + '/') && v[2] >= 1.25).map(([k]) => '/images/photos/' + k)[0]
-    ?? cover.gallery[0].src
+  const brands = [...new Set(models.map(m => m.brand))]
+  const usedStyles = styles.filter(s => models.some(m => m.styles.includes(s.slug)))
+  // Cover story: the model with the most builds, on a wide shot with the whole bike.
+  const cover = [...models].sort((a, b) => b.builds.length - a.builds.length)[0]
+  const coverPhoto = (cover.gallery.find(g => photoAspect(g.src) >= 1.25) ?? cover.gallery[0]).src
+  const coverPoints = cover.tuning.map(([, items]) => items[0]).slice(0, 4)
   let brand = $state('')
   let style = $state('')
-  let shown = $derived(projects.filter(p => (!brand || p.brand === brand) && (!style || p.style === style)))
-  const styleName = (/** @type {string} */ slug) => styles.find(s => s.slug === slug)?.name ?? ''
-  const works = (/** @type {number} */ n) => `${n} ${plural(n, ['работа', 'работы', 'работ'])}`
+  let shown = $derived(models.filter(m => (!brand || m.brand === brand) && (!style || m.styles.includes(style))))
+  const count = (/** @type {number} */ n, /** @type {[string, string, string]} */ forms) => `${n} ${plural(n, forms)}`
 </script>
 
 <svelte:head>
-  <title>Наши проекты — Brobobber</title>
-  <meta name="description" content="Мотоциклы, которые прошли через мастерскую Brobobber: Harley-Davidson V-Rod, Triumph Rocket 3R, BMW K100, Yamaha V-Max и другие — со списком работ и фото." />
+  <title>Проекты по моделям — Brobobber</title>
+  <meta name="description" content="Проекты мастерской Brobobber по моделям: Harley-Davidson Sportster, Triumph Bonneville, Fat Boy, V-Rod, Rocket 3 R и другие. Фото всех сборок и список тюнинга для каждой модели." />
 </svelte:head>
 
 <section class="archive">
@@ -42,13 +36,13 @@
     <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span aria-hidden="true">/</span></nav>
     <div class="intro">
       <div>
-        <span class="kicker">Архив построек</span>
+        <span class="kicker">Архив по моделям</span>
         <h1 class="h1">Наши проекты</h1>
-        <p class="lead">Каждый мотоцикл здесь собран под конкретного владельца. Внутри проекта — полный список работ и фотографии.</p>
+        <p class="lead">Проекты на одной модели собраны в одну карточку. Внутри фото всех мотоциклов и список того, что мы делали с этой моделью.</p>
       </div>
       <div class="registry" aria-label="Архив в цифрах">
         <Odometer value={String(projects.length)} label={plural(projects.length, ['мотоцикл в архиве', 'мотоцикла в архиве', 'мотоциклов в архиве'])} />
-        <Odometer value={String(totalWorks)} label={plural(totalWorks, ['работа по списку', 'работы по спискам', 'работ по спискам'])} />
+        <Odometer value={String(models.length)} label={plural(models.length, ['модель', 'модели', 'моделей'])} />
         <Odometer value={String(brands.length)} label={plural(brands.length, ['марка', 'марки', 'марок'])} />
       </div>
     </div>
@@ -57,14 +51,11 @@
     <a class="cover" href={`${base}/proekty/${cover.slug}`}>
       <span class="cover-shot"><Photo base={coverPhoto} alt={cover.name} sizes="(max-width: 900px) 100vw, 55vw" cover eager /></span>
       <span class="cover-sheet">
-        <span class="cover-tag">Самый большой список работ</span>
+        <span class="cover-tag">Больше всего проектов</span>
         <span class="cover-name">{cover.name}</span>
-        <span class="cover-meta">{cover.brand} · {coverStyle?.name ?? ''} · {works(cover.works.length)}</span>
-        {#if cover.specs?.length}
-          <span class="cover-specs">{#each cover.specs as [v, u, l]}<span><b>{v}<small>{u}</small></b>{l}</span>{/each}</span>
-        {/if}
-        <span class="cover-works">{#each cover.works.slice(0, 4) as w}<span><Wrench size={13} />{w}</span>{/each}</span>
-        <span class="cover-go">Открыть проект <ArrowRight size={17} /></span>
+        <span class="cover-meta">{count(cover.builds.length, ['проект', 'проекта', 'проектов'])} · {cover.photos} фото · {count(cover.tuningCount, ['пункт', 'пункта', 'пунктов'])} тюнинга</span>
+        <span class="cover-works">{#each coverPoints as w}<span><Wrench size={13} />{w}</span>{/each}</span>
+        <span class="cover-go">Открыть модель <ArrowRight size={17} /></span>
       </span>
     </a>
   </div>
@@ -81,31 +72,17 @@
         <button class="stamp" class:on={!style} aria-pressed={!style} onclick={() => style = ''}>Любой стиль</button>
         {#each usedStyles as item}<button class="stamp" class:on={style === item.slug} aria-pressed={style === item.slug} onclick={() => style = style === item.slug ? '' : item.slug}>{item.name}</button>{/each}
       </div>
-      <p class="found" aria-live="polite">В архиве: <b>{shown.length}</b> из {projects.length}</p>
+      <p class="found" aria-live="polite">Моделей: <b>{shown.length}</b> из {models.length}</p>
     </div>
 
     {#if shown.length}
       <ul class="justified builds">
-        {#each shown as project (project.slug)}
-          <li style={cardStyle(project)} animate:flip={{ duration: 400 }} in:fade={{ duration: 250 }}>
-            <a class="build" href={`${base}/proekty/${project.slug}`}>
-              <span class="frame">
-                {#if project.gallery[0]}<Photo base={project.gallery[0].src} alt={project.name} sizes="(max-width: 700px) 85vw, 30vw" w={project.gallery[0].w} h={project.gallery[0].h} />{/if}
-                <span class="plate" aria-hidden="true">{project.brand}</span>
-              </span>
-              <span class="strip">
-                <span class="b-name">{project.name}</span>
-                <span class="b-meta">
-                  <span>{styleName(project.style)}</span>
-                  {#if project.works.length}<span class="b-works"><Wrench size={13} />{works(project.works.length)}</span>{:else if project.year}<span>{project.year}</span>{/if}
-                </span>
-              </span>
-            </a>
-          </li>
+        {#each shown as model (model.slug)}
+          <li style={cardStyle(model)} animate:flip={{ duration: 400 }} in:fade={{ duration: 250 }}><ModelCard {model} /></li>
         {/each}
       </ul>
     {:else}
-      <p class="empty">В этом сочетании проектов нет. <button class="link-steel" onclick={() => { brand = ''; style = '' }}>Сбросить фильтры</button></p>
+      <p class="empty">В этом сочетании моделей нет. <button class="link-steel" onclick={() => { brand = ''; style = '' }}>Сбросить фильтры</button></p>
     {/if}
   </div>
 </section>
@@ -144,11 +121,6 @@
   .cover-tag { justify-self: start; padding: 4px 10px; border: 1.5px solid var(--signal); border-radius: 2px; font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); transform: rotate(-2deg); }
   .cover-name { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.02; }
   .cover-meta { font-family: var(--display); font-weight: 600; font-stretch: 108%; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--concrete); }
-  .cover-specs { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--rule); border-radius: 3px; }
-  .cover-specs > span { flex: 1 1 0; display: grid; gap: 2px; padding: 10px 14px; font-size: 12px; color: var(--concrete); }
-  .cover-specs > span + span { border-left: 1px solid var(--rule); }
-  .cover-specs b { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--paper); }
-  .cover-specs small { font-size: .5em; margin-left: 4px; color: var(--concrete); }
   .cover-works { display: grid; gap: 6px; }
   .cover-works span { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--concrete); }
   .cover-works :global(svg) { flex: none; color: var(--signal); transform: translateY(2px); }
@@ -169,22 +141,6 @@
   .found { font-size: 14px; color: var(--concrete); }
   .found b { color: var(--paper); font-family: var(--display); }
   .empty { color: var(--concrete); }
-
-  /* Build cards */
-  .build { display: grid; gap: 0; background: #101010; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; transition: border-color .3s, transform .35s var(--ease); }
-  .build:hover { border-color: #ebebea40; transform: translateY(-3px); }
-  .frame { position: relative; display: block; aspect-ratio: var(--a, 3 / 4); overflow: hidden; background: var(--asphalt-2); }
-  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), filter .5s; }
-  .build:hover .frame :global(img) { transform: scale(1.04); filter: none; }
-  /* The archive number on a small riveted plate. */
-  .plate { position: absolute; left: 12px; top: 12px; padding: 4px 10px 3px; background: linear-gradient(180deg, #d9dcdf, #9ea3a8); color: #141414; border-radius: 2px;
-    font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 11px; letter-spacing: .16em; box-shadow: inset 0 1px 0 #fff8, 0 2px 4px #000a; }
-  .strip { display: grid; gap: 6px; padding: 14px 16px 16px; border-top: 2px solid #0a0a0a; }
-  .b-name { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.2; transition: color .2s; }
-  .build:hover .b-name { color: var(--paper); }
-  .b-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--concrete); }
-  .b-works { display: inline-flex; align-items: center; gap: 6px; }
-  .b-works :global(svg) { color: var(--signal); }
 
   @media (max-width: 960px) {
     .intro, .cover, .two { grid-template-columns: 1fr; }
