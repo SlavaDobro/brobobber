@@ -182,7 +182,12 @@
   /* The whole photo at the right edge (above the sign on phones), melting into the dark. */
   .gate-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; display: grid; place-items: center end; container-type: size; }
   .pic { aspect-ratio: 3 / 4; width: min(100cqw, 100cqh * .75); -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%); }
-  .gate-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .gate-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  /* Wide screens have room beside the title: a square frame trims a little shelf and floor
+     from the 3:4 photo so the bike stops being a strip at the edge. */
+  @media (min-width: 1600px) {
+    .pic { aspect-ratio: 1; width: min(100cqw, 100cqh); -webkit-mask: linear-gradient(90deg, transparent, #000 24%); mask: linear-gradient(90deg, transparent, #000 24%); }
+  }
   .gate::after { content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, #131313cc 0, #13131300 26%, #13131300 70%, #131313 100%), repeating-linear-gradient(180deg, #0000 0 46px, #00000040 46px 48px); }
   .gate-in { position: relative; z-index: 1; display: grid; gap: 22px; padding-top: calc(var(--header) + 40px); padding-bottom: clamp(40px, 6vw, 80px); container-type: inline-size; }
