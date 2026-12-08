@@ -3,11 +3,13 @@
 // to 'hidden' to take it off the site, or add a new object for a new one.
 // `kind`: 'new' — a new build of the workshop (one year of warranty); 'commission' — a bike the
 //   workshop built for a client, now sold on commission; 'used' — a used bike sold through the workshop.
-// `place`: 'workshop' — it stands in the workshop and can be seen; 'owner' — it is with its owner.
+// `place`: 'workshop' — it stands in the workshop and can be seen; 'owner' — it is with its owner;
+//   'ask' — not known yet, the master says where it is.
+// Sold bikes with an unknown final price keep `price: 0` and an empty `date`: the card then shows neither.
 // `post` is the Telegram post id with the full listing, `ad` the listing on Avito. Prices are from the
 // latest post about the bike; the list matches the channel's selection of 3 December 2026.
 
-/** @typedef {{ slug: string, name: string, kind: 'new' | 'commission' | 'used', status: 'sale' | 'sold' | 'hidden', place: 'workshop' | 'owner',
+/** @typedef {{ slug: string, name: string, kind: 'new' | 'commission' | 'used', status: 'sale' | 'sold' | 'hidden', place: 'workshop' | 'owner' | 'ask',
  *  year: number, km: number, kmNote?: string, price: number, sold?: number, date: string, photos: string[], text: string, works: string[], post?: number, ad?: string }} StockBike */
 
 /** @type {StockBike[]} */
@@ -29,14 +31,14 @@ export const stock = [
   {
     slug: 'triumph-bonneville-t100-scrambler', name: 'Triumph Bonneville T100 Scrambler', kind: 'commission', status: 'sale', place: 'workshop',
     year: 2015, km: 6500, price: 1400000, date: '2026-12-03', post: 357, ad: 'https://www.avito.ru/moskovskaya_oblast_troitsk/mototsikly_i_mototehnika/triumph_bonneville_2015_6_500_km_7862775502',
-    photos: ['/images/photos/stock/t100-scrambler-01', '/images/photos/stock/t100-scrambler-02', '/images/photos/stock/t100-scrambler-03', '/images/photos/stock/t100-scrambler-04', '/images/photos/stock/t100-scrambler-05'],
+    photos: ['/images/photos/stock/t100-scrambler-01', '/images/photos/stock/t100-scrambler-02', '/images/photos/stock/t100-scrambler-03', '/images/photos/stock/t100-scrambler-04', '/images/photos/stock/t100-scrambler-05', '/images/photos/stock/t100-scrambler-06', '/images/photos/stock/t100-scrambler-07', '/images/photos/stock/t100-scrambler-08'],
     text: 'Кастом BROBOBBER после полной реставрации, собран на дорогих фирменных комплектующих.',
     works: ['Поворотники MotoGadget', 'Выхлоп SuperTrapp', 'Фара Baja Designs LP6', 'Слайдеры, крышка цепи и кронштейн замка LSL', 'Сиденье SEKO, резина Shinko, цепь DiD Gold'],
   },
   {
     slug: 'triumph-bonneville-bobber', name: 'Triumph Bonneville Bobber Black', kind: 'commission', status: 'sale', place: 'workshop',
     year: 2019, km: 21000, price: 1800000, date: '2026-12-03', post: 500, ad: 'https://www.avito.ru/moskva/mototsikly_i_mototehnika/triumph_bonneville_bobber_2019_21_000_km_8144243618',
-    photos: ['/images/photos/stock/triumph-bobber-01', '/images/photos/stock/triumph-bobber-02', '/images/photos/stock/triumph-bobber-03', '/images/photos/stock/triumph-bobber-04'],
+    photos: ['/images/photos/stock/triumph-bobber-01', '/images/photos/stock/triumph-bobber-02', '/images/photos/stock/triumph-bobber-03', '/images/photos/stock/triumph-bobber-04', '/images/photos/stock/triumph-bobber-05', '/images/photos/stock/triumph-bobber-06', '/images/photos/stock/triumph-bobber-07', '/images/photos/stock/triumph-bobber-08'],
     text: 'Мотоцикл клиента, проект 2025 года в исполнении Black Edition. Сезонное ТО пройдено, вложений не требует.',
     works: ['Передние поворотники Motogadget', 'Задние поворотники Rizoma со стоп-сигналом', 'Сезонное ТО'],
   },
@@ -50,23 +52,59 @@ export const stock = [
   {
     slug: 'harley-davidson-heritage-114', name: 'Harley-Davidson Heritage Classic 114', kind: 'commission', status: 'sale', place: 'owner',
     year: 2019, km: 12400, price: 1700000, date: '2026-12-03', post: 524, ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/harley-davidson_heritage_classic_2019_12_400_km_8176066568',
-    photos: ['/images/photos/stock/heritage-114-01', '/images/photos/stock/heritage-114-02'],
+    photos: ['/images/photos/stock/heritage-114-01', '/images/photos/stock/heritage-114-02', '/images/photos/stock/heritage-114-03', '/images/photos/stock/heritage-114-04', '/images/photos/stock/heritage-114-05'],
     text: 'Законченный кастом BROBOBBER на 114-м моторе из коллекции нашего клиента: сел и поехал.',
     works: ['Диски, фара и обтекатель H.D. Fat Bob', 'Заднее крыло и подрамник собственного изготовления', 'Сиденье с подогревом, индивидуальный пошив', 'Поворотники Rizoma, выхлоп и руль Z-bar DC&CS', 'Цвет серый матовый AMG, резина Metzeler Marathon Ultra'],
   },
   {
     slug: 'harley-davidson-sportster-zillers', name: 'Harley-Davidson Sportster 1200 — Zillers Garage', kind: 'used', status: 'sale', place: 'workshop',
     year: 2001, km: 5500, price: 0, date: '2026-12-03', post: 527, ad: 'https://www.avito.ru/moskovskaya_oblast_troitsk/mototsikly_i_mototehnika/harley-davidson_sportster_1200_2001_5_500_km_8310510737',
-    photos: ['/images/photos/stock/zillers-01', '/images/photos/stock/zillers-02', '/images/photos/stock/zillers-03', '/images/photos/stock/zillers-04'],
+    photos: ['/images/photos/stock/zillers-01', '/images/photos/stock/zillers-02', '/images/photos/stock/zillers-03', '/images/photos/stock/zillers-04', '/images/photos/stock/zillers-05', '/images/photos/stock/zillers-06', '/images/photos/stock/zillers-07', '/images/photos/stock/zillers-08'],
     text: 'Необычный кастом от Zillers Garage. К нам он попал случайно и сразу понравился.',
     works: [],
   },
   {
     slug: 'yamaha-xv1900', name: 'Yamaha Raider 1900', kind: 'used', status: 'sale', place: 'workshop',
     year: 2009, km: 34000, price: 750000, date: '2026-12-03', post: 596, ad: 'https://www.avito.ru/moskva/mototsikly_i_mototehnika/yamaha_xv_1900_2009_34_000_km_8240683543',
-    photos: ['/images/photos/stock/raider-01', '/images/photos/stock/raider-02', '/images/photos/stock/raider-03', '/images/photos/stock/yamaha-xv1900-01', '/images/photos/stock/yamaha-xv1900-02'],
+    photos: ['/images/photos/stock/yamaha-xv1900-01', '/images/photos/stock/yamaha-xv1900-02', '/images/photos/stock/yamaha-xv1900-03', '/images/photos/stock/yamaha-xv1900-04', '/images/photos/stock/yamaha-xv1900-05', '/images/photos/stock/yamaha-xv1900-06', '/images/photos/stock/yamaha-xv1900-07', '/images/photos/stock/yamaha-xv1900-08'],
     text: 'Стоковый мотоцикл, хорошая база для кастома. Можно взять как есть или построить на нём проект у нас: тогда сделаем хорошую цену на работы.',
     works: [],
+  },
+  {
+    slug: 'harley-davidson-sportster-forty-eight-2012', name: 'Harley-Davidson Sportster 1200 Forty-Eight', kind: 'used', status: 'sale', place: 'ask',
+    year: 2012, km: 18500, price: 0, date: '2026-12-08', ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/harley-davidson_sportster_1200_2012_18_500_km_8471041319',
+    photos: ['/images/photos/stock/forty-eight-2012-01', '/images/photos/stock/forty-eight-2012-02', '/images/photos/stock/forty-eight-2012-03', '/images/photos/stock/forty-eight-2012-04', '/images/photos/stock/forty-eight-2012-05', '/images/photos/stock/forty-eight-2012-06', '/images/photos/stock/forty-eight-2012-07', '/images/photos/stock/forty-eight-2012-08'],
+    text: '', works: [],
+  },
+  {
+    slug: 'harley-davidson-sportster-1200-abs-2014', name: 'Harley-Davidson Sportster 1200 ABS', kind: 'used', status: 'sale', place: 'ask',
+    year: 2014, km: 33000, price: 0, date: '2026-12-08', ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/harley-davidson_sportster_1200_2014_33000_km_8252833166',
+    photos: ['/images/photos/stock/sportster-abs-2014-01', '/images/photos/stock/sportster-abs-2014-02', '/images/photos/stock/sportster-abs-2014-03', '/images/photos/stock/sportster-abs-2014-04', '/images/photos/stock/sportster-abs-2014-05', '/images/photos/stock/sportster-abs-2014-06', '/images/photos/stock/sportster-abs-2014-07'],
+    text: '', works: [],
+  },
+  {
+    slug: 'harley-davidson-sportster-1200-2017', name: 'Harley-Davidson Sportster 1200', kind: 'used', status: 'sale', place: 'ask',
+    year: 2017, km: 15700, price: 0, date: '2026-12-08', ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/harley-davidson_sportster_1200_2017_15700_km_7888518127',
+    photos: ['/images/photos/stock/sportster-2017-01', '/images/photos/stock/sportster-2017-02', '/images/photos/stock/sportster-2017-03', '/images/photos/stock/sportster-2017-04', '/images/photos/stock/sportster-2017-05', '/images/photos/stock/sportster-2017-06', '/images/photos/stock/sportster-2017-07', '/images/photos/stock/sportster-2017-08'],
+    text: '', works: [],
+  },
+  {
+    slug: 'suzuki-boulevard-c90', name: 'Suzuki Boulevard C90', kind: 'used', status: 'sale', place: 'ask',
+    year: 2016, km: 32600, price: 0, date: '2026-12-08', ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/suzuki_boulevard_c90_2016_32_600_km_8431715130',
+    photos: ['/images/photos/stock/suzuki-c90-01', '/images/photos/stock/suzuki-c90-02', '/images/photos/stock/suzuki-c90-03', '/images/photos/stock/suzuki-c90-04', '/images/photos/stock/suzuki-c90-05', '/images/photos/stock/suzuki-c90-06', '/images/photos/stock/suzuki-c90-07', '/images/photos/stock/suzuki-c90-08'],
+    text: '', works: [],
+  },
+  {
+    slug: 'ktm-390-adventure', name: 'KTM 390 Adventure', kind: 'used', status: 'sold', place: 'ask',
+    year: 2022, km: 28000, price: 0, date: '',
+    photos: ['/images/photos/stock/ktm-390-01', '/images/photos/stock/ktm-390-02', '/images/photos/stock/ktm-390-03', '/images/photos/stock/ktm-390-04', '/images/photos/stock/ktm-390-05', '/images/photos/stock/ktm-390-06', '/images/photos/stock/ktm-390-07'],
+    text: '', works: [],
+  },
+  {
+    slug: 'husqvarna-fe-450', name: 'Husqvarna FE 450', kind: 'used', status: 'sold', place: 'ask',
+    year: 2019, km: 2000, price: 0, date: '',
+    photos: ['/images/photos/stock/husqvarna-fe450-01', '/images/photos/stock/husqvarna-fe450-02', '/images/photos/stock/husqvarna-fe450-03', '/images/photos/stock/husqvarna-fe450-04', '/images/photos/stock/husqvarna-fe450-05', '/images/photos/stock/husqvarna-fe450-06'],
+    text: '', works: [],
   },
   {
     slug: 'indian-scout-bobber', name: 'Indian Scout Bobber ABS', kind: 'used', status: 'hidden', place: 'workshop',
@@ -77,15 +115,10 @@ export const stock = [
   },
 ]
 
-/** Bikes from the same selection that have no photos or price on the channel: shown as a list
- *  with their Avito listings. Move one into `stock` once its photos arrive. */
-export const stockAds = [
-  { name: 'Harley-Davidson Sportster 1200 Forty-Eight', year: 2012, km: 18500, ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/harley-davidson_sportster_1200_2012_18_500_km_8471041319' },
-  { name: 'Harley-Davidson Sportster 1200 ABS', year: 2014, km: 33000, ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/harley-davidson_sportster_1200_2014_33000_km_8252833166' },
-  { name: 'KTM 390 Adventure', year: 2022, km: 28000, ad: 'https://www.avito.ru/moskva/mototsikly_i_mototehnika/ktm_390_adventure_2022_28_000_km_8112141881' },
-  { name: 'Suzuki Boulevard C90', year: 2016, km: 32600, ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/suzuki_boulevard_c90_2016_32_600_km_8431715130' },
-  { name: 'Husqvarna FE 450', year: 2019, km: 2000, ad: 'https://www.avito.ru/moskovskaya_oblast_voskresenskoe/mototsikly_i_mototehnika/husqvarna_fe_450_2019_2_000_km_8326635904' },
-]
+/** Bikes from the same selection that have no photos yet: shown as a plain list with their
+ *  Avito listings, as { name, year, km, ad }. Move one into `stock` once its photos arrive. */
+/** @type {{ name: string, year: number, km: number, ad: string }[]} */
+export const stockAds = []
 
 /** The three kinds, as the client named them, with what each means for the warranty. */
 export const stockKinds = {
@@ -98,4 +131,5 @@ export const stockKinds = {
 export const stockPlaces = {
   workshop: { name: 'В мастерской', note: 'Можно приехать и посмотреть' },
   owner: { name: 'У владельца', note: 'Показ по договорённости' },
+  ask: { name: 'Где посмотреть', note: 'уточните у мастера' },
 }

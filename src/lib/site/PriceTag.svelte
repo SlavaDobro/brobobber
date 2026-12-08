@@ -2,10 +2,11 @@
   // A card price tag on a string, the kind a workshop hangs on a mirror: punched hole, kind of
   // offer, price, year and mileage. Place it inside a positioned element; it hangs from the top
   // edge and swings back a little when its parent (any element with .tag-host) is hovered.
-  /** `was`: the first price of a sold bike, shown struck through. */
-  /** @type {{ kind: string, price: number, was?: number, year: number, km?: number, swing?: number, size?: 'm' | 'l' }} */
-  let { kind, price, was = 0, year, km = 0, swing = -6, size = 'm' } = $props()
-  const money = (/** @type {number} */ n) => !n ? 'Цена по запросу' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
+  /** `was`: the first price of a sold bike, shown struck through. `sold`: a sold bike whose final
+   *  price is not known shows the word instead of «по запросу». */
+  /** @type {{ kind: string, price: number, was?: number, sold?: boolean, year: number, km?: number, swing?: number, size?: 'm' | 'l' }} */
+  let { kind, price, was = 0, sold = false, year, km = 0, swing = -6, size = 'm' } = $props()
+  const money = (/** @type {number} */ n) => !n ? (sold ? 'Продан' : 'Цена по запросу') : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
 </script>
 
 <span class={`hang ${size}`} style={`--swing:${swing}deg`} aria-hidden="true">

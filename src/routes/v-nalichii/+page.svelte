@@ -78,7 +78,7 @@
             <div class="gallery">
               <div class="shot tag-host">
                 <Photo base={bike.photos[n]} alt={`${bike.name}, фото ${n + 1}`} sizes="(max-width: 900px) 100vw, 46vw" />
-                <PriceTag kind={sale ? stockKinds[bike.kind].short : 'Продан'} price={sale ? bike.price : bike.sold ?? bike.price} was={sale ? 0 : bike.price} year={bike.year} km={bike.km} swing={i % 2 ? 5 : -6} size="l" />
+                <PriceTag kind={sale || !(bike.sold || bike.price) ? stockKinds[bike.kind].short : 'Продан'} price={sale ? bike.price : bike.sold ?? bike.price} was={sale ? 0 : bike.price} sold={!sale} year={bike.year} km={bike.km} swing={i % 2 ? 5 : -6} size="l" />
               </div>
               {#if bike.photos.length > 1}
                 <div class="frames" role="group" aria-label="Фото">
@@ -99,13 +99,13 @@
                 {/if}
               </div>
               <h2 class="name">{bike.name}</h2>
-              <p class="text">{bike.text}</p>
+              {#if bike.text}<p class="text">{bike.text}</p>{/if}
               <dl class="dash">
                 <div><dt>Год</dt><dd>{bike.year}</dd></div>
                 <div><dt>Пробег</dt><dd>{bike.kmNote ?? (bike.km ? bike.km.toLocaleString('ru-RU') : '—')}<small>{bike.km || bike.kmNote ? 'км' : ''}</small></dd></div>
                 {#if sale}
                   <div class="price"><dt>Цена</dt><dd>{money(bike.price)}</dd></div>
-                {:else}
+                {:else if bike.sold || bike.price}
                   <div class="price"><dt>Продан за</dt><dd>{#if bike.sold && bike.sold !== bike.price}<s>{money(bike.price)}</s> {/if}{money(bike.sold ?? bike.price)}</dd></div>
                 {/if}
               </dl>
@@ -128,7 +128,7 @@
                   {#if bike.ad}<a class="link-steel" href={bike.ad} target="_blank" rel="noopener">Объявление на Авито <ArrowUpRight size={14} /></a>{/if}
                 </div>
               {:else}
-                <p class="date">Продан {day(bike.date)}. Нужен похожий — подберём или построим.</p>
+                <p class="date">{#if bike.date}Продан {day(bike.date)}. {/if}Нужен похожий — подберём или построим.</p>
                 <div class="actions"><a class="btn btn-line" href="#zayavka">Хочу такой же</a></div>
               {/if}
             </div>
