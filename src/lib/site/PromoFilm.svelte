@@ -3,6 +3,8 @@
   // part (the one accent here) and a silent five-second teaser from the workshop plays once behind
   // the start button. Under the screen are the film's own four chapters, named by its captions:
   // a chapter starts the film with sound from its timecode, and its strip fills while it plays.
+  // `wide` is the home page cut: the screen runs edge to edge and opens with the scroll, from a
+  // narrow inset 2.39:1 slit to the full 16:9 frame, as if the curtain moved with your finger.
   import { onMount } from 'svelte'
   import { base } from '$app/paths'
   import { Play } from '@lucide/svelte'
@@ -13,6 +15,9 @@
     { at: 22.5, end: 28.5, title: 'Качество, проверенное временем', thumb: 'promo-ch3' },
     { at: 28.5, end: 40.1, title: 'Ваш мотоцикл — наше искусство', thumb: 'promo-ch4' },
   ]
+  /** @type {{ wide?: boolean }} */
+  let { wide = false } = $props()
+
   const tc = (/** @type {number} */ s) => `0:${String(Math.floor(s)).padStart(2, '0')}`
 
   /** @type {HTMLElement} */ let el
@@ -38,7 +43,16 @@
       } else teaser?.pause()
     }, { threshold: .35 })
     io.observe(el)
-    return () => io.disconnect()
+    // Wide: the aperture follows the scroll, open once the screen's top has risen 3/4 of a screen.
+    let frame = 0
+    const open = () => {
+      frame = 0
+      const top = el.querySelector('.screen')?.getBoundingClientRect().top ?? 0
+      el.style.setProperty('--o', String(Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight * .75)))))
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(open) }
+    if (wide && !still) { open(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll) }
+    return () => { io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); cancelAnimationFrame(frame) }
   })
 
   function start(/** @type {number} */ at) {
@@ -49,7 +63,13 @@
   }
 </script>
 
-<div class="film" class:armed class:seen class:playing bind:this={el}>
+<div class="film" class:wide class:armed class:seen class:playing bind:this={el}>
+  {#if wide}
+    <div class="wrap film-head">
+      <h2 class="film-title">Фильм о мастерской</h2>
+      <span class="film-meta">Brobobber · Custom Club Moscow · 0:40</span>
+    </div>
+  {/if}
   <div class="screen">
     {#if playing}
       <!-- svelte-ignore a11y_media_has_caption -->
@@ -62,12 +82,13 @@
         <span class="play" aria-hidden="true"><svg viewBox="-12 -12 24 24"><polygon points="5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96" /></svg><Play size={26} fill="currentColor" /></span>
         <span class="start-text"><b>Смотреть фильм</b><small>0:40 · со звуком</small></span>
       </button>
-      <span class="slate" aria-hidden="true">Brobobber · Custom Club Moscow</span>
+      {#if !wide}<span class="slate" aria-hidden="true">Brobobber · Custom Club Moscow</span>{/if}
     {/if}
     <span class="bar top" aria-hidden="true"></span>
     <span class="bar bottom" aria-hidden="true"></span>
   </div>
 
+  <div class:wrap={wide}>
   <ol class="chapters" aria-label="Главы фильма">
     {#each chapters as c}
       <li>
@@ -81,10 +102,11 @@
       </li>
     {/each}
   </ol>
+  </div>
 </div>
 
 <style>
-  .film { display: grid; gap: 14px; }
+  .film { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .screen { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -36px #000, inset 0 0 0 1px #ebebea14; }
   .screen video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: #000; }
   .teaser { pointer-events: none; }
@@ -128,8 +150,24 @@
   .track { grid-column: 1 / -1; align-self: end; height: 2px; background: #ebebea1f; overflow: hidden; }
   .track i { display: block; height: 100%; background: var(--signal); transform-origin: left; transition: transform .25s linear; }
 
+  /* Wide (home): edge to edge, scaled in and letterboxed until the scroll opens it (--o, 0 to 1).
+     Without script or with reduced motion --o is unset and the screen simply stands open. */
+  .film.wide { gap: 16px; }
+  .film-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; }
+  .film-title { font-family: var(--display); font-weight: 750; font-stretch: 112%; font-size: clamp(15px, 1.4vw, 19px); letter-spacing: .22em; text-transform: uppercase; }
+  .film-meta { font-family: var(--display); font-weight: 650; font-stretch: 110%; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--concrete); }
+  .film.wide .screen { aspect-ratio: auto; height: min(56.25vw, calc(100svh - 72px)); border-radius: calc((1 - var(--o, 1)) * 14px); scale: calc(.9 + .1 * var(--o, 1)); box-shadow: none; }
+  /* Once the film plays the frame stands fully open, wherever the scroll is. */
+  .film.wide.playing .screen { scale: 1; border-radius: 0; }
+  .film.wide .bar { height: 14%; transition: none; }
+  .film.wide .bar.top { transform: translateY(calc(-101% * var(--o, 1))); }
+  .film.wide .bar.bottom { transform: translateY(calc(101% * var(--o, 1))); }
+
   @media (max-width: 760px) {
-    .chapters { grid-template-columns: 1fr 1fr; gap: 8px; }
+    /* Chapters become one swipeable row so the film block stays short on a phone. */
+    .chapters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .chapters::-webkit-scrollbar { display: none; }
+    .chapters li { scroll-snap-align: start; }
     .chapters button { grid-template-columns: 1fr; row-gap: 6px; padding: 8px 8px 10px; }
     .name { font-size: 14px; }
     .play { width: 64px; height: 64px; }
