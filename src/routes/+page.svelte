@@ -8,6 +8,7 @@
   import Faq from '$lib/site/Faq.svelte'
   import Photo from '$lib/site/Photo.svelte'
   import VideoReel from '$lib/site/VideoReel.svelte'
+  import PromoFilm from '$lib/site/PromoFilm.svelte'
   import PhotoSlides from '$lib/site/PhotoSlides.svelte'
   import StockTeaser from '$lib/site/StockTeaser.svelte'
   import WhyPlates from '$lib/site/WhyPlates.svelte'
@@ -98,6 +99,16 @@
         <a class="btn btn-line" href="{base}/o-nas">О мастерской</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2">Фильм о мастерской</h2>
+      <p>Сорок секунд из Brobobber: мастерская, детали и дорога. Выберите главу, чтобы начать с неё.</p>
+    </div>
+    <PromoFilm />
   </div>
 </section>
 

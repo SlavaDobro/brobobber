@@ -12,11 +12,11 @@
   import Reviews from '$lib/site/Reviews.svelte'
   import ServiceIndex from '$lib/site/ServiceIndex.svelte'
   import WhyPlates from '$lib/site/WhyPlates.svelte'
-  import { Phone, Send, MapPin, Play } from '@lucide/svelte'
+  import PromoFilm from '$lib/site/PromoFilm.svelte'
+  import { Phone, Send, MapPin } from '@lucide/svelte'
   import { projects, contacts, mapLinks, services } from '$lib/site/data.js'
 
   const master = contacts.phones[0]
-  let playing = $state(false)
   // The story told by the workshop itself (client edits 2.0).
   const history = [
     { mark: '2016', unit: 'год', title: 'Сначала для себя', text: 'Три брата годами дорабатывали мотоциклы для себя, а в 2016 году открыли мастерскую.' },
@@ -116,21 +116,11 @@
   </div>
 </section>
 
-<!-- A short film about the workshop: widescreen, with the poster until it is played. -->
+<!-- The workshop film: letterboxed screen with the film's chapters under it. -->
 <section class="section film-section">
   <div class="wrap">
     <h2 class="h2 head">Фильм о мастерской</h2>
-    <div class="cinema">
-      {#if playing}
-        <!-- svelte-ignore a11y_media_has_caption -->
-        <video src="{base}/video/promo-1.mp4" poster="{base}/video/promo-1.webp" controls autoplay playsinline></video>
-      {:else}
-        <button class="reel-poster" onclick={() => playing = true} aria-label="Смотреть фильм о мастерской" style={`background-image:url(${base}/video/promo-1.webp)`}>
-          <span class="play" aria-hidden="true"><svg viewBox="-12 -12 24 24"><polygon points="5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96" /></svg><Play size={26} fill="currentColor" /></span>
-          <span class="film-cap">Brobobber · 0:40</span>
-        </button>
-      {/if}
-    </div>
+    <PromoFilm />
   </div>
 </section>
 
@@ -219,17 +209,6 @@
   .passport footer .link-steel { display: inline-flex; align-items: center; gap: 6px; }
 
   /* Film: a widescreen frame with letterbox bars. */
-  .cinema { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -36px #000, inset 0 0 0 1px #ebebea14; }
-  .cinema video { width: 100%; height: 100%; display: block; background: #000; }
-  .reel-poster { position: absolute; inset: 0; display: grid; place-items: center; background: center / cover no-repeat; }
-  .reel-poster::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #000000a6, transparent 22%, transparent 70%, #000000c0); }
-  .play { position: relative; width: 84px; height: 84px; display: grid; place-items: center; color: #fff; transition: transform .4s var(--ease); }
-  .play svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .play polygon { fill: var(--signal); }
-  .play :global(svg.lucide) { position: relative; margin-left: 4px; }
-  .reel-poster:hover .play { transform: scale(1.06) rotate(30deg); }
-  .reel-poster:hover .play :global(svg.lucide) { transform: rotate(-30deg); }
-  .film-cap { position: absolute; left: 20px; bottom: 16px; font-family: var(--display); font-weight: 700; font-stretch: 108%; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--paper); }
 
   /* Logbook */
   .log { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 40px; align-items: start; }
