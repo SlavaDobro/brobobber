@@ -8,7 +8,6 @@
   import Faq from '$lib/site/Faq.svelte'
   import Photo from '$lib/site/Photo.svelte'
   import VideoReel from '$lib/site/VideoReel.svelte'
-  import PromoFilm from '$lib/site/PromoFilm.svelte'
   import PhotoSlides from '$lib/site/PhotoSlides.svelte'
   import StockTeaser from '$lib/site/StockTeaser.svelte'
   import WhyPlates from '$lib/site/WhyPlates.svelte'
@@ -46,11 +45,6 @@
     </div>
   </div>
 </HeroPhoto>
-
-<!-- Right under the hero: the workshop film, opening with the scroll. -->
-<section class="film-top">
-  <PromoFilm wide />
-</section>
 
 <section class="section manifesto">
   <div class="wrap">
@@ -174,7 +168,6 @@
   .hero-copy { display: grid; gap: 20px; max-width: 640px; }
   .hero-title { font-family: var(--display); font-weight: 600; font-stretch: 94%; font-size: clamp(26px, 3vw, 40px); line-height: 1.08; }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .film-top { padding: clamp(40px, 6vw, 80px) 0 clamp(8px, 2vw, 24px); }
   .manifesto-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
   /* Brick wall: mortar lines drawn as a small tiling SVG, darkened towards the edges. */
   .wall { position: relative; align-self: stretch; display: grid; align-content: center; padding: clamp(28px, 4vw, 56px); border-radius: 4px; overflow: hidden;

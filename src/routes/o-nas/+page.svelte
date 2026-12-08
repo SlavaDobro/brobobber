@@ -58,6 +58,11 @@
   </div>
 </section>
 
+<!-- Right under the gate: the workshop film, its frame opening with the scroll. -->
+<section class="film-top">
+  <PromoFilm wide />
+</section>
+
 <!-- Workshop registration document and the master's pass. -->
 <section class="section">
   <div class="wrap papers">
@@ -116,14 +121,6 @@
   </div>
 </section>
 
-<!-- The workshop film: letterboxed screen with the film's chapters under it. -->
-<section class="section film-section">
-  <div class="wrap">
-    <h2 class="h2 head">Фильм о мастерской</h2>
-    <PromoFilm />
-  </div>
-</section>
-
 <!-- Philosophy, painted on the wall. -->
 <section class="section wall">
   <div class="wrap">
@@ -166,6 +163,8 @@
 
 <style>
   .head { margin-bottom: 32px; }
+
+  .film-top { padding: clamp(40px, 6vw, 80px) 0 clamp(8px, 2vw, 24px); }
 
   /* Gate */
   .gate { position: relative; min-height: min(86svh, 820px); display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--rule); }
