@@ -493,12 +493,22 @@
     "h": 2133
    },
    {
+    "src": "/images/photos/fatboy/13",
+    "w": 1600,
+    "h": 2133
+   },
+   {
     "src": "/images/photos/fatboy/06",
     "w": 1600,
     "h": 2133
    },
    {
     "src": "/images/photos/fatboy/07",
+    "w": 1600,
+    "h": 2133
+   },
+   {
+    "src": "/images/photos/fatboy/12",
     "w": 1600,
     "h": 2133
    },
@@ -521,21 +531,6 @@
     "src": "/images/photos/fatboy/11",
     "w": 1600,
     "h": 2133
-   },
-   {
-    "src": "/images/photos/tg-513/01",
-    "w": 600,
-    "h": 800
-   },
-   {
-    "src": "/images/photos/tg-513/02",
-    "w": 600,
-    "h": 800
-   },
-   {
-    "src": "/images/photos/tg-513/03",
-    "w": 600,
-    "h": 800
    }
   ]
  },
