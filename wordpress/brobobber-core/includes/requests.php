@@ -100,20 +100,14 @@ function bbc_handle_request( $raw ) {
 	$contacts = bbc_contacts();
 	$to       = $contacts['requests_email'] ? $contacts['requests_email'] : get_option( 'admin_email' );
 	$subject  = 'Заявка с сайта: ' . ( $data['service'] ? $data['service'] : 'обсудить проект' );
-	$ways     = 'wp' === ( $contacts['mail_via'] ?? '' ) ? array( 'wp', 'formsubmit' ) : array( 'formsubmit', 'wp' );
-	$sent     = '';
-	foreach ( $ways as $way ) {
-		if ( 'wp' === $way ? bbc_mail_wp( $to, $subject, $fields ) : bbc_mail_formsubmit( $to, $subject, $fields ) ) {
-			$sent = $way;
-			break;
-		}
-	}
-	update_post_meta( $id, '_bb_mailed', $sent );
+	$sent     = bbc_mail_wp( $to, $subject, $fields );
+	update_post_meta( $id, '_bb_mailed', $sent ? 1 : 0 );
 	return true;
 }
 
 /**
- * Sends a request with WordPress mail (needs SMTP on most hosts).
+ * Sends a request with WordPress mail. On most hosts letters reach the inbox only through SMTP:
+ * the WP Mail SMTP plugin connects the workshop's mailbox (see bbc_smtp_ready()).
  *
  * @param string $to      Address.
  * @param string $subject Subject.
@@ -125,38 +119,6 @@ function bbc_mail_wp( $to, $subject, $fields ) {
 		$lines[] = $label . ': ' . $value;
 	}
 	return (bool) wp_mail( $to, $subject, implode( "\n", $lines ) );
-}
-
-/**
- * Sends a request through FormSubmit (formsubmit.co), the same service the static site uses. It mails
- * whatever is posted to its address; the first letter asks the owner of the address to confirm it.
- *
- * @param string $to      Address.
- * @param string $subject Subject.
- * @param array  $fields  Label => value.
- */
-function bbc_mail_formsubmit( $to, $subject, $fields ) {
-	if ( ! is_email( $to ) ) {
-		return false;
-	}
-	$response = wp_remote_post(
-		'https://formsubmit.co/ajax/' . $to,
-		array(
-			'timeout' => 15,
-			'headers' => array(
-				'Content-Type' => 'application/json',
-				'Accept'       => 'application/json',
-				'Referer'      => home_url( '/' ),
-				'Origin'       => untrailingslashit( home_url() ),
-			),
-			'body'    => wp_json_encode( array_merge( $fields, array( '_subject' => $subject, '_template' => 'table', '_captcha' => 'false' ) ) ),
-		)
-	);
-	if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-		return false;
-	}
-	$answer = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-	return 'true' === (string) ( $answer['success'] ?? '' );
 }
 
 /** Field names in the admin and in the e-mail. */
@@ -219,8 +181,7 @@ add_action(
 	'manage_bb_request_posts_custom_column',
 	static function ( $column, $id ) {
 		if ( 'mailed' === $column ) {
-			$way = (string) get_post_meta( $id, '_bb_mailed', true );
-			echo '' === $way || '0' === $way ? '<span style="color:#b32d2e">не отправлено</span>' : ( 'formsubmit' === $way ? 'отправлено через FormSubmit' : 'отправлено' );
+			echo get_post_meta( $id, '_bb_mailed', true ) ? 'отправлено' : '<span style="color:#b32d2e">не отправлено</span>';
 			return;
 		}
 		echo esc_html( wp_trim_words( (string) get_post_meta( $id, '_bb_' . $column, true ), 14 ) );
@@ -252,5 +213,25 @@ add_action(
 			'normal',
 			'high'
 		);
+	}
+);
+
+/** Is some SMTP plugin taking over WordPress mail? WP Mail SMTP, Post SMTP, FluentSMTP, Easy WP SMTP. */
+function bbc_smtp_ready() {
+	return function_exists( 'wp_mail_smtp' ) || class_exists( 'PostmanWpMail' ) || defined( 'FLUENTMAIL' ) || class_exists( 'EasyWPSMTP' ) || (bool) apply_filters( 'bbc_smtp_ready', false );
+}
+
+// Without SMTP the letters with requests often never arrive: say so where the owner looks.
+add_action(
+	'admin_notices',
+	static function () {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || bbc_smtp_ready() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( 'edit-bb_request' !== $screen->id && 'toplevel_page_brobobber' !== $screen->id && 'dashboard' !== $screen->id ) {
+			return;
+		}
+		echo '<div class="notice notice-warning"><p><strong>Brobobber:</strong> письма с заявками отправляются почтой WordPress, и без SMTP они часто не доходят. Установите плагин <strong>WP Mail SMTP</strong> (Плагины → Добавить) и подключите в нём почту для заявок. Заявки в любом случае сохраняются в разделе «Заявки».</p></div>';
 	}
 );

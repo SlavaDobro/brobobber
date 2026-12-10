@@ -30,7 +30,6 @@ function bbc_contacts() {
 		),
 		'email'          => $seed['email'] ?? '',
 		'requests_email' => $seed['email'] ?? '',
-		'mail_via'       => 'formsubmit',
 		'channel_url'    => $seed['channel']['href'] ?? '',
 		'channel_handle' => $seed['channel']['handle'] ?? '',
 		'address'        => $seed['address'] ?? '',
