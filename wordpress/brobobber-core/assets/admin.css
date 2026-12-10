@@ -12,15 +12,19 @@
 .bbc-remove { position: absolute; top: 3px; right: 3px; }
 .bbc-remove-row { flex: none; margin-top: 22px; background: #b32d2e; }
 .bbc-media { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.bbc-preview img { display: block; width: 72px; height: 72px; object-fit: cover; }
+.bbc-preview img { display: block; width: 72px; height: 72px; object-fit: cover; background: #2c3338; }
 .bbc-file { font-family: monospace; font-size: 12px; }
-.bbc-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px; margin-bottom: 6px; background: #f6f7f7; border: 1px solid #dcdcde; }
+.bbc-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 10px; margin-bottom: 6px; background: #f6f7f7; border: 1px solid #dcdcde; }
 .bbc-handle { flex: none; margin-top: 24px; color: #8c8f94; cursor: move; letter-spacing: -2px; }
-.bbc-cell { flex: 1 1 0; min-width: 0; }
+.bbc-cell { flex: 1 1 150px; min-width: 0; }
 .bbc-cell > span { display: block; margin-bottom: 3px; font-size: 12px; color: #50575e; }
 .bbc-cell input[type='text'], .bbc-cell input[type='url'], .bbc-cell textarea, .bbc-cell select { width: 100%; }
-.bbc-cell-textarea { flex: 3 1 0; }
+.bbc-cell-textarea { flex: 3 1 260px; }
 .bbc-cell-image, .bbc-cell-video { flex: 0 0 auto; }
 .bbc-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; max-height: 240px; overflow: auto; padding: 8px; background: #f6f7f7; border: 1px solid #dcdcde; }
 .bbc-import progress { display: block; width: 100%; height: 14px; margin: 14px 0 6px; }
 .bbc-ok { color: #00701a; font-weight: 600; }
+
+.bbc-texts { margin: 0 0 10px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+.bbc-texts summary { padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.bbc-texts .bbc-field { padding: 0 16px; }

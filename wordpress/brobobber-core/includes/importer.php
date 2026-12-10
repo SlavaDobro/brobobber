@@ -111,6 +111,12 @@ function bbc_import_media_batch( $budget = 15 ) {
 function bbc_upsert( $type, $slug, $args, $meta = array(), $thumb = 0 ) {
 	$found = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
 	if ( $found ) {
+		// Edited content stays; only the fields a newer version of the plugin added are filled in.
+		foreach ( $meta as $key => $value ) {
+			if ( array() !== $value && '' !== $value && null !== $value && 0 !== $value && ! metadata_exists( 'post', $found[0], '_bb_' . $key ) ) {
+				update_post_meta( $found[0], '_bb_' . $key, wp_slash( $value ) );
+			}
+		}
 		return (int) $found[0];
 	}
 	$id = wp_insert_post( array_merge( array( 'post_type' => $type, 'post_name' => $slug, 'post_status' => 'publish' ), wp_slash( $args ) ) );
@@ -142,7 +148,7 @@ function bbc_import_content() {
 	// Set through the rewrite object: the new rules must apply within this same request.
 	global $wp_rewrite;
 	if ( ! get_option( 'permalink_structure' ) ) {
-		$wp_rewrite->set_permalink_structure( '/%postname%/' );
+		$wp_rewrite->set_permalink_structure( '/%postname%' );
 	}
 
 	$style_ids = array();
@@ -165,6 +171,7 @@ function bbc_import_content() {
 				'credit_page'    => $credit['page'] ?? '',
 				'credit_license' => $credit['license'] ?? '',
 				'credit_url'     => $credit['licenseUrl'] ?? '',
+				'faq'            => $s['faq'],
 			),
 			$img( $s['image'] )
 		);
@@ -245,10 +252,106 @@ function bbc_import_content() {
 				'projects'    => $linked,
 				'spot_x'      => $s['spot'] ? (string) $s['spot'][0] : '',
 				'spot_y'      => $s['spot'] ? (string) $s['spot'][1] : '',
+				'spot_lx'     => $s['spot'] ? (string) $s['spot'][2] : '',
+				'spot_ly'     => $s['spot'] ? (string) $s['spot'][3] : '',
+				'spot_side'   => $s['spot'] ? (string) $s['spot'][4] : '',
+				'pin'         => $s['pin'],
+				'faq'         => $s['faq'],
+				'note'         => $s['note'] ?? '',
+				'phones'       => $s['phones'] ?? array(),
+				'clip_heading' => $s['clip_heading'] ?? '',
 			),
 			$img( $s['photo'] )
 		);
 	}
+
+	foreach ( $seed['stock'] as $i => $b ) {
+		$gallery = $imgs( $b['photos'] );
+		bbc_upsert(
+			'bb_stock',
+			$b['slug'],
+			array( 'post_title' => $b['name'], 'menu_order' => $i ),
+			array(
+				'gallery'    => $gallery,
+				'status'     => $b['status'],
+				'kind'       => $b['kind'],
+				'place'      => $b['place'],
+				'price'      => $b['price'] ? (string) $b['price'] : '',
+				'sold_price' => empty( $b['sold'] ) ? '' : (string) $b['sold'],
+				'year'       => (string) $b['year'],
+				'km'         => $b['km'] ? (string) $b['km'] : '',
+				'km_note'    => $b['kmNote'] ?? '',
+				'text'       => $b['text'],
+				'works'      => $b['works'],
+				'date'       => $b['date'],
+				'post'       => empty( $b['post'] ) ? '' : $seed['contacts']['channel']['href'] . '/' . $b['post'],
+				'ad'         => $b['ad'] ?? '',
+			),
+			$gallery[0] ?? 0
+		);
+	}
+
+	foreach ( $seed['models'] as $i => $m ) {
+		$builds = array();
+		foreach ( $m['builds'] as $slug ) {
+			if ( ! empty( $project_ids[ $slug ] ) ) {
+				$builds[] = array( 'project' => $project_ids[ $slug ] );
+			}
+		}
+		$tuning = array_map(
+			static function ( $group ) {
+				return array( 'group' => $group[0], 'items' => $group[1] );
+			},
+			$m['tuning']
+		);
+		bbc_upsert( 'bb_model', $m['slug'], array( 'post_title' => $m['name'], 'menu_order' => $i ), array( 'builds' => $builds, 'tuning' => $tuning, 'note' => $m['note'] ) );
+	}
+
+	$promo = (array) get_option( 'bbc_promo', array() );
+	if ( empty( $promo['video'] ) ) {
+		$promo['video']  = $img( $seed['promo']['video'] );
+		$promo['poster'] = $img( $seed['promo']['poster'] );
+	}
+	if ( empty( $promo['chapters'] ) ) {
+		$promo['chapters'] = array_map(
+			static function ( $c ) use ( $img ) {
+				return array( 'title' => $c['title'], 'at' => $c['at'], 'end' => $c['end'], 'thumb' => $img( $c['thumb'] ) );
+			},
+			$seed['promo']['chapters']
+		);
+	}
+	update_option( 'bbc_promo', $promo );
+
+	// The "idea" slider and the model range; rows the owner already edited are kept.
+	$pid    = static function ( $slug ) use ( $project_ids ) {
+		return $slug ? ( $project_ids[ $slug ] ?? 0 ) : 0;
+	};
+	$blocks = (array) get_option( 'bbc_blocks', array() );
+	if ( empty( $blocks['idea'] ) ) {
+		$blocks['idea'] = array_map(
+			static function ( $b ) use ( $img, $pid ) {
+				return array( 'name' => $b['name'], 'short' => $b['short'], 'project' => $pid( $b['slug'] ), 'drawing' => $img( $b['drawing'] ), 'bike' => $img( $b['bike'] ), 'thumb' => $img( $b['thumb'] ) );
+			},
+			$seed['idea']
+		);
+	}
+	if ( empty( $blocks['range_builds'] ) ) {
+		$blocks['range_builds'] = array_map(
+			static function ( $b ) use ( $img, $pid ) {
+				return array( 'name' => $b['name'], 'note' => $b['note'], 'paint' => $b['paint'], 'photo' => $img( $b['photo'] ), 'project' => $pid( $b['slug'] ) );
+			},
+			$seed['range']['builds']
+		);
+	}
+	if ( empty( $blocks['range_models'] ) ) {
+		$blocks['range_models'] = array_map(
+			static function ( $m ) use ( $pid ) {
+				return array( 'brand' => $m['brand'], 'name' => $m['name'], 'project' => $pid( $m['slug'] ), 'soon' => $m['soon'] );
+			},
+			$seed['range']['models']
+		);
+	}
+	update_option( 'bbc_blocks', $blocks );
 
 	$policy = '';
 	foreach ( $seed['policy']['body'] as $paragraph ) {
@@ -258,8 +361,10 @@ function bbc_import_content() {
 	$pages = array(
 		'glavnaya' => array( 'Главная', '', '' ),
 		'o-nas'    => array( 'О нас', '', 'templates/about.php' ),
+		'v-nalichii' => array( 'В наличии', '', 'templates/stock.php' ),
 		'process'  => array( 'Процесс', '', 'templates/process.php' ),
 		'kontakty' => array( 'Контакты', '', 'templates/contacts.php' ),
+		'garantiya' => array( 'Гарантия', '', 'templates/warranty.php' ),
 		'politika' => array( $seed['policy']['title'], $policy, '' ),
 	);
 	$page_ids = array();
@@ -276,29 +381,28 @@ function bbc_import_content() {
 		update_option( 'blogdescription', 'Кастом-ателье мотоциклов в Москве' );
 	}
 
-	if ( false === get_option( 'bbc_images', false ) ) {
-		$i = $seed['images'];
-		update_option(
-			'bbc_images',
+	$saved = get_option( 'bbc_images', array() );
+	$i     = $seed['images'];
+	update_option(
+		'bbc_images',
+		array_merge(
 			array(
-				'about'         => $img( $i['about'] ),
-				'philosophy'    => $img( $i['philosophy'] ),
-				'about_hero'    => $img( $i['about_hero'] ),
-				'services_hero' => $img( $i['services_hero'] ),
-				'projects_hero' => $img( $i['projects_hero'] ),
-				'styles_hero'   => $img( $i['styles_hero'] ),
-				'process_hero'  => $img( $i['process_hero'] ),
-				'workshop'      => $imgs( $i['workshop'] ),
-				'tiles'         => array_values( array_filter( array_map( static function ( $slug ) use ( $project_ids ) { return $project_ids[ $slug ] ?? 0; }, $i['tiles'] ) ) ),
-				'showcase'      => array_map(
+				'hero'        => $img( $i['hero'] ),
+				'master'      => $img( $i['master'] ),
+				'about'       => $img( $i['about'] ),
+				'history'     => $img( $i['history'] ),
+				'philosophy'  => $img( $i['philosophy'] ),
+				'tiles'      => array_values( array_filter( array_map( static function ( $slug ) use ( $project_ids ) { return $project_ids[ $slug ] ?? 0; }, $i['tiles'] ) ) ),
+				'showcase'   => array_map(
 					static function ( $slide ) use ( $project_ids, $img ) {
 						return array( 'project' => $project_ids[ $slide['slug'] ] ?? 0, 'photo' => $img( $slide['photo'] ) );
 					},
 					$i['showcase']
 				),
-			)
-		);
-	}
+			),
+			is_array( $saved ) ? array_filter( $saved ) : array()
+		)
+	);
 
 	bbc_import_menu( $page_ids );
 	bbc_register_content_types();
@@ -328,6 +432,7 @@ function bbc_import_menu( $pages ) {
 			array( 'archive', 'bb_service', 'Услуги' ),
 			array( 'archive', 'bb_style', 'Мотоциклы' ),
 			array( 'archive', 'bb_project', 'Наши проекты' ),
+			array( 'page', $pages['v-nalichii'], 'В наличии' ),
 			array( 'page', $pages['process'], 'Процесс' ),
 			array( 'page', $pages['kontakty'], 'Контакты' ),
 		);
@@ -353,7 +458,7 @@ add_action(
 			return;
 		}
 		$pages = array();
-		foreach ( array( 'o-nas', 'process', 'kontakty' ) as $slug ) {
+		foreach ( array( 'o-nas', 'v-nalichii', 'process', 'kontakty' ) as $slug ) {
 			$page           = get_page_by_path( $slug );
 			$pages[ $slug ] = $page ? $page->ID : 0;
 		}
@@ -371,7 +476,7 @@ function bbc_import_screen() {
 	?>
 	<div class="bbc-box bbc-import">
 		<h2>Импорт материалов сайта</h2>
-		<p>Добавит 23 проекта, 13 услуг, 8 стилей, тексты, ролики, меню и страницы, а <?php echo count( $list ) > 0 ? esc_html( count( $list ) . ' фото и видео' ) : 'медиафайлы'; ?> загрузит в медиабиблиотеку. Уже созданное и отредактированное не перезаписывается, импорт можно запускать повторно.</p>
+		<p>Добавит <?php $bbc_s = bbc_seed(); echo esc_html( count( $bbc_s['projects'] ) . ' проекта в ' . count( $bbc_s['models'] ) . ' моделях, ' . count( $bbc_s['services'] ) . ' услуг, ' . count( $bbc_s['styles'] ) . ' стилей, ' . count( $bbc_s['stock'] ) . ' мотоциклов в наличии' ); ?>, тексты, ролики, меню и страницы, а <?php echo count( $list ) > 0 ? esc_html( count( $list ) . ' фото и видео' ) : 'медиафайлы'; ?> загрузит в медиабиблиотеку. Уже созданное и отредактированное не перезаписывается, импорт можно запускать повторно.</p>
 		<p><strong>Источник файлов:</strong>
 			<?php if ( $local ) : ?>
 				папка <code>wp-content/uploads/brobobber-import</code>

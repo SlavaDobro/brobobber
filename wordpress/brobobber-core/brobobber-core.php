@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Brobobber Core
- * Description:       Контент мастерской Brobobber: проекты, услуги, стили, контакты, тексты, заявки с сайта и импорт материалов. Работает вместе с темой Brobobber.
- * Version:           1.0.0
+ * Description:       Контент мастерской Brobobber: проекты, услуги, стили, мотоциклы в наличии, контакты, тексты, заявки с сайта и импорт материалов. Работает вместе с темой Brobobber.
+ * Version:           2.2.0
  * Requires at least: 6.8
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BBC_VERSION', '1.0.0' );
+define( 'BBC_VERSION', '2.2.0' );
 define( 'BBC_FILE', __FILE__ );
 define( 'BBC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BBC_URL', plugin_dir_url( __FILE__ ) );

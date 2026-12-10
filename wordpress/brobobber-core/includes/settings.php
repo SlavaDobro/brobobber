@@ -12,8 +12,9 @@ function bbc_tabs() {
 	return array(
 		'contacts' => 'Контакты',
 		'texts'    => 'Тексты страниц',
-		'lists'    => 'Этапы, FAQ, отзывы',
+		'lists'    => 'Этапы, вопросы, отзывы',
 		'images'   => 'Фото страниц',
+		'blocks'   => 'Слайдеры и модели',
 		'videos'   => 'Ролики',
 		'import'   => 'Импорт',
 	);
@@ -41,32 +42,93 @@ function bbc_contact_fields() {
 		array( 'address', 'textarea', 'Адрес полностью' ),
 		array( 'address_short', 'text', 'Адрес коротко (в шапке)' ),
 		array( 'postal', 'text', 'Индекс' ),
+		array( 'yandex', 'url', 'Ссылка на Яндекс Карты (открывается по нажатию на адрес)' ),
+		array( 'visit', 'text', 'Как приехать (строка под временем работы)' ),
+		array( 'legal', 'text', 'Реквизиты для подвала и контактов (ИП или ООО, ИНН, ОГРН)' ),
+		array( 'requisites', 'rows', 'Реквизиты на странице «Контакты»', array( 'label' => array( 'Название', 'text' ), 'value' => array( 'Значение', 'text' ) ) ),
 	);
 }
 
 /** Editable lists. */
 function bbc_list_fields() {
 	return array(
-		array( 'process', 'rows', 'Этапы работы', array( 'title' => array( 'Этап', 'text' ), 'text' => array( 'Описание', 'textarea' ) ) ),
-		array( 'advantages', 'rows', 'Преимущества', array( 'title' => array( 'Заголовок', 'text' ), 'text' => array( 'Текст', 'textarea' ) ) ),
+		array( 'process', 'rows', 'Этапы работы', array( 'title' => array( 'Этап', 'text' ), 'short' => array( 'Коротко', 'text' ), 'text' => array( 'Описание', 'textarea' ) ) ),
+		array( 'advantages', 'rows', 'Преимущества', array( 'title' => array( 'Заголовок', 'text' ), 'text' => array( 'Текст', 'textarea' ), 'href' => array( 'Ссылка (например /garantiya)', 'text' ) ) ),
 		array( 'faq', 'rows', 'Частые вопросы', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
-		array( 'reviews', 'rows', 'Отзывы', array( 'author' => array( 'Автор', 'text' ), 'text' => array( 'Отзыв', 'textarea' ) ) ),
+		array( 'process_faq', 'rows', 'Вопросы о процессе', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
+		array( 'stock_faq', 'rows', 'Вопросы о покупке («В наличии»)', array( 'q' => array( 'Вопрос', 'text' ), 'a' => array( 'Ответ', 'textarea' ) ) ),
+		array( 'reviews', 'rows', 'Отзывы', array( 'author' => array( 'Автор', 'text' ), 'bike' => array( 'Мотоцикл', 'text' ), 'date' => array( 'Дата', 'date' ), 'text' => array( 'Отзыв', 'textarea' ) ) ),
 	);
 }
 
 /** Page photo fields. */
 function bbc_image_fields() {
+	$fields = array( array( 'showcase', 'rows', 'Слайды на главной', array( 'project' => array( 'Проект', 'project' ), 'photo' => array( 'Фото', 'image' ) ) ) );
+	foreach ( bbc_fixed_photos() as $key => $fixed ) {
+		$fields[] = array( $key, 'image', $fixed[1] );
+	}
+	$fields[] = array( 'tiles', 'projects', '«Услуги»: плитка проектов' );
+	return $fields;
+}
+
+/** Blocks made of rows: the "idea" slider and the model range. */
+function bbc_block_fields() {
 	return array(
-		array( 'showcase', 'rows', 'Слайды на главной', array( 'project' => array( 'Проект', 'project' ), 'photo' => array( 'Фото', 'image' ) ) ),
-		array( 'about', 'image', 'Главная и «О нас»: фото мастеров' ),
-		array( 'philosophy', 'image', '«О нас»: блок «Наша философия»' ),
-		array( 'about_hero', 'image', '«О нас»: верх страницы' ),
-		array( 'services_hero', 'image', '«Услуги»: верх страницы' ),
-		array( 'projects_hero', 'image', '«Проекты»: верх страницы' ),
-		array( 'styles_hero', 'image', '«Мотоциклы»: верх страницы' ),
-		array( 'process_hero', 'image', '«Процесс»: верх страницы' ),
-		array( 'workshop', 'gallery', '«Процесс»: фото из мастерской' ),
-		array( 'tiles', 'projects', '«Услуги»: плитка проектов' ),
+		array(
+			'idea',
+			'rows',
+			'«Процесс»: слайдер «Идея — мотоцикл». Рисунок и фото одного размера, мотоцикл стоит на одном уровне; миниатюра маленькая, для кнопки выбора',
+			array(
+				'name'    => array( 'Название', 'text' ),
+				'short'   => array( 'Коротко (на кнопке)', 'text' ),
+				'project' => array( 'Проект (ссылка «весь список работ»)', 'project' ),
+				'drawing' => array( 'Рисунок', 'image' ),
+				'bike'    => array( 'Фото мотоцикла', 'image' ),
+				'thumb'   => array( 'Миниатюра', 'image' ),
+			),
+		),
+		array(
+			'range_builds',
+			'rows',
+			'Модельный ряд: сборки с переключателем цвета (главная и «Мотоциклы»)',
+			array(
+				'name'    => array( 'Название сборки', 'text' ),
+				'note'    => array( 'Подпись под фото', 'text' ),
+				'paint'   => array( 'Цвет кнопки (например #8c9094)', 'text' ),
+				'photo'   => array( 'Фото сбоку', 'image' ),
+				'project' => array( 'Проект (ссылка «Смотреть проект»)', 'project' ),
+			),
+		),
+		array(
+			'range_models',
+			'rows',
+			'Модельный ряд: список моделей. Строки с одной маркой идут подряд и показываются одной группой',
+			array(
+				'brand'   => array( 'Марка', 'text' ),
+				'name'    => array( 'Модель', 'text' ),
+				'project' => array( 'Проект (необязательно)', 'project' ),
+				'soon'    => array( 'Пометка без ссылки (например «Проект в работе»)', 'text' ),
+			),
+		),
+	);
+}
+
+/** The workshop film on the "О нас" page. */
+function bbc_promo_fields() {
+	return array(
+		array( 'video', 'video', 'Промо-ролик на странице «О нас»' ),
+		array( 'poster', 'image', 'Обложка промо-ролика' ),
+		array(
+			'chapters',
+			'rows',
+			'Главы под экраном ролика (после замены ролика поправьте время)',
+			array(
+				'title' => array( 'Название главы', 'text' ),
+				'at'    => array( 'Начало, секунд', 'number' ),
+				'end'   => array( 'Конец, секунд', 'number' ),
+				'thumb' => array( 'Кадр', 'image' ),
+			),
+		),
 	);
 }
 
@@ -122,13 +184,15 @@ function bbc_settings_page() {
 			bbc_render_field( $field, $contacts[ $field[0] ] ?? '', 'bbc' );
 		}
 	} elseif ( 'texts' === $tab ) {
+		echo '<p class="description">Меняйте только то, что нужно. Пустое поле возвращает исходный текст.</p>';
 		$saved = (array) get_option( 'bbc_texts', array() );
 		foreach ( bbc_text_catalogue() as $group => $items ) {
-			echo '<h2>' . esc_html( $group ) . '</h2>';
-			foreach ( $items as $key => $item ) {
-				$type = empty( $item[2] ) ? 'text' : 'textarea';
-				bbc_render_field( array( $key, $type, $item[0] ), $saved[ $key ] ?? $item[1], 'bbc' );
+			echo '<details class="bbc-texts"><summary>' . esc_html( $group ) . '</summary>';
+			foreach ( $items as $key => $text ) {
+				$long = mb_strlen( $text ) > 70;
+				bbc_render_field( array( str_replace( '.', '_', $key ), $long ? 'textarea' : 'text', mb_strlen( $text ) > 60 ? mb_substr( $text, 0, 60 ) . '…' : $text ), $saved[ $key ] ?? $text, 'bbc' );
 			}
+			echo '</details>';
 		}
 	} elseif ( 'lists' === $tab ) {
 		foreach ( bbc_list_fields() as $field ) {
@@ -138,7 +202,16 @@ function bbc_settings_page() {
 		foreach ( bbc_image_fields() as $field ) {
 			bbc_render_field( $field, bbc_image( $field[0] ), 'bbc' );
 		}
+	} elseif ( 'blocks' === $tab ) {
+		$blocks = (array) get_option( 'bbc_blocks', array() );
+		foreach ( bbc_block_fields() as $field ) {
+			bbc_render_field( $field, $blocks[ $field[0] ] ?? array(), 'bbc' );
+		}
 	} elseif ( 'videos' === $tab ) {
+		$promo = (array) get_option( 'bbc_promo', array() );
+		foreach ( bbc_promo_fields() as $field ) {
+			bbc_render_field( array( 'promo_' . $field[0], $field[1], $field[2], $field[3] ?? null ), $promo[ $field[0] ] ?? ( 'rows' === $field[1] ? array() : 0 ), 'bbc' );
+		}
 		bbc_render_field( array( 'videos', 'rows', 'Ролики в блоке «Жизнь мастерской»', bbc_video_columns() ), get_option( 'bbc_videos', array() ), 'bbc' );
 	}
 	submit_button( 'Сохранить' );
@@ -166,8 +239,11 @@ add_action(
 		} elseif ( 'texts' === $tab ) {
 			$texts = array();
 			foreach ( bbc_text_catalogue() as $items ) {
-				foreach ( $items as $key => $item ) {
-					$texts[ $key ] = bbc_clean_field( empty( $item[2] ) ? 'text' : 'textarea', $input[ $key ] ?? '' );
+				foreach ( $items as $key => $text ) {
+					$value = bbc_clean_field( 'textarea', $input[ str_replace( '.', '_', $key ) ] ?? '' );
+					if ( '' !== $value && $value !== $text ) {
+						$texts[ $key ] = $value;
+					}
 				}
 			}
 			update_option( 'bbc_texts', $texts );
@@ -175,8 +251,15 @@ add_action(
 			update_option( 'bbc_lists', $clean( bbc_list_fields() ) );
 		} elseif ( 'images' === $tab ) {
 			update_option( 'bbc_images', $clean( bbc_image_fields() ) );
+		} elseif ( 'blocks' === $tab ) {
+			update_option( 'bbc_blocks', $clean( bbc_block_fields() ) );
 		} elseif ( 'videos' === $tab ) {
 			update_option( 'bbc_videos', bbc_clean_field( 'rows', $input['videos'] ?? array(), bbc_video_columns() ) );
+			$promo = array();
+			foreach ( bbc_promo_fields() as $field ) {
+				$promo[ $field[0] ] = bbc_clean_field( $field[1], $input[ 'promo_' . $field[0] ] ?? ( 'rows' === $field[1] ? array() : 0 ), $field[3] ?? null );
+			}
+			update_option( 'bbc_promo', $promo );
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=brobobber&tab=' . $tab . '&saved=1' ) );
 		exit;

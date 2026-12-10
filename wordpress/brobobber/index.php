@@ -1,35 +1,25 @@
 <?php
 /**
- * Fallback for anything without its own template (blog posts, search).
+ * Every page of the site: what to show is decided in inc/render.php.
  *
  * @package Brobobber
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$GLOBALS['bb_page_class'] = 'pl';
-get_header();
-?>
-<section class="pl-policy">
-	<div class="wrap">
-		<?php if ( is_singular() && have_posts() ) : ?>
-			<?php the_post(); ?>
-			<h1 class="h2"><?php the_title(); ?></h1>
-			<div class="pl-text"><?php the_content(); ?></div>
-		<?php elseif ( have_posts() ) : ?>
-			<h1 class="h2"><?php echo esc_html( wp_strip_all_tags( get_the_archive_title() ) ); ?></h1>
-			<div class="pl-text">
-				<?php while ( have_posts() ) : ?>
-					<?php the_post(); ?>
-					<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-					<p><?php echo esc_html( get_the_excerpt() ); ?></p>
-				<?php endwhile; ?>
-				<?php the_posts_pagination(); ?>
-			</div>
-		<?php else : ?>
-			<h1 class="h2">Ничего не найдено</h1>
-		<?php endif; ?>
-	</div>
-</section>
-<?php
-get_footer();
+$bb_page = bb_render_page();
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131313">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<div id="bb-app" style="display:contents"><?php echo $bb_page['html']; // phpcs:ignore WordPress.Security.EscapeOutput -- rendered by the templates, every value is escaped there. ?></div>
+<script type="application/json" id="bb-data"><?php echo wp_json_encode( $bb_page['data'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?></script>
+<?php wp_footer(); ?>
+</body>
+</html>
