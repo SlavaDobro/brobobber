@@ -3,6 +3,7 @@
   // "Discuss a project" form. The request is sent to WordPress: it is kept in "Заявки" and mailed
   // to the workshop. Without JavaScript the same form posts to admin-post.php.
   import { onMount } from 'svelte'
+  import { Send, Mail, Check } from '@lucide/svelte'
   import { bb } from 'bb'
   import { contacts, services } from './data.js'
 
@@ -19,6 +20,24 @@
   let agreed = $state(false)
   let sent = $state(bb.requestState === 'sent')
   let busy = $state(false)
+  let failed = $state(false)
+  let copied = $state(false)
+  /** @type {HTMLElement | undefined} */ let result = $state()
+  // The submit button is gone once there is a result: keyboard and screen reader land on the result.
+  $effect(() => { if (sent || failed) result?.focus() })
+  let text = $derived([
+    'Заявка с сайта Brobobber',
+    name && `Имя: ${name}`,
+    phone && `Телефон: ${phone}`,
+    bike && `Мотоцикл: ${bike}`,
+    service && `Услуга: ${service}`,
+    message && `Задача: ${message}`,
+  ].filter(Boolean).join('\n'))
+  let mailto = $derived(`mailto:${contacts.email}?subject=${encodeURIComponent('Заявка с сайта: ' + (service || 'обсудить проект'))}&body=${encodeURIComponent(text)}`)
+  async function sendTelegram() {
+    try { await navigator.clipboard.writeText(text); copied = true } catch { copied = false }
+    window.open(`https://t.me/${contacts.phones[0].telegram}`, '_blank', 'noopener')
+  }
   let error = $state(bb.requestState === 'error' ? 'Не получилось отправить заявку. Проверьте телефон и согласие или позвоните нам.' : '')
   let started = 0
   onMount(() => { started = Math.floor(Date.now() / 1000) })
@@ -37,11 +56,12 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, bike, service, message, website, started, consent: 1, page: location.href }),
       })
-      const result = await response.json().catch(() => ({}))
+      const answer = await response.json().catch(() => ({}))
       if (response.ok) sent = true
-      else error = result.message || 'Не получилось отправить заявку. Позвоните нам.'
+      else if (response.status === 422 || response.status === 429) error = answer.message || 'Проверьте телефон и согласие.'
+      else failed = true
     } catch {
-      error = 'Нет связи с сайтом. Позвоните нам или попробуйте ещё раз.'
+      failed = true
     }
     busy = false
   }
@@ -59,7 +79,19 @@
       </ul>
     </div>
 
-    {#if !sent}
+    {#if failed}
+      <div class="form done" role="status" tabindex="-1" bind:this={result}>
+        <p class="h3">Не получилось отправить заявку</p>
+        <p class="muted">Отправьте её письмом или в Telegram: текст уже готов.</p>
+        <pre class="preview">{text}</pre>
+        <div class="send">
+          <a class="btn btn-signal" href={mailto}><Mail size={18} />Отправить письмом</a>
+          <button class="btn btn-line" onclick={sendTelegram}><Send size={18} />Написать в Telegram</button>
+        </div>
+        {#if copied}<p class="muted note"><Check size={15} />Текст заявки скопирован — вставьте его в чат.</p>{/if}
+        <button class="link-steel edit" onclick={() => failed = false}>Изменить заявку</button>
+      </div>
+    {:else if !sent}
       <form class="form" method="post" action={bb.formUrl} onsubmit={submit} novalidate>
         <input type="hidden" name="action" value="bbc_request" />
         <label><span>Имя</span><input bind:value={name} name="name" autocomplete="name" /></label>
@@ -78,9 +110,9 @@
         <button class="btn btn-signal full" type="submit" disabled={busy}>{busy ? 'Отправляем…' : 'Отправить заявку'}</button>
       </form>
     {:else}
-      <div class="form done" role="status">
-        <p class="h3">Заявка отправлена</p>
-        <p class="muted">Мастер перезвонит, чтобы уточнить детали. Фото мотоцикла можно прислать в Telegram.</p>
+      <div class="form done" role="status" tabindex="-1" bind:this={result}>
+        <p class="h3 sent"><Check size={22} />Заявка отправлена</p>
+        <p class="muted">Мастер перезвонит в рабочее время: {contacts.hoursShort}. Фото мотоцикла можно прислать в Telegram.</p>
         <a class="btn btn-line" href={`https://t.me/${contacts.phones[0].telegram}`} target="_blank" rel="noopener">Написать в Telegram</a>
       </div>
     {/if}
@@ -108,6 +140,13 @@
   .error { color: #f08a78; font-size: 14px; }
   /* A field people never see: bots fill it. */
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .done:focus { outline: none; }
+  .sent { display: flex; align-items: center; gap: 10px; }
+  .sent :global(svg) { color: var(--signal); flex: none; }
+  .preview { margin: 0; white-space: pre-wrap; font: inherit; font-size: 15px; color: var(--concrete); padding: 16px; border-left: 2px solid var(--steel); background: var(--asphalt-2); justify-self: stretch; }
+  .send { display: flex; gap: 12px; flex-wrap: wrap; }
+  .note { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .edit { font-size: 14px; }
   .done { grid-template-columns: 1fr; justify-items: start; gap: 18px; padding: 28px; border: 1px solid var(--rule); border-radius: 6px; background: var(--asphalt); }
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }

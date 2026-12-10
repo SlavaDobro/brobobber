@@ -37,6 +37,15 @@ function bbc_contact_fields() {
 		array( 'hours_short', 'text', 'Время работы для шапки (коротко, например «Ежедневно 10–20»)' ),
 		array( 'email', 'email', 'Почта на сайте' ),
 		array( 'requests_email', 'email', 'Почта для заявок с сайта' ),
+		array(
+			'mail_via',
+			'select',
+			'Как отправлять письма с заявками (если не вышло, сайт попробует второй способ; заявка в любом случае сохранится в разделе «Заявки»)',
+			array(
+				'formsubmit' => 'Через FormSubmit: работает сразу, один раз подтвердите почту по письму от FormSubmit',
+				'wp'         => 'Почтой WordPress: нужен настроенный SMTP, например плагин WP Mail SMTP',
+			),
+		),
 		array( 'channel_url', 'url', 'Telegram-канал: ссылка' ),
 		array( 'channel_handle', 'text', 'Telegram-канал: название (@...)' ),
 		array( 'address', 'textarea', 'Адрес полностью' ),

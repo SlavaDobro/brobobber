@@ -581,8 +581,8 @@ $__renderer__60->push('<!--]--></span> <span class="handle svelte-1hofydi"></spa
 BB_S::bind_props($__props__55, ['close' => $close, 'open' => $open__1]);
 });
 };
-$RequestForm = function ($__renderer__61 = null, $__props__56 = null) use (&$bb, &$onMount, &$bbText, &$contacts, &$services, &$base) {
-$__renderer__61->component(function ($__renderer__62 = null) use (&$__props__56, &$bb, &$onMount, &$bbText, &$contacts, &$services, &$base) {
+$RequestForm = function ($__renderer__61 = null, $__props__56 = null) use (&$bb, &$contacts, &$onMount, &$bbText, &$services, &$base, &$Check) {
+$__renderer__61->component(function ($__renderer__62 = null) use (&$__props__56, &$bb, &$contacts, &$onMount, &$bbText, &$services, &$base, &$Check) {
 $_d57 = $__props__56;
 $title = BB_JS::get($_d57, 'title') ?? 'Обсудим ваш мотоцикл';
 $topic = BB_JS::get($_d57, 'topic') ?? '';
@@ -595,6 +595,13 @@ $website = '';
 $agreed = false;
 $sent = BB_JS::eq(BB_JS::get($bb, 'requestState'), 'sent');
 $busy = false;
+$text = BB_S::derived(function () use (&$name__1, &$phone, &$bike, &$service__1, &$message) {
+return BB_JS::call(BB_JS::call(['Заявка с сайта Brobobber', $name__1, $phone, $bike, $service__1, $message], 'filter', [BB_JS::fn('Boolean')]), 'join', ['
+']);
+});
+BB_S::derived(function () use (&$contacts, &$text) {
+return ('mailto:' . BB_JS::str(BB_JS::get($contacts, 'email')) . '?subject=' . BB_JS::str(BB_JS::g_encodeuricomponent('Заявка с сайта: обсудить проект')) . '&body=' . BB_JS::str(BB_JS::g_encodeuricomponent($text())));
+});
 $error = ((BB_JS::eq(BB_JS::get($bb, 'requestState'), 'error')) ? 'Не получилось отправить заявку. Проверьте телефон и согласие или позвоните нам.' : '');
 $onMount(function () {
 BB_JS::math_floor(BB_JS::div(BB_JS::call(BB_JS::fn('Date'), 'now', []), 1000));
@@ -607,7 +614,7 @@ $__renderer__62->push(('<li class="svelte-1ip6ml9"><a' . BB_S::attr('href', BB_J
 }
 $__renderer__62->push('<!--]--></ul></div> ');
 if (!BB_JS::t($sent)) {
-$__renderer__62->push(('<!--[0--><form class="form svelte-1ip6ml9" method="post"' . BB_S::attr('action', BB_JS::get($bb, 'formUrl')) . ' novalidate=""><input type="hidden" name="action" value="bbc_request" class="svelte-1ip6ml9"/> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.d38d6d92', 'Имя')) . '</span><input' . BB_S::attr('value', $name__1) . ' name="name" autocomplete="name" class="svelte-1ip6ml9"/></label> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.2928e19c', 'Телефон')) . '</span><input' . BB_S::attr('value', $phone) . ' name="phone" type="tel" autocomplete="tel" inputmode="tel" required=""' . BB_S::attr('aria-invalid', (!!BB_JS::t($error) && !BB_JS::t(BB_JS::call($phone, 'trim', [])))) . ' class="svelte-1ip6ml9"/></label> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.163eb6b8', 'Мотоцикл')) . '</span><input' . BB_S::attr('value', $bike) . ' name="bike"' . BB_S::attr('placeholder', $bbText('5e2dfe75.775c1b90', 'Марка, модель, год')) . ' class="svelte-1ip6ml9"/></label> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.8bf3c249', 'Услуга')) . '</span> '));
+$__renderer__62->push(('<!--[1--><form class="form svelte-1ip6ml9" method="post"' . BB_S::attr('action', BB_JS::get($bb, 'formUrl')) . ' novalidate=""><input type="hidden" name="action" value="bbc_request" class="svelte-1ip6ml9"/> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.d38d6d92', 'Имя')) . '</span><input' . BB_S::attr('value', $name__1) . ' name="name" autocomplete="name" class="svelte-1ip6ml9"/></label> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.2928e19c', 'Телефон')) . '</span><input' . BB_S::attr('value', $phone) . ' name="phone" type="tel" autocomplete="tel" inputmode="tel" required=""' . BB_S::attr('aria-invalid', (!!BB_JS::t($error) && !BB_JS::t(BB_JS::call($phone, 'trim', [])))) . ' class="svelte-1ip6ml9"/></label> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.163eb6b8', 'Мотоцикл')) . '</span><input' . BB_S::attr('value', $bike) . ' name="bike"' . BB_S::attr('placeholder', $bbText('5e2dfe75.775c1b90', 'Марка, модель, год')) . ' class="svelte-1ip6ml9"/></label> <label class="svelte-1ip6ml9"><span>' . BB_S::escape($bbText('5e2dfe75.8bf3c249', 'Услуга')) . '</span> '));
 $__renderer__62->select(['value' => $service__1, 'name' => 'service', 'class' => ''], function ($__renderer__63 = null) use (&$bbText, &$services) {
 $__renderer__63->option(['value' => ''], function ($__renderer__64 = null) use (&$bbText) {
 $__renderer__64->push(BB_S::escape($bbText('5e2dfe75.ed4b3bdc', 'Пока не знаю')));
@@ -635,7 +642,9 @@ $__renderer__62->push('<!--[-1-->');
 }
 $__renderer__62->push(('<!--]--> <button class="btn btn-signal full svelte-1ip6ml9" type="submit"' . BB_S::attr('disabled', $busy, true) . '>' . BB_S::escape('Отправить заявку') . '</button></form>'));
 } else {
-$__renderer__62->push(('<!--[-1--><div class="form done svelte-1ip6ml9" role="status"><p class="h3">' . BB_S::escape($bbText('5e2dfe75.258fc4c9', 'Заявка отправлена')) . '</p> <p class="muted">' . BB_S::escape($bbText('5e2dfe75.c4bc40d3', 'Мастер перезвонит, чтобы уточнить детали. Фото мотоцикла можно прислать в Telegram.')) . '</p> <a class="btn btn-line"' . BB_S::attr('href', ('https://t.me/' . BB_JS::str(BB_JS::get(BB_JS::get(BB_JS::get($contacts, 'phones'), 0), 'telegram')))) . ' target="_blank" rel="noopener">' . BB_S::escape($bbText('5e2dfe75.4cd854de', 'Написать в Telegram')) . '</a></div>'));
+$__renderer__62->push('<!--[-1--><div class="form done svelte-1ip6ml9" role="status" tabindex="-1"><p class="h3 sent svelte-1ip6ml9">');
+$Check($__renderer__62, ['size' => 22]);
+$__renderer__62->push(('<!---->' . BB_S::escape($bbText('5e2dfe75.258fc4c9', 'Заявка отправлена')) . '</p> <p class="muted">' . BB_S::escape($bbText('5e2dfe75.a93f2eff', 'Мастер перезвонит в рабочее время:')) . ' ' . BB_S::escape(BB_JS::get($contacts, 'hoursShort')) . BB_S::escape($bbText('5e2dfe75.5aeace40', '. Фото мотоцикла можно прислать в Telegram.')) . '</p> <a class="btn btn-line"' . BB_S::attr('href', ('https://t.me/' . BB_JS::str(BB_JS::get(BB_JS::get(BB_JS::get($contacts, 'phones'), 0), 'telegram')))) . ' target="_blank" rel="noopener">' . BB_S::escape($bbText('5e2dfe75.4cd854de', 'Написать в Telegram')) . '</a></div>'));
 }
 $__renderer__62->push('<!--]--></div></section>');
 });
@@ -1449,8 +1458,8 @@ $__renderer__112->push('<!--]--></ul>');
 $_page_9 = function ($__renderer__113 = null, $__props__78 = null) use (&$bb, &$bbText, &$base, &$contacts, &$services, &$serviceIcon, &$hexPoints, &$Arrow_right, &$Search, &$ServiceBike, &$ProjectTiles, &$ProcessRoad, &$Faq) {
 $__renderer__113->component(function ($__renderer__114 = null) use (&$bb, &$bbText, &$base, &$contacts, &$services, &$serviceIcon, &$hexPoints, &$Arrow_right, &$Search, &$ServiceBike, &$ProjectTiles, &$ProcessRoad, &$Faq) {
 $works = BB_JS::get($bb, 'tiles');
-$letters__1 = function ($text = null, $seed = null) {
-return BB_JS::call(array_merge(BB_JS::iter($text)), 'map', [function ($ch = null, $i__15 = null) use (&$seed) {
+$letters__1 = function ($text__1 = null, $seed = null) {
+return BB_JS::call(array_merge(BB_JS::iter($text__1)), 'map', [function ($ch = null, $i__15 = null) use (&$seed) {
 $h__1 = (BB_JS::num(BB_JS::math_sin(BB_JS::add((BB_JS::num(BB_JS::add($i__15, 1)) * BB_JS::num(12.9898)), (BB_JS::num($seed) * BB_JS::num(78.233))))) * BB_JS::num(43758.5453));
 $r__2 = (BB_JS::num($h__1) - BB_JS::num(BB_JS::math_floor($h__1)));
 return ['ch' => $ch, 'tilt' => BB_JS::call((BB_JS::num((BB_JS::num($r__2) - BB_JS::num(0.5))) * BB_JS::num(3)), 'toFixed', [2]), 'lift' => BB_JS::call((BB_JS::num((BB_JS::num(BB_JS::mod((BB_JS::num($r__2) * BB_JS::num(7)), 1)) - BB_JS::num(0.5))) * BB_JS::num(2)), 'toFixed', [1])];
@@ -2785,8 +2794,8 @@ return BB_JS::eq(BB_JS::get($b__10, 'slug'), $slug__8);
 }]);
 }]);
 };
-$bbText = function ($key__4 = null, $text__1 = null) use (&$bb) {
-return (BB_JS::get(BB_JS::get($bb, 'texts'), $key__4) ?? $text__1);
+$bbText = function ($key__4 = null, $text__2 = null) use (&$bb) {
+return (BB_JS::get(BB_JS::get($bb, 'texts'), $key__4) ?? $text__2);
 };
 $base = BB_JS::get($bb, 'base');
 $assets = BB_JS::get($bb, 'assets');

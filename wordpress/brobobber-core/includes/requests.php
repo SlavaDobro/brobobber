@@ -90,19 +90,73 @@ function bbc_handle_request( $raw ) {
 		update_post_meta( $id, '_bb_' . $key, $value );
 	}
 
-	$labels = bbc_request_labels();
-	$lines  = array();
-	foreach ( $labels as $key => $label ) {
+	$fields = array();
+	foreach ( bbc_request_labels() as $key => $label ) {
 		if ( '' !== $data[ $key ] ) {
-			$lines[] = $label . ': ' . $data[ $key ];
+			$fields[ $label ] = $data[ $key ];
 		}
 	}
+	$fields['Заявка в админке'] = admin_url( 'post.php?post=' . $id . '&action=edit' );
 	$contacts = bbc_contacts();
 	$to       = $contacts['requests_email'] ? $contacts['requests_email'] : get_option( 'admin_email' );
 	$subject  = 'Заявка с сайта: ' . ( $data['service'] ? $data['service'] : 'обсудить проект' );
-	$sent     = wp_mail( $to, $subject, implode( "\n", $lines ) . "\n\nЗаявка в админке: " . admin_url( 'post.php?post=' . $id . '&action=edit' ) );
-	update_post_meta( $id, '_bb_mailed', $sent ? 1 : 0 );
+	$ways     = 'wp' === ( $contacts['mail_via'] ?? '' ) ? array( 'wp', 'formsubmit' ) : array( 'formsubmit', 'wp' );
+	$sent     = '';
+	foreach ( $ways as $way ) {
+		if ( 'wp' === $way ? bbc_mail_wp( $to, $subject, $fields ) : bbc_mail_formsubmit( $to, $subject, $fields ) ) {
+			$sent = $way;
+			break;
+		}
+	}
+	update_post_meta( $id, '_bb_mailed', $sent );
 	return true;
+}
+
+/**
+ * Sends a request with WordPress mail (needs SMTP on most hosts).
+ *
+ * @param string $to      Address.
+ * @param string $subject Subject.
+ * @param array  $fields  Label => value.
+ */
+function bbc_mail_wp( $to, $subject, $fields ) {
+	$lines = array();
+	foreach ( $fields as $label => $value ) {
+		$lines[] = $label . ': ' . $value;
+	}
+	return (bool) wp_mail( $to, $subject, implode( "\n", $lines ) );
+}
+
+/**
+ * Sends a request through FormSubmit (formsubmit.co), the same service the static site uses. It mails
+ * whatever is posted to its address; the first letter asks the owner of the address to confirm it.
+ *
+ * @param string $to      Address.
+ * @param string $subject Subject.
+ * @param array  $fields  Label => value.
+ */
+function bbc_mail_formsubmit( $to, $subject, $fields ) {
+	if ( ! is_email( $to ) ) {
+		return false;
+	}
+	$response = wp_remote_post(
+		'https://formsubmit.co/ajax/' . $to,
+		array(
+			'timeout' => 15,
+			'headers' => array(
+				'Content-Type' => 'application/json',
+				'Accept'       => 'application/json',
+				'Referer'      => home_url( '/' ),
+				'Origin'       => untrailingslashit( home_url() ),
+			),
+			'body'    => wp_json_encode( array_merge( $fields, array( '_subject' => $subject, '_template' => 'table', '_captcha' => 'false' ) ) ),
+		)
+	);
+	if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		return false;
+	}
+	$answer = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+	return 'true' === (string) ( $answer['success'] ?? '' );
 }
 
 /** Field names in the admin and in the e-mail. */
@@ -165,7 +219,8 @@ add_action(
 	'manage_bb_request_posts_custom_column',
 	static function ( $column, $id ) {
 		if ( 'mailed' === $column ) {
-			echo get_post_meta( $id, '_bb_mailed', true ) ? 'отправлено' : '<span style="color:#b32d2e">не отправлено</span>';
+			$way = (string) get_post_meta( $id, '_bb_mailed', true );
+			echo '' === $way || '0' === $way ? '<span style="color:#b32d2e">не отправлено</span>' : ( 'formsubmit' === $way ? 'отправлено через FormSubmit' : 'отправлено' );
 			return;
 		}
 		echo esc_html( wp_trim_words( (string) get_post_meta( $id, '_bb_' . $column, true ), 14 ) );
