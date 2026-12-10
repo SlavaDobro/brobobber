@@ -1,7 +1,9 @@
 <script>
   import { base } from '$app/paths'
-  // "Discuss a project" form. The site is static, so the request leaves from the visitor's own
-  // mail app or Telegram: the text is assembled here and nothing is stored or sent by the site.
+  // "Discuss a project" form. The site is static, so the request goes to the workshop's mail through
+  // FormSubmit (formsubmit.co), which mails whatever is posted to its address. If that fails (no
+  // network, the address not yet confirmed by the workshop) the text is shown with the old way out:
+  // the visitor's own mail app or Telegram, so a request is never lost.
   import { Send, Mail, Check } from '@lucide/svelte'
   import { contacts, services } from './data.js'
 
@@ -16,7 +18,9 @@
   $effect(() => { service = topic })
   let message = $state('')
   let agreed = $state(false)
-  let ready = $state(false)
+  let honey = $state('') // left empty by people; bots fill every field
+  /** @type {'form' | 'sending' | 'sent' | 'failed'} */
+  let status = $state('form')
   let copied = $state(false)
   let error = $state('')
 
@@ -31,13 +35,40 @@
   let mailto = $derived(`mailto:${contacts.email}?subject=${encodeURIComponent('Заявка с сайта: ' + (service || 'обсудить проект'))}&body=${encodeURIComponent(text)}`)
   let telegram = $derived(`https://t.me/${contacts.phones[0].telegram}`)
 
+  /** @type {HTMLElement | undefined} */ let result = $state()
+  // The submit button is gone once there is a result: keyboard and screen reader land on the result.
+  $effect(() => { if (status === 'sent' || status === 'failed') result?.focus() })
+
+  const endpoint = `https://formsubmit.co/ajax/${contacts.email}`
+
   /** @param {SubmitEvent} event */
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
+    if (status === 'sending') return
     if (!phone.trim()) { error = 'Укажите телефон: по нему мастер перезвонит.'; return }
     if (!agreed) { error = 'Отметьте согласие на обработку данных.'; return }
     error = ''
-    ready = true
+    status = 'sending'
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          'Имя': name.trim() || '—', 'Телефон': phone.trim(), 'Мотоцикл': bike.trim() || '—', 'Услуга': service || 'Пока не знаю', 'Задача': message.trim() || '—',
+          _subject: `Заявка с сайта: ${service || 'обсудить проект'}`, _template: 'table', _captcha: 'false', _honey: honey,
+        }),
+        signal: AbortSignal.timeout(20000),
+      })
+      const answer = await response.json().catch(() => ({}))
+      status = response.ok && String(answer.success) === 'true' ? 'sent' : 'failed'
+    } catch {
+      status = 'failed'
+    }
+  }
+
+  function again() {
+    name = ''; phone = ''; bike = ''; message = ''; service = topic; agreed = false; copied = false
+    status = 'form'
   }
 
   async function sendTelegram() {
@@ -58,8 +89,8 @@
       </ul>
     </div>
 
-    {#if !ready}
-      <form class="form" onsubmit={submit} novalidate>
+    {#if status === 'form' || status === 'sending'}
+      <form class="form" onsubmit={submit} novalidate aria-busy={status === 'sending'}>
         <label><span>Имя</span><input bind:value={name} autocomplete="name" /></label>
         <label><span>Телефон</span><input bind:value={phone} type="tel" autocomplete="tel" inputmode="tel" required aria-invalid={!!error && !phone.trim()} /></label>
         <label><span>Мотоцикл</span><input bind:value={bike} placeholder="Марка, модель, год" /></label>
@@ -72,18 +103,27 @@
         <label class="full"><span>Что хотите сделать</span><textarea bind:value={message} rows="3"></textarea></label>
         <label class="consent full"><input type="checkbox" bind:checked={agreed} /><span>Согласен на обработку персональных данных по <a class="link-steel" href="{base}/politika">политике конфиденциальности</a></span></label>
         {#if error}<p class="error full" role="alert">{error}</p>{/if}
-        <button class="btn btn-signal full" type="submit">Подготовить заявку</button>
+        <input class="honey" bind:value={honey} name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn-signal full" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Отправляем…' : 'Отправить заявку'}</button>
       </form>
+    {:else if status === 'sent'}
+      <div class="form done" role="status" tabindex="-1" bind:this={result}>
+        <p class="h3 sent"><Check size={22} />Заявка отправлена</p>
+        <p class="muted">Мастер перезвонит в рабочее время: {contacts.hoursShort}. Если нужно срочно, позвоните: <a class="link-steel" href={contacts.phones[0].href}>{contacts.phones[0].phone}</a>.</p>
+        <pre class="preview">{text}</pre>
+        <button class="link-steel edit" onclick={again}>Отправить ещё одну заявку</button>
+      </div>
     {:else}
-      <div class="form done" role="status">
-        <p class="h3">Заявка готова. Отправьте её удобным способом</p>
+      <div class="form done" role="status" tabindex="-1" bind:this={result}>
+        <p class="h3">Не получилось отправить заявку</p>
+        <p class="muted">Отправьте её письмом или в Telegram: текст уже готов.</p>
         <pre class="preview">{text}</pre>
         <div class="send">
           <a class="btn btn-signal" href={mailto}><Mail size={18} />Отправить письмом</a>
           <button class="btn btn-line" onclick={sendTelegram}><Send size={18} />Написать в Telegram</button>
         </div>
         {#if copied}<p class="muted note"><Check size={15} />Текст заявки скопирован — вставьте его в чат.</p>{/if}
-        <button class="link-steel edit" onclick={() => ready = false}>Изменить заявку</button>
+        <button class="link-steel edit" onclick={() => status = 'form'}>Изменить заявку</button>
       </div>
     {/if}
   </div>
@@ -108,6 +148,11 @@
   .consent { grid-template-columns: auto 1fr; align-items: start; gap: 10px; }
   .consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--steel); }
   .error { color: #f08a78; font-size: 14px; }
+  .honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  button[type='submit']:disabled { opacity: .7; cursor: progress; }
+  .done:focus { outline: none; }
+  .sent { display: flex; align-items: center; gap: 10px; }
+  .sent :global(svg) { color: var(--signal); flex: none; }
   .done { grid-template-columns: 1fr; gap: 18px; padding: 28px; border: 1px solid var(--rule); border-radius: 6px; background: var(--asphalt); }
   .preview { margin: 0; white-space: pre-wrap; font: inherit; font-size: 15px; color: var(--concrete); padding: 16px; border-left: 2px solid var(--steel); background: var(--asphalt-2); }
   .send { display: flex; gap: 12px; flex-wrap: wrap; }
