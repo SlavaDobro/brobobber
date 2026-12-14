@@ -107,6 +107,7 @@ function bbc_handle_request( $raw ) {
 		$sent = bbc_mail_wp( $address, $subject, $fields ) && $sent;
 	}
 	update_post_meta( $id, '_bb_mailed', $sent ? 1 : 0 );
+	bbc_telegram_request( $id );
 	return true;
 }
 
@@ -170,7 +171,7 @@ add_action( 'admin_post_bbc_request', $bbc_form_fallback );
 add_filter(
 	'manage_bb_request_posts_columns',
 	static function () {
-		return array(
+		$columns = array(
 			'cb'      => '<input type="checkbox">',
 			'title'   => 'Телефон и имя',
 			'bike'    => 'Мотоцикл',
@@ -179,6 +180,7 @@ add_filter(
 			'mailed'  => 'Письмо',
 			'date'    => 'Дата',
 		);
+		return bbc_telegram_ready() ? array_slice( $columns, 0, 6 ) + array( 'telegram' => 'Telegram' ) + $columns : $columns;
 	}
 );
 
@@ -187,6 +189,15 @@ add_action(
 	static function ( $column, $id ) {
 		if ( 'mailed' === $column ) {
 			echo get_post_meta( $id, '_bb_mailed', true ) ? 'отправлено' : '<span style="color:#b32d2e">не отправлено</span>';
+			return;
+		}
+		if ( 'telegram' === $column ) {
+			$state = get_post_meta( $id, '_bb_telegram', true );
+			if ( '0' === $state ) {
+				echo '<span style="color:#b32d2e">не отправлено</span><br>' . esc_html( (string) get_post_meta( $id, '_bb_telegram_error', true ) );
+			} else {
+				echo '1' === $state ? 'отправлено' : '—';
+			}
 			return;
 		}
 		echo esc_html( wp_trim_words( (string) get_post_meta( $id, '_bb_' . $column, true ), 14 ) );

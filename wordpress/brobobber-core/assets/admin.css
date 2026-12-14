@@ -3,7 +3,7 @@
 .bbc-box h2 { margin: 24px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #dcdcde; font-size: 16px; }
 .bbc-field { margin: 14px 0; }
 .bbc-label { display: block; margin-bottom: 5px; font-weight: 600; }
-.bbc-field input[type='text'], .bbc-field input[type='url'], .bbc-field input[type='email'], .bbc-field input[type='number'], .bbc-field textarea, .bbc-field select { width: 100%; max-width: 100%; }
+.bbc-field input[type='text'], .bbc-field input[type='url'], .bbc-field input[type='email'], .bbc-field input[type='password'], .bbc-field input[type='number'], .bbc-field textarea, .bbc-field select { width: 100%; max-width: 100%; }
 .bbc-number input { max-width: 140px; }
 .bbc-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; min-height: 8px; }
 .bbc-thumbs li { position: relative; width: 96px; height: 96px; margin: 0; cursor: move; background: #f0f0f1; }
