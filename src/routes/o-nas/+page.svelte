@@ -2,8 +2,8 @@
   // About the workshop, told through workshop paperwork: a sign over the gate, the workshop's own
   // registration document ("техпаспорт") with the facts, a staff pass for the master, the
   // philosophy as a line painted on the wall, then the shared plates, services, builds and reviews.
-  // The client's history and Alexey's photo are still to come: the pass and the document are
-  // where they will go.
+  // The story of the workshop (the logbook) was taken off on the client's request, edits 3.0: a
+  // longer text about the workshop from Alexey will stand between the papers and the philosophy.
   import { base } from '$app/paths'
   import Photo from '$lib/site/Photo.svelte'
   import Logo from '$lib/site/Logo.svelte'
@@ -17,13 +17,6 @@
   import { projects, contacts, mapLinks, services } from '$lib/site/data.js'
 
   const master = contacts.phones[0]
-  // The story told by the workshop itself (client edits 2.0).
-  const history = [
-    { mark: '2016', unit: 'год', title: 'Сначала для себя', text: 'Три брата годами дорабатывали мотоциклы для себя, а в 2016 году открыли мастерскую.' },
-    { mark: '30+', unit: 'Drag Star', title: 'Фирменный Full Black', text: 'За девять лет мы собрали больше тридцати кастомных Yamaha Drag Star, и все в чёрном, Full Black.' },
-    { mark: '9', unit: 'лет', title: 'Белая XVS400 — первая и последняя', text: 'К девятилетию мастерской построили белую Yamaha XVS400 и вложили в неё всё, чему научились. Это последняя XVS: больше эту модель в работу не берём.' },
-    { mark: '100', unit: 'кастомов', title: 'Сотый проект', text: 'В декабре 2025 года мастерская собрала сотый кастомный мотоцикл. Считали только полные переделки, мелкий тюнинг в счёт не шёл.' },
-  ]
   const passport = [
     ['Наименование', 'BROBOBBER Custom Workshop'],
     ['Основана', 'В 2016 году тремя братьями'],
@@ -95,29 +88,6 @@
       </div>
       <span class="stripe" aria-hidden="true"></span>
     </article>
-  </div>
-</section>
-
-<!-- The workshop's story as a logbook: three entries, each opened by the figure it is about. -->
-<section class="section log-section">
-  <div class="wrap log">
-    <div class="log-head">
-      <span class="kicker">Бортовой журнал</span>
-      <h2 class="h2">Как всё началось</h2>
-      <figure class="log-print">
-        <span class="log-pic"><Photo base="/images/photos/history/xvs400-01" alt="Белая Yamaha XVS400 — юбилейный проект Brobobber" sizes="(max-width: 960px) 70vw, 30vw" cover /></span>
-        <figcaption>Yamaha XVS400 · юбилейная, белая</figcaption>
-      </figure>
-    </div>
-    <ol class="entries">
-      {#each history as entry}
-        <li>
-          <span class="mark"><b>{entry.mark}</b>{entry.unit}</span>
-          <div><h3 class="h3">{entry.title}</h3><p>{entry.text}</p></div>
-        </li>
-      {/each}
-    </ol>
-    <p class="log-end">На этом история XVS в мастерской закончилась.</p>
   </div>
 </section>
 
@@ -209,21 +179,6 @@
 
   /* Film: a widescreen frame with letterbox bars. */
 
-  /* Logbook */
-  .log { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 40px; align-items: start; }
-  .log-head { display: grid; gap: 14px; justify-items: start; }
-  .log-print { margin: 14px 0 0; padding: 10px 10px 0; background: #ebe8e1; transform: rotate(-2deg); box-shadow: 0 26px 40px -26px #000; width: min(100%, 300px); }
-  .log-pic { display: block; aspect-ratio: 3 / 4; overflow: hidden; }
-  .log-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .log-print figcaption { padding: 10px 2px 12px; font-family: var(--display); font-weight: 700; font-stretch: 108%; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #2a2a2a; }
-  .entries { display: grid; gap: 0; border-top: 1px solid var(--rule); }
-  .entries li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
-  .mark { display: grid; align-content: start; font-family: var(--display); font-weight: 650; font-stretch: 104%; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--concrete); }
-  .mark b { font-weight: 800; font-size: clamp(44px, 5vw, 64px); line-height: .95; letter-spacing: -.02em; color: var(--paper); text-transform: none; }
-  .entries .h3 { margin-bottom: 8px; }
-  .entries p { color: var(--concrete); max-width: 58ch; }
-  .log-end { grid-column: 2; font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; color: var(--paper); padding-left: 18px; border-left: 3px solid var(--signal); max-width: 34ch; }
-
   /* The pass: a lanyard clip, the master's photo in a hex frame, a red stripe. */
   .pass { position: relative; display: grid; justify-items: start; gap: 12px; padding: 40px 26px 30px; background: linear-gradient(170deg, #ece9e2, #d9d5cc); color: #141414; border-radius: 10px; box-shadow: 0 30px 50px -30px #000; transform: rotate(1.5deg); }
   .clip { position: absolute; left: 50%; top: 12px; width: 54px; height: 9px; margin-left: -27px; border-radius: 6px; background: #131313; box-shadow: inset 0 1px 2px #000; }
@@ -250,8 +205,6 @@
   .creed-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
   @media (max-width: 960px) {
-    .log { grid-template-columns: 1fr; }
-    .log-end { grid-column: 1; }
     .papers, .wall .wrap { grid-template-columns: 1fr; }
     .pass { max-width: 420px; }
     .creed-photo { max-width: 560px; }
@@ -264,8 +217,6 @@
     .gate-in { padding-top: 0; margin-top: -28px; }
   }
   @media (max-width: 640px) {
-    .entries li { grid-template-columns: 1fr; gap: 6px; }
-    .mark { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; }
     .sign { flex-direction: column; align-items: flex-start; }
     .sign :global(svg) { width: 92px; height: 92px; }
     .passport dl { grid-template-columns: 1fr; }

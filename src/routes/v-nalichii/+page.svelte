@@ -30,7 +30,7 @@
 
 <svelte:head>
   <title>Мотоциклы в наличии — Brobobber</title>
-  <meta name="description" content="Мотоциклы, которые можно купить в мастерской Brobobber в Москве: новые проекты мастерской, проекты клиентов на комиссии и б/у. Фото, пробег, цена, гарантия и где посмотреть." />
+  <meta name="description" content="Мотоциклы, которые можно купить в мастерской Brobobber в Москве: новые проекты мастерской и мотоциклы на комиссии. Фото, пробег, цена, гарантия и где посмотреть." />
 </svelte:head>
 
 <section class="garage">
@@ -38,7 +38,7 @@
     <div class="copy">
       <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span aria-hidden="true">/</span></nav>
       <h1 class="h1">Мотоциклы в наличии</h1>
-      <p class="lead">Новые проекты мастерской, мотоциклы клиентов на комиссии и б/у на реализации. На каждой карточке видно, где стоит мотоцикл и какая на него гарантия.</p>
+      <p class="lead">Новые проекты мастерской и мотоциклы на комиссии. На каждой карточке видно, где стоит мотоцикл и какая на него гарантия.</p>
       <div class="actions">
         <a class="btn btn-signal" href="#zayavka">Спросить о мотоцикле</a>
         <a class="btn btn-line" href={contacts.channel.href} target="_blank" rel="noopener"><Send size={16} />Telegram-канал</a>
@@ -112,7 +112,7 @@
               {#if sale}<p class="warranty"><ShieldCheck size={17} />{stockKinds[bike.kind].warranty}</p>{/if}
               {#if bike.works.length}
                 <div class="works">
-                  <span class="works-title">{bike.kind === 'used' ? 'Что важно' : 'Сделано в мастерской'}</span>
+                  <span class="works-title">{bike.worksTitle ?? 'Сделано в мастерской'}</span>
                   <ul>
                     {#each bike.works as work}
                       <li><span class="nut" aria-hidden="true"><svg viewBox="-12 -12 24 24"><polygon points={hex} /></svg><Check size={11} strokeWidth={3} /></span>{work}</li>
@@ -192,7 +192,6 @@
   .tally b { margin-left: auto; font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--paper); font-variant-numeric: tabular-nums; }
   .dot { width: 10px; height: 10px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: var(--signal); }
   .dot.commission { background: var(--steel); }
-  .dot.used { background: var(--concrete); }
   .dot.sold { background: #3a3a3a; box-shadow: inset 0 0 0 1px #ebebea40; }
   .sold-row { opacity: .7; }
   .updated { font-size: 12.5px; color: var(--concrete); }
@@ -222,7 +221,6 @@
   .sheet-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .kind { padding: 4px 10px; border: 1.5px solid var(--signal); border-radius: 2px; font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); transform: rotate(-3deg); }
   .kind.commission { border-color: var(--steel); color: var(--steel); }
-  .kind.used { border-color: var(--concrete); color: var(--concrete); }
   /* Where the bike is: a key tag colour — green-grey for the workshop, dim for an owner's garage. */
   .place { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--concrete); }
   .place b { color: var(--paper); font-weight: 600; }
