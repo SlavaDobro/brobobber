@@ -39,6 +39,9 @@ function bbc_render_control( $type, $control, $value, $extra = null ) {
 		case 'textarea':
 			echo '<textarea name="' . esc_attr( $control ) . '" rows="3">' . esc_textarea( (string) $value ) . '</textarea>';
 			break;
+		case 'code':
+			echo '<textarea name="' . esc_attr( $control ) . '" rows="6" class="code" spellcheck="false">' . esc_textarea( (string) $value ) . '</textarea>';
+			break;
 		case 'lines':
 			echo '<textarea name="' . esc_attr( $control ) . '" rows="7" placeholder="Каждый пункт с новой строки">' . esc_textarea( implode( "\n", (array) $value ) ) . '</textarea>';
 			break;

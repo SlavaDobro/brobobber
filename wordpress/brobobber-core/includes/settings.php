@@ -17,6 +17,7 @@ function bbc_tabs() {
 		'blocks'   => 'Слайдеры и модели',
 		'videos'   => 'Ролики',
 		'telegram' => 'Telegram',
+		'cookies'  => 'Куки и счётчики',
 	);
 	return get_option( 'bbc_import_done' ) ? $tabs : $tabs + array( 'import' => 'Импорт' );
 }
@@ -216,6 +217,13 @@ function bbc_settings_page() {
 			bbc_render_field( array( 'promo_' . $field[0], $field[1], $field[2], $field[3] ?? null ), $promo[ $field[0] ] ?? ( 'rows' === $field[1] ? array() : 0 ), 'bbc' );
 		}
 		bbc_render_field( array( 'videos', 'rows', 'Ролики в блоке «Жизнь мастерской»', bbc_video_columns() ), get_option( 'bbc_videos', array() ), 'bbc' );
+	} elseif ( 'cookies' === $tab ) {
+		echo '<p>Пока счётчиков нет, баннера о cookie на сайте тоже нет. Как только вы добавите хотя бы один, посетители увидят баннер, а счётчики включатся только у тех, кто нажал «Принять». Не вставляйте счётчики в обход этой страницы: они заработают без согласия.</p>';
+		$saved = (array) get_option( 'bbc_cookies', array() );
+		$shown = bbc_cookies();
+		foreach ( bbc_cookies_fields() as $field ) {
+			bbc_render_field( $field, in_array( $field[0], array( 'title', 'banner', 'about' ), true ) ? $shown[ $field[0] ] : ( $saved[ $field[0] ] ?? '' ), 'bbc' );
+		}
 	}
 	submit_button( 'Сохранить' );
 	echo '</form></div>';
@@ -263,6 +271,8 @@ add_action(
 				$promo[ $field[0] ] = bbc_clean_field( $field[1], $input[ 'promo_' . $field[0] ] ?? ( 'rows' === $field[1] ? array() : 0 ), $field[3] ?? null );
 			}
 			update_option( 'bbc_promo', $promo );
+		} elseif ( 'cookies' === $tab ) {
+			bbc_cookies_save( $clean( bbc_cookies_fields() ), $input );
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=brobobber&tab=' . $tab . '&saved=1' ) );
 		exit;
