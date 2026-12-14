@@ -2,7 +2,7 @@
 /**
  * Field rendering and cleaning shared by the meta boxes and the settings screens.
  *
- * A field is [name, type, label, extra]. Types: text, url, email, number, textarea, lines,
+ * A field is [name, type, label, extra]. Types: text, url, email, emails (several), number, textarea, lines,
  * rows (extra = columns), image, video, gallery, style, projects, select (extra = options), check, date.
  *
  * @package Brobobber_Core
@@ -49,6 +49,9 @@ function bbc_render_control( $type, $control, $value, $extra = null ) {
 		case 'email':
 		case 'date':
 			echo '<input type="' . esc_attr( $type ) . '" name="' . esc_attr( $control ) . '" value="' . esc_attr( (string) $value ) . '">';
+			break;
+		case 'emails':
+			echo '<input type="text" inputmode="email" autocomplete="off" name="' . esc_attr( $control ) . '" value="' . esc_attr( (string) $value ) . '" placeholder="first@example.ru, second@example.ru">';
 			break;
 		case 'image':
 		case 'video':
@@ -163,6 +166,16 @@ function bbc_render_row( $base, $row, $columns ) {
 }
 
 /**
+ * Valid addresses from a string where they go through a comma, a semicolon or a space.
+ *
+ * @param mixed $raw Text.
+ * @return string[]
+ */
+function bbc_emails( $raw ) {
+	return array_values( array_unique( array_filter( preg_split( '/[\s,;]+/', (string) $raw ), 'is_email' ) ) );
+}
+
+/**
  * Cleans a submitted value.
  *
  * @param string $type  Field type.
@@ -180,6 +193,8 @@ function bbc_clean_field( $type, $raw, $extra = null ) {
 			return esc_url_raw( (string) $raw );
 		case 'email':
 			return sanitize_email( (string) $raw );
+		case 'emails':
+			return implode( ', ', bbc_emails( $raw ) );
 		case 'select':
 			return isset( $extra[ (string) $raw ] ) ? (string) $raw : '';
 		case 'check':

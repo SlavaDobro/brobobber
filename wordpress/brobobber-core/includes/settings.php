@@ -36,7 +36,7 @@ function bbc_contact_fields() {
 		array( 'hours', 'text', 'Время работы (полностью, например «Ежедневно с 10:00 до 20:00»)' ),
 		array( 'hours_short', 'text', 'Время работы для шапки (коротко, например «Ежедневно 10–20»)' ),
 		array( 'email', 'email', 'Почта на сайте' ),
-		array( 'requests_email', 'email', 'Почта для заявок с сайта' ),
+		array( 'requests_email', 'emails', 'Почта для заявок с сайта (можно несколько, через запятую)' ),
 		array( 'channel_url', 'url', 'Telegram-канал: ссылка' ),
 		array( 'channel_handle', 'text', 'Telegram-канал: название (@...)' ),
 		array( 'address', 'textarea', 'Адрес полностью' ),

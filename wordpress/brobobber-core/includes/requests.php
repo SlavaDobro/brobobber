@@ -98,9 +98,14 @@ function bbc_handle_request( $raw ) {
 	}
 	$fields['Заявка в админке'] = admin_url( 'post.php?post=' . $id . '&action=edit' );
 	$contacts = bbc_contacts();
-	$to       = $contacts['requests_email'] ? $contacts['requests_email'] : get_option( 'admin_email' );
+	$to       = bbc_emails( $contacts['requests_email'] );
+	$to       = $to ? $to : array( get_option( 'admin_email' ) );
 	$subject  = 'Заявка с сайта: ' . ( $data['service'] ? $data['service'] : 'обсудить проект' );
-	$sent     = bbc_mail_wp( $to, $subject, $fields );
+	// A letter each: the recipients do not see one another, and a wrong address does not stop the rest.
+	$sent = true;
+	foreach ( $to as $address ) {
+		$sent = bbc_mail_wp( $address, $subject, $fields ) && $sent;
+	}
 	update_post_meta( $id, '_bb_mailed', $sent ? 1 : 0 );
 	return true;
 }
