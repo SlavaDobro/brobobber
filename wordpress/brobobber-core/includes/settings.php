@@ -7,18 +7,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Tabs of the screen. */
+/** Tabs of the screen. The import is shown only until the site is filled. */
 function bbc_tabs() {
-	return array(
+	$tabs = array(
 		'contacts' => 'Контакты',
 		'texts'    => 'Тексты страниц',
 		'lists'    => 'Этапы, вопросы, отзывы',
 		'images'   => 'Фото страниц',
 		'blocks'   => 'Слайдеры и модели',
 		'videos'   => 'Ролики',
-		'updates'  => 'Обновление',
-		'import'   => 'Импорт',
 	);
+	return get_option( 'bbc_import_done' ) ? $tabs : $tabs + array( 'import' => 'Импорт' );
 }
 
 /** Contact fields. */
@@ -161,7 +160,8 @@ function bbc_settings_page() {
 	}
 	$tabs = bbc_tabs();
 	$tab  = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'contacts'; // phpcs:ignore WordPress.Security.NonceVerification
-	$tab  = isset( $tabs[ $tab ] ) ? $tab : 'contacts';
+	// The import and the update have no buttons on a filled site: they open by address, &tab=import and &tab=updates.
+	$tab = isset( $tabs[ $tab ] ) || in_array( $tab, array( 'import', 'updates' ), true ) ? $tab : 'contacts';
 	echo '<div class="wrap bbc-settings"><h1>Brobobber</h1>';
 	if ( isset( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		echo '<div class="notice notice-success is-dismissible"><p>Сохранено.</p></div>';
