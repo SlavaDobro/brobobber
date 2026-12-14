@@ -16,6 +16,7 @@ function bbc_tabs() {
 		'images'   => 'Фото страниц',
 		'blocks'   => 'Слайдеры и модели',
 		'videos'   => 'Ролики',
+		'updates'  => 'Обновление',
 		'import'   => 'Импорт',
 	);
 }
@@ -170,8 +171,8 @@ function bbc_settings_page() {
 		echo '<a class="nav-tab' . ( $key === $tab ? ' nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'admin.php?page=brobobber&tab=' . $key ) ) . '">' . esc_html( $label ) . '</a>';
 	}
 	echo '</nav>';
-	if ( 'import' === $tab ) {
-		bbc_import_screen();
+	if ( in_array( $tab, array( 'import', 'updates' ), true ) ) {
+		'import' === $tab ? bbc_import_screen() : bbc_update_screen();
 		echo '</div>';
 		return;
 	}

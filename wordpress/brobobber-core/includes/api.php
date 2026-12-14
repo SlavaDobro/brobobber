@@ -87,24 +87,23 @@ function bbc_fixed_photos() {
 		'hero'        => array( '/images/photos/hero/01', 'Главная: первый экран' ),
 		'master'      => array( '/images/photos/team/alexey', 'Главная и «О нас»: фото мастера' ),
 		'about'       => array( '/images/photos/home/11', '«О нас»: верх страницы' ),
-		'history'     => array( '/images/photos/history/xvs400-01', '«О нас»: история мастерской' ),
 		'philosophy'  => array( '/images/photos/home/26', '«О нас»: блок «Наша философия»' ),
 	);
 }
 
-/** The three kinds of bikes for sale. */
+/** The kinds of bikes for sale. */
 function bbc_stock_kinds() {
-	return array( 'new' => 'Новый проект мастерской', 'commission' => 'Проект клиента · комиссия', 'used' => 'Б/у на реализации' );
+	return array( 'new' => 'Новый проект мастерской', 'commission' => 'Мотоцикл на комиссии' );
 }
 
 /**
- * Kind of a bike for sale; the first version of the plugin had "project" and "donor".
+ * Kind of a bike for sale; the first version of the plugin had "project" and "donor", and before 2.3 there was "used".
  *
  * @param int $id Post id.
  */
 function bbc_stock_kind( $id ) {
 	$kind = (string) bbc_meta( $id, 'kind', 'new' );
-	$old  = array( 'project' => 'new', 'donor' => 'used' );
+	$old  = array( 'project' => 'new', 'donor' => 'commission', 'used' => 'commission' );
 	$kind = $old[ $kind ] ?? $kind;
 	return isset( bbc_stock_kinds()[ $kind ] ) ? $kind : 'new';
 }
@@ -460,6 +459,7 @@ function bbc_build_content() {
 			'sold'   => bbc_number( bbc_meta( $post->ID, 'sold_price', 0 ) ),
 			'post'   => $link ? preg_replace( '~^.*/~', '', untrailingslashit( $link ) ) : '',
 			'ad'     => (string) bbc_meta( $post->ID, 'ad' ),
+			'worksTitle' => (string) bbc_meta( $post->ID, 'works_title' ),
 		);
 		if ( is_numeric( $extra['post'] ) ) {
 			$extra['post'] = (int) $extra['post'];

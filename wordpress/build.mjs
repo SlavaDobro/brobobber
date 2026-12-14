@@ -101,10 +101,10 @@ const tiles = [...read('src/routes/uslugi/+page.svelte').match(/const works = \[
 
 /* Photos the pages ask for by a fixed path (plugin: "Фото страниц"); keep in step with bbc_fixed_photos(). */
 const fixedPhotos = {
-  hero: '/images/photos/hero/01', master: '/images/photos/team/alexey', about: '/images/photos/home/11', history: '/images/photos/history/xvs400-01',
+  hero: '/images/photos/hero/01', master: '/images/photos/team/alexey', about: '/images/photos/home/11',
   philosophy: '/images/photos/home/26',
 }
-for (const [file, stems] of [['src/lib/site/HeroPhoto.svelte', ['hero']], ['src/routes/+page.svelte', ['master']], ['src/routes/o-nas/+page.svelte', ['about', 'history', 'philosophy', 'master']]]) {
+for (const [file, stems] of [['src/lib/site/HeroPhoto.svelte', ['hero']], ['src/routes/+page.svelte', ['master']], ['src/routes/o-nas/+page.svelte', ['about', 'philosophy', 'master']]]) {
   for (const key of stems) if (!read(file).includes(fixedPhotos[key] + "'") && !read(file).includes(fixedPhotos[key] + '"')) throw new Error(`${file} no longer shows ${fixedPhotos[key]}: update fixedPhotos in wordpress/build.mjs and the plugin`)
 }
 
@@ -146,7 +146,35 @@ const seed = {
   images: { ...Object.fromEntries(Object.entries(fixedPhotos).map(([key, stem]) => [key, asset(stem)])), showcase: showcase.map(s => ({ slug: s.slug, photo: asset(s.photo) })), tiles },
 }
 seed.media = [...files.keys()].sort()
-write(`${plugin}/data/seed.json`, JSON.stringify(seed))
+const seedFile = `${plugin}/data/seed.json`
+// The seed of the last build, plus older ones named on the command line.
+const olds = [seedFile, ...process.argv.slice(2)].filter(existsSync).map(file => JSON.parse(read(file)))
+write(seedFile, JSON.stringify(seed))
+
+// Photos added after the media pack was handed over travel inside the plugin, for its "Обновление" tab.
+const bundled = ['photos/styles/skrembler.webp']
+rmSync(`${plugin}/data/media`, { recursive: true, force: true })
+for (const rel of bundled) {
+  mkdirSync(path.dirname(`${plugin}/data/media/${rel}`), { recursive: true })
+  copyFileSync(files.get(rel), `${plugin}/data/media/${rel}`)
+}
+
+// Earlier original values of the fields the "Обновление" tab compares, gathered build after build:
+// they tell a field nobody touched from one edited in the admin.
+const compared = { bb_service: ['services', { title: 'name', short: 'short', lead: 'lead', points: 'points', faq: 'faq' }], bb_style: ['styles', { title: 'name', lead: 'lead', traits: 'traits', image: 'image', faq: 'faq' }],
+  bb_stock: ['stock', { title: 'name', kind: 'kind', place: 'place', price: 'price', year: 'year', km: 'km', text: 'text', works: 'works' }] }
+const previous = existsSync(`${plugin}/data/previous.json`) ? JSON.parse(read(`${plugin}/data/previous.json`)) : {}
+const remember = (key, old, now) => { if (old === undefined || JSON.stringify(old) === JSON.stringify(now)) return; const list = previous[key] ??= []; if (!list.some(v => JSON.stringify(v) === JSON.stringify(old))) list.push(old) }
+// The kinds of the first plugin and "used" are read as today's ones (bbc_stock_kind).
+const kinds = { project: 'new', donor: 'commission', used: 'commission' }
+for (const old of olds) {
+  for (const [type, [group, fields]] of Object.entries(compared)) for (const item of old[group] ?? []) {
+    const now = seed[group].find(x => x.slug === item.slug)
+    if (now) for (const [field, key] of Object.entries(fields)) remember(`${type}/${item.slug}/${field}`, field === 'kind' ? kinds[item[key]] ?? item[key] : item[key] === 0 ? '' : item[key], now[key])
+  }
+  remember('list/stock_faq/rows', old.stock_faq, seed.stock_faq)
+}
+write(`${plugin}/data/previous.json`, JSON.stringify(previous))
 
 rmSync(media, { recursive: true, force: true })
 let bytes = 0

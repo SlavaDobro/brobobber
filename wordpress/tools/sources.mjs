@@ -84,7 +84,7 @@ const blocks = {
   ProjectRail: 'Карусель проектов', VideoReel: 'Ролики мастерской',
 }
 // Lists of texts inside the scripts: only their values, never keys.
-const lists = new Set(['inHouse', 'passport', 'fobs', 'lines', 'stamps', 'kinds', 'estimate', 'legs', 'steps', 'history', 'clauses', 'questions'])
+const lists = new Set(['inHouse', 'passport', 'fobs', 'lines', 'stamps', 'kinds', 'estimate', 'legs', 'steps', 'clauses', 'questions'])
 const skipProps = new Set(['size', 'tone', 'icon', 'href', 'key', 'slug'])
 const cyrillic = /[А-Яа-яЁё]{2}/
 

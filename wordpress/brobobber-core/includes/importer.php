@@ -44,6 +44,9 @@ function bbc_import_file( $rel ) {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 
 	$local = bbc_import_dir() . $rel;
+	if ( ! is_readable( $local ) ) {
+		$local = BBC_DIR . 'data/media/' . $rel; // Photos newer than the media pack come with the plugin.
+	}
 	if ( is_readable( $local ) ) {
 		$tmp = wp_tempnam( basename( $rel ) );
 		if ( ! $tmp || ! copy( $local, $tmp ) ) {
@@ -283,6 +286,7 @@ function bbc_import_content() {
 				'km_note'    => $b['kmNote'] ?? '',
 				'text'       => $b['text'],
 				'works'      => $b['works'],
+				'works_title' => $b['worksTitle'] ?? '',
 				'date'       => $b['date'],
 				'post'       => empty( $b['post'] ) ? '' : $seed['contacts']['channel']['href'] . '/' . $b['post'],
 				'ad'         => $b['ad'] ?? '',
@@ -390,7 +394,6 @@ function bbc_import_content() {
 				'hero'        => $img( $i['hero'] ),
 				'master'      => $img( $i['master'] ),
 				'about'       => $img( $i['about'] ),
-				'history'     => $img( $i['history'] ),
 				'philosophy'  => $img( $i['philosophy'] ),
 				'tiles'      => array_values( array_filter( array_map( static function ( $slug ) use ( $project_ids ) { return $project_ids[ $slug ] ?? 0; }, $i['tiles'] ) ) ),
 				'showcase'   => array_map(

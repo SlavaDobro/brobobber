@@ -28,3 +28,15 @@
 .bbc-texts { margin: 0 0 10px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
 .bbc-texts summary { padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
 .bbc-texts .bbc-field { padding: 0 16px; }
+
+/* "Обновление": what is on the site now and what it becomes. */
+.bbc-update td { vertical-align: top; width: 38%; line-height: 1.5; }
+.bbc-update td:nth-child(2) { width: 24%; }
+.bbc-update img { display: block; width: 180px; max-width: 100%; height: auto; }
+.bbc-edited { color: #8a4b00; }
+@media (max-width: 782px) {
+  .bbc-update thead { display: none; }
+  .bbc-update tr { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 8px 0; }
+  .bbc-update td, .bbc-update td:nth-child(2) { width: auto; grid-column: 2; overflow-wrap: anywhere; }
+  .bbc-update td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: #50575e; }
+}

@@ -23,7 +23,7 @@ add_action(
 
 /** True when the plugin with the content is active and new enough. */
 function bb_core_ready() {
-	return function_exists( 'bbc_block_fields' );
+	return function_exists( 'bbc_update_rows' );
 }
 
 // A model page is not a post, so WordPress would answer "not found" for it.
@@ -134,7 +134,7 @@ add_action(
 	'admin_notices',
 	static function () {
 		if ( ! bb_core_ready() && current_user_can( 'activate_plugins' ) ) {
-			echo '<div class="notice notice-error"><p><strong>Тема Brobobber:</strong> установите и активируйте плагин Brobobber Core 2.2 или новее, в нём хранится контент сайта.</p></div>';
+			echo '<div class="notice notice-error"><p><strong>Тема Brobobber:</strong> установите и активируйте плагин Brobobber Core 2.3 или новее, в нём хранится контент сайта.</p></div>';
 		}
 	}
 );

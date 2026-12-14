@@ -18,7 +18,7 @@
 - Разработка: `npm.cmd run dev -- --port 5173` (адрес без `/brobobber`).
 - Проверка и сборка сайта: `npm.cmd run check`, `npm.cmd run build`. Пуш в `main` сразу публикует сайт на GitHub Pages.
 - WordPress-версия: `node wordpress/build.mjs`, затем `py -P package.py` в папке `wordpress`. Готовые архивы копируются в `..\..\wordpress-gotovo`. Тестовый стенд: `docker compose up -d` в `wordpress`, порт 8088; сверка разметки: `node wordpress/tools/parity.mjs http://localhost:8088 / /o-nas …`.
-- Рабочий WordPress заказчика: new.brobobber.moscow (REG.RU). Его содержимое правит владелец в админке; правки в `src` туда сами не попадают.
+- Рабочий WordPress заказчика: new.brobobber.moscow (REG.RU). Его содержимое правит владелец в админке; правки в `src` туда сами не попадают. Их переносит вкладка «Brobobber → Обновление» плагина: для нового набора правок поменяй `BBC_EDITS` и `bbc_edits_rows()` в `includes/updates.php`, новые фото добавь в `bundled` в `wordpress/build.mjs`.
 
 ## Нельзя без разрешения
 
