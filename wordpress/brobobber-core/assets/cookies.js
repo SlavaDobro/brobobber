@@ -30,8 +30,9 @@
     if (setup.counter) {
       window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments) }
       window.ym.l = +new Date()
-      var s = document.createElement('script'); s.async = true; s.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.appendChild(s)
-      window.ym(setup.counter, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: setup.webvisor })
+      var s = document.createElement('script'); s.async = true; s.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + setup.counter; document.head.appendChild(s)
+      // The settings of the code Yandex gives for the counter.
+      window.ym(setup.counter, 'init', { ssr: true, clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: setup.webvisor, ecommerce: 'dataLayer', referrer: document.referrer, url: location.href })
     }
     if (setup.codes) {
       // Scripts put in with innerHTML do not run: each one is made anew. The fallback pictures of <noscript> are not needed.

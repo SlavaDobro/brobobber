@@ -15,6 +15,7 @@ function bbc_cookies_fields() {
 		array( 'webvisor', 'check', 'Вебвизор', 'Записывать действия посетителей: движение мыши, прокрутку, нажатия' ),
 		array( 'codes', 'code', 'Другие счётчики и виджеты: вставьте их код целиком, один под другим (VK, Top.Mail.ru, коллтрекинг, чат)' ),
 		array( 'services', 'text', 'Названия этих сервисов через запятую: появятся на странице политики' ),
+		array( 'verify', 'textarea', 'Подтверждение сайта для Яндекс Вебмастера и Google Search Console: вставьте meta-тег целиком, каждый с новой строки. Работает и без согласия посетителя' ),
 		array( 'title', 'text', 'Заголовок баннера (пустое поле вернёт исходный)' ),
 		array( 'banner', 'textarea', 'Текст баннера (пустое поле вернёт исходный)' ),
 		array( 'about', 'textarea', 'Раздел о cookie на странице политики, абзацы с новой строки (пустое поле вернёт исходный)' ),
@@ -23,7 +24,7 @@ function bbc_cookies_fields() {
 
 /** Saved settings with the default texts. "on" is true when there is something to ask about. */
 function bbc_cookies() {
-	$c = wp_parse_args( (array) get_option( 'bbc_cookies', array() ), array_fill_keys( array( 'counter', 'webvisor', 'codes', 'services', 'title', 'banner', 'about' ), '' ) );
+	$c = wp_parse_args( (array) get_option( 'bbc_cookies', array() ), array_fill_keys( array( 'counter', 'webvisor', 'codes', 'services', 'verify', 'title', 'banner', 'about' ), '' ) );
 
 	$c['counter'] = preg_match( '/^\d{4,12}$/', (string) $c['counter'] ) ? (string) $c['counter'] : '';
 	$c['on']      = $c['counter'] || '' !== trim( $c['codes'] );
@@ -67,7 +68,27 @@ function bbc_cookies_save( $clean, $raw ) {
 	}
 	// Scripts may be stored only by those who may publish any HTML.
 	$clean['codes'] = current_user_can( 'unfiltered_html' ) ? trim( (string) ( $raw['codes'] ?? '' ) ) : (string) ( $old['codes'] ?? '' );
+	$clean['verify'] = bbc_verify_tags( (string) ( $raw['verify'] ?? '' ) );
 	update_option( 'bbc_cookies', $clean );
+}
+
+/**
+ * Site verification tags (Yandex Webmaster, Google Search Console, Bing) rebuilt from pasted text.
+ * Only the name and the code survive, so nothing else can reach the page.
+ *
+ * @param string $text Pasted meta tags.
+ * @return string One tag per line.
+ */
+function bbc_verify_tags( $text ) {
+	$tags = array();
+	preg_match_all( '/<meta\s[^>]*>/i', $text, $found );
+	foreach ( $found[0] as $meta ) {
+		if ( preg_match( '/\bname\s*=\s*["\']([a-z0-9._-]+)["\']/i', $meta, $name ) && preg_match( '/\bcontent\s*=\s*["\']([A-Za-z0-9_=+:.\/-]{4,200})["\']/', $meta, $code )
+			&& preg_match( '/(verification|^msvalidate\.01)$/i', $name[1] ) ) {
+			$tags[] = '<meta name="' . esc_attr( strtolower( $name[1] ) ) . '" content="' . esc_attr( $code[1] ) . '" />';
+		}
+	}
+	return implode( "\n", array_unique( $tags ) );
 }
 
 /** Address of the cookie section. */
@@ -84,6 +105,10 @@ function bbc_cookies_asset( $file ) {
 add_action(
 	'wp_head',
 	static function () {
+		$verify = bbc_verify_tags( (string) ( ( (array) get_option( 'bbc_cookies', array() ) )['verify'] ?? '' ) );
+		if ( $verify ) {
+			echo $verify . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- rebuilt and escaped in bbc_verify_tags().
+		}
 		if ( bbc_cookies()['on'] ) {
 			echo '<style>' . file_get_contents( BBC_DIR . 'assets/cookies.css' ) . "</style>\n"; // phpcs:ignore WordPress.WP.AlternativeFunctions,WordPress.Security.EscapeOutput -- a file of the plugin, small enough to save a request.
 		}
