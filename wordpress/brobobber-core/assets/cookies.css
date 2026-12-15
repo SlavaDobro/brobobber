@@ -4,6 +4,8 @@
 .bbc-card p { margin: 0; }
 .bbc-cookies-title { font-family: var(--display, inherit); font-weight: 700; font-stretch: 92%; font-size: 24px; line-height: 1.1; padding-right: calc(var(--wheel) * .2); }
 .bbc-card a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.bbc-card .bbc-docs { font-size: 13px; line-height: 1.45; color: #ebebeab8; }
+.bbc-card .bbc-docs a { white-space: normal; color: inherit; }
 .bbc-card div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
 .bbc-card button, .bbc-cookies-change { min-height: 48px; padding: 10px 16px; border: 1px solid #ebebea80; border-radius: 4px; color: var(--paper, #ebebea); font-weight: 600; font-size: 15px; touch-action: manipulation; -webkit-user-select: none; user-select: none; transition: background-color .15s, border-color .15s; }
 .bbc-card button[value=yes] { background: var(--paper, #ebebea); border-color: var(--paper, #ebebea); color: var(--asphalt, #131313); }

@@ -357,11 +357,6 @@ function bbc_import_content() {
 	}
 	update_option( 'bbc_blocks', $blocks );
 
-	$policy = '';
-	foreach ( $seed['policy']['body'] as $paragraph ) {
-		$is_heading = preg_match( '/^\d+\.\s/', $paragraph ) && mb_strlen( $paragraph ) < 90;
-		$policy    .= ( $is_heading ? '<h2>' . esc_html( $paragraph ) . '</h2>' : '<p>' . esc_html( $paragraph ) . '</p>' ) . "\n";
-	}
 	$pages = array(
 		'glavnaya' => array( 'Главная', '', '' ),
 		'o-nas'    => array( 'О нас', '', 'templates/about.php' ),
@@ -369,7 +364,7 @@ function bbc_import_content() {
 		'process'  => array( 'Процесс', '', 'templates/process.php' ),
 		'kontakty' => array( 'Контакты', '', 'templates/contacts.php' ),
 		'garantiya' => array( 'Гарантия', '', 'templates/warranty.php' ),
-		'politika' => array( $seed['policy']['title'], $policy, '' ),
+		'politika' => array( 'Политика обработки персональных данных', bbc_legal_policy_html(), '' ),
 	);
 	$page_ids = array();
 	foreach ( $pages as $slug => $page ) {

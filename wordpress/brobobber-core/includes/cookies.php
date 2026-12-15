@@ -14,36 +14,22 @@ function bbc_cookies_fields() {
 		array( 'counter', 'number', 'Яндекс Метрика: номер счётчика' ),
 		array( 'webvisor', 'check', 'Вебвизор', 'Записывать действия посетителей: движение мыши, прокрутку, нажатия' ),
 		array( 'codes', 'code', 'Другие счётчики и виджеты: вставьте их код целиком, один под другим (VK, Top.Mail.ru, коллтрекинг, чат)' ),
-		array( 'services', 'text', 'Названия этих сервисов через запятую: появятся на странице политики' ),
+		array( 'services', 'text', 'Названия этих сервисов через запятую: появятся на странице «Политика использования файлов cookie»' ),
 		array( 'verify', 'textarea', 'Подтверждение сайта для Яндекс Вебмастера и Google Search Console: вставьте meta-тег целиком, каждый с новой строки. Работает и без согласия посетителя' ),
 		array( 'title', 'text', 'Заголовок баннера (пустое поле вернёт исходный)' ),
 		array( 'banner', 'textarea', 'Текст баннера (пустое поле вернёт исходный)' ),
-		array( 'about', 'textarea', 'Раздел о cookie на странице политики, абзацы с новой строки (пустое поле вернёт исходный)' ),
 	);
 }
 
 /** Saved settings with the default texts. "on" is true when there is something to ask about. */
 function bbc_cookies() {
-	$c = wp_parse_args( (array) get_option( 'bbc_cookies', array() ), array_fill_keys( array( 'counter', 'webvisor', 'codes', 'services', 'verify', 'title', 'banner', 'about' ), '' ) );
+	$c = wp_parse_args( (array) get_option( 'bbc_cookies', array() ), array_fill_keys( array( 'counter', 'webvisor', 'codes', 'services', 'verify', 'title', 'banner' ), '' ) );
 
 	$c['counter'] = preg_match( '/^\d{4,12}$/', (string) $c['counter'] ) ? (string) $c['counter'] : '';
 	$c['on']      = $c['counter'] || '' !== trim( $c['codes'] );
-	$services     = implode( ', ', array_filter( array( $c['counter'] ? 'Яндекс Метрика' : '', trim( $c['services'] ) ) ) );
 	$defaults     = array(
 		'title'  => 'Печенье в дорогу?',
 		'banner' => 'Это файлы cookie для статистики и рекламы.',
-		'about'  => implode(
-			"\n",
-			array_filter(
-				array(
-					'С вашего согласия сайт подключает сервисы статистики и рекламы. Они сохраняют в браузере файлы cookie и получают IP-адрес, сведения о браузере и устройстве, адрес страницы, с которой вы пришли, и список просмотренных страниц.',
-					$services ? 'Подключённые сервисы: ' . $services . '.' : '',
-					$c['webvisor'] ? 'Действия на странице тоже записываются: движение мыши, прокрутка и нажатия.' : '',
-					'Эти данные нужны, чтобы понимать, откуда приходят посетители, какие страницы им полезны и какая реклама работает.',
-					'Если вы отказались, эти сервисы не загружаются. На работу сайта и формы заявки отказ не влияет. В памяти браузера остаётся только ваш ответ, через год сайт спросит снова.',
-				)
-			)
-		),
 	);
 	foreach ( $defaults as $key => $text ) {
 		$c[ $key ] = '' === trim( $c[ $key ] ) ? $text : $c[ $key ];
@@ -60,7 +46,7 @@ function bbc_cookies() {
 function bbc_cookies_save( $clean, $raw ) {
 	$old   = (array) get_option( 'bbc_cookies', array() );
 	$shown = bbc_cookies();
-	foreach ( array( 'title', 'banner', 'about' ) as $text ) {
+	foreach ( array( 'title', 'banner' ) as $text ) {
 		$clean[ $text ] = str_replace( "\r\n", "\n", $clean[ $text ] );
 		if ( empty( $old[ $text ] ) && $clean[ $text ] === $shown[ $text ] ) {
 			$clean[ $text ] = '';
@@ -89,12 +75,6 @@ function bbc_verify_tags( $text ) {
 		}
 	}
 	return implode( "\n", array_unique( $tags ) );
-}
-
-/** Address of the cookie section. */
-function bbc_cookies_url() {
-	$policy = get_privacy_policy_url();
-	return ( $policy ? $policy : home_url( '/politika/' ) ) . '#cookies';
 }
 
 /** Address of a plugin asset with its version. */
@@ -129,7 +109,8 @@ add_action(
 <div class="bbc-road" aria-hidden="true"><img src="<?php echo esc_url( bbc_cookies_asset( 'cookie-wheel.webp' ) ); ?>" width="312" height="312" alt="" decoding="async"><i></i><i></i><i></i><i></i></div>
 <div class="bbc-card">
 <p class="bbc-cookies-title"><?php echo esc_html( $c['title'] ); ?></p>
-<p><?php echo esc_html( $c['banner'] ); ?> <a href="<?php echo esc_url( bbc_cookies_url() ); ?>">Подробнее о cookie</a></p>
+<p><?php echo esc_html( $c['banner'] ); ?></p>
+<p class="bbc-docs">Нажимая «Принять», вы соглашаетесь с <a href="<?php echo esc_url( bbc_legal_url( 'cookie' ) ); ?>">политикой cookie</a> и <a href="<?php echo esc_url( bbc_legal_url( 'policy' ) ); ?>">политикой обработки персональных данных</a>.</p>
 <div><button type="button" value="yes">Принять</button><button type="button" value="no">Отказаться</button></div>
 </div>
 </section>
@@ -137,24 +118,4 @@ add_action(
 <script><?php echo file_get_contents( BBC_DIR . 'assets/cookies.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions,WordPress.Security.EscapeOutput -- a file of the plugin. ?></script>
 		<?php
 	}
-);
-
-// The policy page explains the cookies and lets the visitor change the answer.
-add_filter(
-	'the_content',
-	static function ( $html ) {
-		$c = bbc_cookies();
-		if ( ! $c['on'] || ! is_page() || ! in_array( get_the_ID(), array_filter( array( (int) get_option( 'wp_page_for_privacy_policy' ), (int) ( get_page_by_path( 'politika' )->ID ?? 0 ) ) ), true ) ) {
-			return $html;
-		}
-		$html .= '<h2 id="cookies">Файлы cookie</h2>';
-		foreach ( array_filter( array_map( 'trim', preg_split( '/\R/u', $c['about'] ) ), 'strlen' ) as $line ) {
-			$html .= '<p>' . esc_html( $line ) . '</p>';
-		}
-		if ( $c['counter'] ) {
-			$html .= '<p>Документы «Яндекса»: <a href="https://yandex.ru/legal/metrica_termsofuse/ru/" target="_blank" rel="noopener">условия Метрики</a>, <a href="https://yandex.ru/legal/confidential/ru/" target="_blank" rel="noopener">политика конфиденциальности</a>.</p>';
-		}
-		return $html . '<p role="status" data-bbc-cookies-state></p><button type="button" class="bbc-cookies-change">Изменить выбор</button>';
-	},
-	20
 );
