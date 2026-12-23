@@ -96,7 +96,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="stage" class:glide class:held bind:this={stage} style={`--p:${at}%`} onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}>
   <div class="layer paper">
-    {#key bike.key}<img src={`${dir}/${bike.key}-drawing-1320.webp`} srcset={set(bike.key, 'drawing')} sizes="(max-width: 1320px) 100vw, 1320px" alt="" width="1320" height="910" loading="lazy" decoding="async" draggable="false" />{/key}
+    {#key bike.key}<img src={`${dir}/${bike.key}-drawing-1320.webp`} srcset={set(bike.key, 'drawing')} sizes="(max-width: 1320px) 100vw, 1320px" alt={`${bike.name}: рисунок проекта`} width="1320" height="910" loading="lazy" decoding="async" draggable="false" />{/key}
     <span class="tag left" aria-hidden="true">Идея</span>
   </div>
   <div class="layer studio">
@@ -113,8 +113,8 @@
 <div class="row">
   <div class="garage" role="group" aria-label="Выбрать мотоцикл">
     {#each bikes as b, i (b.key)}
-      <button class:on={i === pick} aria-pressed={i === pick} onclick={() => choose(i)} onpointerenter={() => warm(i)}>
-        <img src={`${dir}/${b.key}-thumb.webp`} alt="" width="260" height="179" loading="lazy" decoding="async" />
+      <button class:on={i === pick} aria-label={b.name} aria-pressed={i === pick} onclick={() => choose(i)} onpointerenter={() => warm(i)}>
+        <img src={`${dir}/${b.key}-thumb.webp`} alt={b.name} width="260" height="179" loading="lazy" decoding="async" />
         <span>{b.short}</span>
       </button>
     {/each}

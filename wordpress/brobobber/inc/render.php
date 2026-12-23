@@ -44,6 +44,12 @@ function bb_route() {
 	return array( '/page', '' );
 }
 
+/** Address of the current list or model page inside the site. */
+function bb_route_path() {
+	list( $route, $slug ) = bb_route();
+	return str_replace( '[slug]', $slug, $route );
+}
+
 /** Slug of the model whose page is asked for, or ''. */
 function bb_model_asked() {
 	$slug = (string) get_query_var( 'bb_project' );

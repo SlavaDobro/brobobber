@@ -8,6 +8,7 @@
   import ModelCard from '$lib/site/ModelCard.svelte'
   import { photoSrc, plural, cardStyle } from '$lib/site/data.js'
   import { stock } from '$lib/site/stock.js'
+  import { seoTexts } from '$lib/site/seo.js'
   import videos from '$lib/site/videos.json'
 
   let { data } = $props()
@@ -37,11 +38,28 @@
   let meta = $derived(`${builds} ${plural(builds, ['проект', 'проекта', 'проектов'])} в мастерской, ${model.photos} фото.`)
   let clip = $derived(build?.post ? videos.find(v => v.post === build.post) : undefined)
   let tuningTitle = $derived(multi || model.tuning.length > 1 ? `Что можно сделать с ${short}` : 'Что сделали')
-  let description = $derived(`${model.name} в мастерской Brobobber: ${meta.toLowerCase()} ${model.tuning.flatMap(([, items]) => items).slice(0, 3).join('. ')}.`.slice(0, 300))
+  // What the address stands for: a build opened by its own address, or the model.
+  /** @type {{ slug: string, name: string, works?: string[], seo?: { title: string, description: string } | null } | undefined} */
+  let own = $derived(data.pick ? model.builds.find(b => b.slug === data.pick) : multi ? model : model.builds[0])
+  // On a build's address the heading follows the switch; on the model page it stays the model's name.
+  let heading = $derived(data.pick && build ? build.name : model.name)
+  let subject = $derived(data.pick && own ? own.name : model.name)
+  let facts = $derived(data.pick && own?.works?.length ? own.works : model.tuning.flatMap(([, items]) => items))
+  let title = $derived(own?.seo?.title || seoTexts[own?.slug ?? '']?.title || `${subject} — проекты и тюнинг в Brobobber`)
+  let description = $derived(own?.seo?.description || seoTexts[own?.slug ?? '']?.description
+    || `${subject} в мастерской Brobobber: ${data.pick ? 'фото проекта.' : meta.toLowerCase()} ${facts.slice(0, 3).map(fact => fact.replace(/\.$/, '')).join('. ')}.`.slice(0, 300))
   // Bikes of this model on sale now.
   let key = $derived(short.split(' ')[0])
   let onSale = $derived(stock.filter(bike => bike.status === 'sale' && (bike.name.includes(key) || (key === 'Sportster' && /Forty/.test(bike.name)))))
   const money = (/** @type {number} */ n) => !n ? 'цена по запросу' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'
+
+  /** The switch is made of links, so every build can be found and opened in a new tab; a plain click
+   *  changes the photos in place. @param {MouseEvent} e @param {string} slug */
+  function choose(e, slug) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    pick = slug
+  }
 
   /** @type {HTMLDialogElement} */ let viewer
   let shown = $state(0)
@@ -54,21 +72,20 @@
 </script>
 
 <svelte:head>
-  <title>{model.name} — проекты и тюнинг в Brobobber</title>
+  <title>{title}</title>
   <meta name="description" content={description} />
-  {#if data.pick}<meta name="robots" content="noindex, follow" />{/if}
 </svelte:head>
 
 <section class="project-hero">
   <div class="wrap top">
     <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span>/</span><a href="{base}/proekty">Проекты</a><span>/</span></nav>
-    <h1 class="h1">{model.name}</h1>
+    <h1 class="h1">{heading}</h1>
     <p class="meta">{meta}</p>
     {#if multi}
       <div class="builds" role="group" aria-label="Проекты на этой модели">
-        <button class:on={!pick} aria-pressed={!pick} onclick={() => pick = ''}>Лучшие фото</button>
+        <a class:on={!pick} aria-current={!pick ? 'true' : undefined} href={`${base}/proekty/${model.slug}`} onclick={e => choose(e, '')}>Лучшие фото</a>
         {#each model.builds as item}
-          <button class:on={pick === item.slug} aria-pressed={pick === item.slug} onclick={() => pick = item.slug}>{brandless(item.name)}<i>{item.gallery.length}</i></button>
+          <a class:on={pick === item.slug} aria-current={pick === item.slug ? 'true' : undefined} href={`${base}/proekty/${item.slug}`} onclick={e => choose(e, item.slug)}>{brandless(item.name)}<i>{item.gallery.length}</i></a>
         {/each}
       </div>
     {/if}
@@ -78,7 +95,7 @@
       <div class="cover-row" style={`--sum:${opening.sum}`}>
         {#each opening.row as photo, i}
           <button style={`--a:${photo.w / photo.h}`} onclick={() => open(i)} aria-label={`Фото ${i + 1} на весь экран`}>
-            <Photo base={photo.src} alt={i === 0 ? (build?.name ?? model.name) : ''} sizes="50vw" eager w={photo.w} h={photo.h} />
+            <Photo base={photo.src} alt={i === 0 ? (build?.name ?? model.name) : `${build?.name ?? model.name}, фото ${i + 1}`} sizes="50vw" eager w={photo.w} h={photo.h} />
           </button>
         {/each}
       </div>
@@ -194,9 +211,9 @@
   .meta { color: var(--concrete); font-size: 17px; }
   /* The build switch: one row of plain tabs with the photo count. */
   .builds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .builds button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 100px; font-size: 14px; color: var(--concrete); transition: color .2s, border-color .2s, background-color .2s; }
-  .builds button:hover { color: var(--paper); border-color: #ebebea59; }
-  .builds button.on { color: var(--asphalt); background: var(--paper); border-color: var(--paper); }
+  .builds a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 100px; font-size: 14px; color: var(--concrete); transition: color .2s, border-color .2s, background-color .2s; }
+  .builds a:hover { color: var(--paper); border-color: #ebebea59; }
+  .builds a.on { color: var(--asphalt); background: var(--paper); border-color: var(--paper); }
   .builds i { font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; }
   /* Justified row: the height is what lets all the photos fit the width at their own proportions. */
   .cover-row { display: flex; justify-content: center; gap: 6px; padding-inline: var(--gutter);
@@ -244,7 +261,7 @@
   .counter { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--concrete); }
   @media (prefers-reduced-motion: reduce) {
     .cover-row :global(img) { animation: none; }
-    .gallery :global(img), .builds button { transition: none; }
+    .gallery :global(img), .builds a { transition: none; }
   }
   @media (max-width: 860px) {
     .two { grid-template-columns: 1fr; }
@@ -252,7 +269,7 @@
     .grid3 { grid-template-columns: 1fr; }
     /* Phones: the build tabs scroll sideways in one row instead of stacking up. */
     .builds { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
-    .builds button { flex: none; }
+    .builds a { flex: none; }
     /* The first photo across the width, the others share one row at equal height. */
     .cover-row { flex-wrap: wrap; height: auto; }
     .cover-row button { flex: var(--a) 1 0; min-width: 0; height: auto; }

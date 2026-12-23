@@ -247,6 +247,15 @@ class BBC_Photos {
 	}
 }
 
+/** Title and description for search engines typed in the admin; null when both are empty. */
+function bbc_seo( $id ) {
+	$seo = array(
+		'title'       => trim( (string) bbc_meta( $id, 'seo_title' ) ),
+		'description' => trim( (string) preg_replace( '/\s+/u', ' ', (string) bbc_meta( $id, 'seo_description' ) ) ),
+	);
+	return array_filter( $seo ) ? $seo : null;
+}
+
 /** Paragraphs of a project's story. */
 function bbc_story( $post ) {
 	$html = wpautop( strip_shortcodes( $post->post_content ) );
@@ -366,6 +375,7 @@ function bbc_build_content() {
 			'post'    => (string) bbc_meta( $post->ID, 'post' ),
 			'clip'    => bbc_clip( $post->ID, $post->post_title ),
 			'gallery' => $gallery,
+			'seo'     => bbc_seo( $post->ID ),
 		);
 	}
 
@@ -398,6 +408,7 @@ function bbc_build_content() {
 			'pin'      => (string) bbc_meta( $post->ID, 'pin', $post->post_title ),
 			'projects' => $linked,
 			'clip'     => bbc_clip( $post->ID, (string) bbc_meta( $post->ID, 'video_title' ) ),
+			'seo'      => bbc_seo( $post->ID ),
 		);
 		$phones = array();
 		foreach ( (array) bbc_meta( $post->ID, 'phones', array() ) as $p ) {
@@ -505,6 +516,7 @@ function bbc_build_content() {
 					'builds' => $builds,
 					'tuning' => $tuning,
 					'note'   => (string) bbc_meta( $post->ID, 'note' ),
+					'seo'    => bbc_seo( $post->ID ),
 				)
 			);
 		}

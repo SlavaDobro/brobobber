@@ -7,11 +7,16 @@
   import { serviceFaq, processFaq } from '$lib/site/faq.js'
   import { Check, Send, Search, Wrench, KeyRound, Phone } from '@lucide/svelte'
   import { hexPoints } from '$lib/site/service-icons.js'
+  import { seoTexts } from '$lib/site/seo.js'
   import videos from '$lib/site/videos.json'
   import PhotoWall from '$lib/site/PhotoWall.svelte'
 
   let { data } = $props()
   let service = $derived(data.service)
+  /** Typed in the WordPress admin. @type {{ title: string, description: string } | undefined} */
+  let seo = $derived(/** @type {any} */ (service).seo)
+  let title = $derived(seo?.title || seoTexts[service.slug]?.title || `${service.name} — Brobobber`)
+  let description = $derived(seo?.description || seoTexts[service.slug]?.description || `${service.name}: ${service.short} Мастерская Brobobber, Москва.`)
   let others = $derived(services.filter(s => s.slug !== service.slug).slice(0, 6))
   let clip = $derived(videos.find(v => v.id === service.video))
   // The price depends on the motorcycle and parts, so the "calculator" lists what the master needs to estimate it.
@@ -29,8 +34,8 @@
 </script>
 
 <svelte:head>
-  <title>{service.name} — Brobobber</title>
-  <meta name="description" content={`${service.name}: ${service.short} Мастерская Brobobber, Москва.`} />
+  <title>{title}</title>
+  <meta name="description" content={description} />
 </svelte:head>
 
 <PageHero title={service.name} lead={service.lead} photo={service.photo} alt={service.name}

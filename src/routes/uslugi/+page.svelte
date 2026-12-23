@@ -14,18 +14,11 @@
 
   const works = ['harley-davidson-v-rod', 'harley-davidson-scrambler', 'yamaha-v-max-1700', 'harley-davidson-heritage-114', 'bmw-k100', 'harley-davidson-sportster-883', 'triumph-rocket-3r', 'harley-davidson-48-nardo-gray']
 
-  // Plastic letters are never pressed in perfectly straight: a small, repeatable tilt per letter.
-  /** @param {string} text @param {number} seed */
-  const letters = (text, seed) => [...text].map((ch, i) => {
-    const h = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453
-    const r = h - Math.floor(h)
-    return { ch, tilt: ((r - .5) * 3).toFixed(2), lift: ((r * 7 % 1 - .5) * 2).toFixed(1) }
-  })
   const lines = [
-    { text: 'BROBOBBER · МОСКВА', size: 's', seed: 1 },
-    { text: 'УСЛУГИ', size: 'l', seed: 2, h1: true },
-    { text: 'МАСТЕРСКОЙ', size: 'l', seed: 3, h1: true },
-    { text: 'РЕМОНТ, ТЮНИНГ, КАСТОМ С НУЛЯ', size: 'm', seed: 4 },
+    { text: 'BROBOBBER · МОСКВА', size: 's' },
+    { text: 'УСЛУГИ', size: 'l', h1: true },
+    { text: 'МАСТЕРСКОЙ', size: 'l', h1: true },
+    { text: 'РЕМОНТ, ТЮНИНГ, КАСТОМ С НУЛЯ', size: 'm' },
   ]
 </script>
 
@@ -40,11 +33,9 @@
     <div class="letterboard">
       <h1 class="sr-only">Услуги мастерской</h1>
       {#each lines as line}
-        <p class={`line ${line.size}`} aria-hidden={line.h1 ? 'true' : undefined}>
-          {#each letters(line.text, line.seed) as l}<span style={`--t:${l.tilt}deg;--y:${l.lift}px`}>{l.ch === ' ' ? ' ' : l.ch}</span>{/each}
-        </p>
+        <p class={`line ${line.size}`} aria-hidden={line.h1 ? 'true' : undefined}>{line.text}</p>
       {/each}
-      <a class="line s call" href={contacts.phones[0].href}>{#each letters(`ЗВОНИТЕ ${contacts.phones[0].phone}`, 5) as l}<span style={`--t:${l.tilt}deg;--y:${l.lift}px`}>{l.ch === ' ' ? ' ' : l.ch}</span>{/each}</a>
+      <a class="line s call" href={contacts.phones[0].href}>{`ЗВОНИТЕ ${contacts.phones[0].phone}`}</a>
     </div>
   </div>
 </section>
@@ -121,13 +112,12 @@
   .letterboard { display: grid; justify-items: center; gap: clamp(6px, 1vw, 12px); padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px); container-type: inline-size;
     background: repeating-linear-gradient(180deg, #0b0b0b 0 5px, #050505 5px 7px), #0a0a0a; border: clamp(10px, 1.2vw, 16px) solid; border-image: linear-gradient(135deg, #d9dcdf, #7e8388 40%, #c4c7cb 60%, #6c7075) 1;
     box-shadow: inset 0 0 40px #000, 0 30px 50px -30px #000; }
-  .line { display: flex; white-space: nowrap; justify-content: center; margin: 0; font-family: var(--display); font-weight: 700; font-stretch: 100%; color: #f2f0ea; line-height: 1.15; text-align: center; }
-  .line span { display: inline-block; transform: translateY(var(--y)) rotate(var(--t)); text-shadow: 0 2px 0 #00000080, 0 0 1px #fff4; }
-  .line.l { font-size: min(13cqi, 120px); letter-spacing: .06em; line-height: 1; }
-  .line.m { font-size: min(4.2cqi, 34px); letter-spacing: .12em; margin-top: clamp(6px, 1.2vw, 14px); color: #e8e4da; }
-  .line.s { font-size: min(2.8cqi, 18px); letter-spacing: .3em; color: #d9d5cb; }
+  /* The indent balances the letter-spacing after the last letter, so the lines stay centred. */
+  .line { --track: 0em; white-space: nowrap; margin: 0; letter-spacing: var(--track); text-indent: var(--track); font-family: var(--display); font-weight: 700; font-stretch: 100%; color: #f2f0ea; line-height: 1.15; text-align: center; text-shadow: 0 2px 0 #00000080, 0 0 1px #fff4; }
+  .line.l { font-size: min(13cqi, 120px); --track: .06em; line-height: 1; }
+  .line.m { font-size: min(4.2cqi, 34px); --track: .12em; margin-top: clamp(6px, 1.2vw, 14px); color: #e8e4da; }
+  .line.s { font-size: min(2.8cqi, 18px); --track: .3em; color: #d9d5cb; }
   .call { margin-top: 10px; transition: color .2s; }
-  .call span { color: inherit; }
   .call:hover { color: var(--signal); }
 
   /* Tool chest */
@@ -166,8 +156,8 @@
   @media (max-width: 960px) { .faq { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .drawers { grid-template-columns: 1fr; }
-    .line.s { font-size: min(3.6cqi, 18px); letter-spacing: .18em; }
-    .line.m { font-size: min(4.2cqi, 34px); letter-spacing: .04em; }
+    .line.s { font-size: min(3.6cqi, 18px); --track: .18em; }
+    .line.m { font-size: min(4.2cqi, 34px); --track: .04em; }
     .line.l { font-size: 11.4cqi; }
   }
 </style>

@@ -102,6 +102,10 @@ add_action(
 		echo "<script>try{if(sessionStorage.getItem('bb-door')){var d=document.documentElement;d.classList.add('bb-door-down');setTimeout(function(){d.classList.remove('bb-door-down')},2500)}}catch(e){}</script>\n";
 		if ( bb_core_ready() && ! bb_seo_plugin() ) {
 			echo bb_render_page()['head'] . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- rendered by the templates, every value is escaped there.
+			// WordPress prints the canonical address of single posts only; lists and model pages need their own.
+			if ( ! is_singular() && in_array( bb_route()[0], array( '/proekty', '/proekty/[slug]', '/uslugi', '/motocikly' ), true ) ) {
+				echo '<link rel="canonical" href="' . esc_url( home_url( user_trailingslashit( bb_route_path() ) ) ) . '">' . "\n";
+			}
 		}
 		if ( is_page() && (int) get_option( 'wp_page_for_privacy_policy' ) === get_queried_object_id() ) {
 			echo '<meta name="robots" content="noindex">' . "\n";

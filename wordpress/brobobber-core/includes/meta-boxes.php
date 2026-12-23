@@ -32,6 +32,8 @@ function bbc_post_fields() {
 			),
 			array( 'post', 'url', 'Ссылка на пост в Telegram' ),
 			array( 'video', 'video', 'Ролик о проекте' ),
+			array( 'seo_title', 'text', 'Для поиска: заголовок страницы (Title). Пусто — подставится сам' ),
+			array( 'seo_description', 'textarea', 'Для поиска: описание (Description). Пусто — подставится само' ),
 		),
 		'bb_service' => array(
 			array( 'short', 'text', 'Коротко (в списках и на схеме)' ),
@@ -52,6 +54,8 @@ function bbc_post_fields() {
 			array( 'spot_lx', 'number', 'Подпись отметки: слева, %' ),
 			array( 'spot_ly', 'number', 'Подпись отметки: сверху, %' ),
 			array( 'spot_side', 'select', 'Подпись отметки: с какой стороны линии', array( '' => 'Автоматически', 't' => 'Сверху', 'b' => 'Снизу', 'l' => 'Слева', 'r' => 'Справа' ) ),
+			array( 'seo_title', 'text', 'Для поиска: заголовок страницы (Title). Пусто — подставится сам' ),
+			array( 'seo_description', 'textarea', 'Для поиска: описание (Description). Пусто — подставится само' ),
 		),
 		'bb_style'   => array(
 			array( 'lead', 'textarea', 'Описание стиля' ),
@@ -91,6 +95,8 @@ function bbc_post_fields() {
 			array( 'builds', 'rows', 'Проекты на этой модели (первый даёт обложку; перетаскивайте, чтобы менять порядок)', array( 'project' => array( 'Проект', 'project' ) ) ),
 			array( 'tuning', 'rows', 'Что можно сделать с моделью (пусто — список работ первого проекта)', array( 'group' => array( 'Группа работ', 'text' ), 'items' => array( 'Работы, каждая с новой строки', 'lines' ) ) ),
 			array( 'note', 'textarea', 'Примечание под историей проекта' ),
+			array( 'seo_title', 'text', 'Для поиска: заголовок страницы (Title). Пусто — подставится сам' ),
+			array( 'seo_description', 'textarea', 'Для поиска: описание (Description). Пусто — подставится само' ),
 		),
 	);
 }

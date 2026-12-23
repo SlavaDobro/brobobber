@@ -1084,7 +1084,7 @@ $each_array_1__7 = BB_S::ensure_array_like($slides());
 for ($i__10 = 0, $__length__25 = BB_JS::get($each_array_1__7, 'length'); (($i__10 < $__length__25)); $i__10++) {
 $slide__1 = BB_JS::get($each_array_1__7, $i__10);
 $__renderer__87->push(('<button' . BB_S::attr('aria-label', BB_JS::get($slide__1, 'name')) . BB_S::attr('aria-pressed', BB_JS::eq($i__10, $index__1)) . BB_S::attr_class('svelte-1ff3ilt', null, ['on' => BB_JS::eq($i__10, $index__1)]) . '>'));
-$Photo($__renderer__87, ['base' => BB_JS::get($slide__1, 'stem'), 'sizes' => '120px', 'cover' => true]);
+$Photo($__renderer__87, ['base' => BB_JS::get($slide__1, 'stem'), 'alt' => BB_JS::get($slide__1, 'name'), 'sizes' => '120px', 'cover' => true]);
 $__renderer__87->push('<!----></button>');
 }
 $__renderer__87->push('<!--]--></div></div>');
@@ -1449,14 +1449,7 @@ $__renderer__112->push('<!--]--></ul>');
 $_page_9 = function ($__renderer__113 = null, $__props__78 = null) use (&$bb, &$bbText, &$base, &$contacts, &$services, &$serviceIcon, &$hexPoints, &$Arrow_right, &$Search, &$ServiceBike, &$ProjectTiles, &$ProcessRoad, &$Faq) {
 $__renderer__113->component(function ($__renderer__114 = null) use (&$bb, &$bbText, &$base, &$contacts, &$services, &$serviceIcon, &$hexPoints, &$Arrow_right, &$Search, &$ServiceBike, &$ProjectTiles, &$ProcessRoad, &$Faq) {
 $works = BB_JS::get($bb, 'tiles');
-$letters__1 = function ($text__1 = null, $seed = null) {
-return BB_JS::call(array_merge(BB_JS::iter($text__1)), 'map', [function ($ch = null, $i__15 = null) use (&$seed) {
-$h__1 = (BB_JS::num(BB_JS::math_sin(BB_JS::add((BB_JS::num(BB_JS::add($i__15, 1)) * BB_JS::num(12.9898)), (BB_JS::num($seed) * BB_JS::num(78.233))))) * BB_JS::num(43758.5453));
-$r__2 = (BB_JS::num($h__1) - BB_JS::num(BB_JS::math_floor($h__1)));
-return ['ch' => $ch, 'tilt' => BB_JS::call((BB_JS::num((BB_JS::num($r__2) - BB_JS::num(0.5))) * BB_JS::num(3)), 'toFixed', [2]), 'lift' => BB_JS::call((BB_JS::num((BB_JS::num(BB_JS::mod((BB_JS::num($r__2) * BB_JS::num(7)), 1)) - BB_JS::num(0.5))) * BB_JS::num(2)), 'toFixed', [1])];
-}]);
-};
-$lines = [['text' => $bbText('4e1a0e95.3ffedf1c', 'BROBOBBER · МОСКВА'), 'size' => 's', 'seed' => 1], ['text' => $bbText('4e1a0e95.9995a9d1', 'УСЛУГИ'), 'size' => 'l', 'seed' => 2, 'h1' => true], ['text' => $bbText('4e1a0e95.5186b859', 'МАСТЕРСКОЙ'), 'size' => 'l', 'seed' => 3, 'h1' => true], ['text' => $bbText('4e1a0e95.1c6d6111', 'РЕМОНТ, ТЮНИНГ, КАСТОМ С НУЛЯ'), 'size' => 'm', 'seed' => 4]];
+$lines = [['text' => $bbText('4e1a0e95.3ffedf1c', 'BROBOBBER · МОСКВА'), 'size' => 's'], ['text' => $bbText('4e1a0e95.9995a9d1', 'УСЛУГИ'), 'size' => 'l', 'h1' => true], ['text' => $bbText('4e1a0e95.5186b859', 'МАСТЕРСКОЙ'), 'size' => 'l', 'h1' => true], ['text' => $bbText('4e1a0e95.1c6d6111', 'РЕМОНТ, ТЮНИНГ, КАСТОМ С НУЛЯ'), 'size' => 'm']];
 BB_S::head('1m27gpk', $__renderer__114, function ($__renderer__115 = null) use (&$bbText) {
 $__renderer__115->title(function ($__renderer__116 = null) use (&$bbText) {
 $__renderer__116->push(('<title>' . BB_S::escape($bbText('4e1a0e95.cd2dadf6', 'Услуги — Brobobber')) . '</title>'));
@@ -1465,26 +1458,14 @@ $__renderer__115->push(('<meta name="description"' . BB_S::attr('content', $bbTe
 });
 $__renderer__114->push(('<section class="board-hero svelte-1m27gpk"><div class="wrap"><nav class="crumbs svelte-1m27gpk" aria-label="Вы здесь"><a' . BB_S::attr('href', (BB_S::stringify($base) . '/')) . ' class="svelte-1m27gpk">' . BB_S::escape($bbText('4e1a0e95.047f5653', 'Главная')) . '</a><span aria-hidden="true">/</span></nav> <div class="letterboard svelte-1m27gpk"><h1 class="sr-only svelte-1m27gpk">' . BB_S::escape($bbText('4e1a0e95.111bf610', 'Услуги мастерской')) . '</h1> <!--[-->'));
 $each_array__20 = BB_S::ensure_array_like($lines);
-for ($__index_1__5 = 0, $__length__37 = BB_JS::get($each_array__20, 'length'); (($__index_1__5 < $__length__37)); $__index_1__5++) {
-$line = BB_JS::get($each_array__20, $__index_1__5);
-$__renderer__114->push(('<p' . BB_S::attr_class(('line ' . BB_JS::str(BB_JS::get($line, 'size'))), 'svelte-1m27gpk') . BB_S::attr('aria-hidden', (BB_JS::t(BB_JS::get($line, 'h1')) ? 'true' : null)) . '><!--[-->'));
-$each_array_1__9 = BB_S::ensure_array_like($letters__1(BB_JS::get($line, 'text'), BB_JS::get($line, 'seed')));
-for ($__index__13 = 0, $__length__38 = BB_JS::get($each_array_1__9, 'length'); (($__index__13 < $__length__38)); $__index__13++) {
-$l = BB_JS::get($each_array_1__9, $__index__13);
-$__renderer__114->push(('<span' . BB_S::attr_style(('--t:' . BB_JS::str(BB_JS::get($l, 'tilt')) . 'deg;--y:' . BB_JS::str(BB_JS::get($l, 'lift')) . 'px')) . ' class="svelte-1m27gpk">' . BB_S::escape(((BB_JS::eq(BB_JS::get($l, 'ch'), ' ')) ? ' ' : BB_JS::get($l, 'ch'))) . '</span>'));
+for ($__index__13 = 0, $__length__37 = BB_JS::get($each_array__20, 'length'); (($__index__13 < $__length__37)); $__index__13++) {
+$line = BB_JS::get($each_array__20, $__index__13);
+$__renderer__114->push(('<p' . BB_S::attr_class(('line ' . BB_JS::str(BB_JS::get($line, 'size'))), 'svelte-1m27gpk') . BB_S::attr('aria-hidden', (BB_JS::t(BB_JS::get($line, 'h1')) ? 'true' : null)) . '>' . BB_S::escape(BB_JS::get($line, 'text')) . '</p>'));
 }
-$__renderer__114->push('<!--]--></p>');
-}
-$__renderer__114->push(('<!--]--> <a class="line s call svelte-1m27gpk"' . BB_S::attr('href', BB_JS::get(BB_JS::get(BB_JS::get($contacts, 'phones'), 0), 'href')) . '><!--[-->'));
-$each_array_2__4 = BB_S::ensure_array_like($letters__1(('ЗВОНИТЕ ' . BB_JS::str(BB_JS::get(BB_JS::get(BB_JS::get($contacts, 'phones'), 0), 'phone'))), 5));
-for ($__index_2__3 = 0, $__length__39 = BB_JS::get($each_array_2__4, 'length'); (($__index_2__3 < $__length__39)); $__index_2__3++) {
-$l__1 = BB_JS::get($each_array_2__4, $__index_2__3);
-$__renderer__114->push(('<span' . BB_S::attr_style(('--t:' . BB_JS::str(BB_JS::get($l__1, 'tilt')) . 'deg;--y:' . BB_JS::str(BB_JS::get($l__1, 'lift')) . 'px')) . ' class="svelte-1m27gpk">' . BB_S::escape(((BB_JS::eq(BB_JS::get($l__1, 'ch'), ' ')) ? ' ' : BB_JS::get($l__1, 'ch'))) . '</span>'));
-}
-$__renderer__114->push(('<!--]--></a></div></div></section> <section class="section"><div class="wrap"><h2 class="h2 head svelte-1m27gpk">' . BB_S::escape($bbText('4e1a0e95.72496322', 'Все услуги')) . '</h2> <div class="chest svelte-1m27gpk"><div class="lid svelte-1m27gpk"><span class="plate svelte-1m27gpk">BROBOBBER · CUSTOM WORKSHOP</span></div> <ol class="drawers svelte-1m27gpk"><!--[-->'));
-$each_array_3__3 = BB_S::ensure_array_like($services);
-for ($__index_3__2 = 0, $__length__40 = BB_JS::get($each_array_3__3, 'length'); (($__index_3__2 < $__length__40)); $__index_3__2++) {
-$service__6 = BB_JS::get($each_array_3__3, $__index_3__2);
+$__renderer__114->push(('<!--]--> <a class="line s call svelte-1m27gpk"' . BB_S::attr('href', BB_JS::get(BB_JS::get(BB_JS::get($contacts, 'phones'), 0), 'href')) . '>' . BB_S::escape(('ЗВОНИТЕ ' . BB_JS::str(BB_JS::get(BB_JS::get(BB_JS::get($contacts, 'phones'), 0), 'phone')))) . '</a></div></div></section> <section class="section"><div class="wrap"><h2 class="h2 head svelte-1m27gpk">' . BB_S::escape($bbText('4e1a0e95.72496322', 'Все услуги')) . '</h2> <div class="chest svelte-1m27gpk"><div class="lid svelte-1m27gpk"><span class="plate svelte-1m27gpk">BROBOBBER · CUSTOM WORKSHOP</span></div> <ol class="drawers svelte-1m27gpk"><!--[-->'));
+$each_array_1__9 = BB_S::ensure_array_like($services);
+for ($__index_1__5 = 0, $__length__38 = BB_JS::get($each_array_1__9, 'length'); (($__index_1__5 < $__length__38)); $__index_1__5++) {
+$service__6 = BB_JS::get($each_array_1__9, $__index_1__5);
 $Tool__3 = $serviceIcon(BB_JS::get($service__6, 'slug'));
 $__renderer__114->push(('<li><a class="drawer svelte-1m27gpk"' . BB_S::attr('href', (BB_JS::str($base) . '/uslugi/' . BB_JS::str(BB_JS::get($service__6, 'slug')))) . '><span class="label svelte-1m27gpk"><span class="tool svelte-1m27gpk" aria-hidden="true"><svg class="hex svelte-1m27gpk" viewBox="-12 -12 24 24"><polygon' . BB_S::attr('points', $hexPoints) . ' class="svelte-1m27gpk"></polygon></svg>'));
 $Tool__3($__renderer__114, ['size' => 13, 'strokeWidth' => 2.2]);
@@ -1520,7 +1501,7 @@ $__renderer__118->push(('<section class="page-hero svelte-1dwxy4m"><div' . BB_S:
 if (BB_JS::t(BB_JS::get($crumbs, 'length'))) {
 $__renderer__118->push('<!--[0--><nav class="crumbs svelte-1dwxy4m" aria-label="Вы здесь"><!--[-->');
 $each_array__21 = BB_S::ensure_array_like($crumbs);
-for ($__index__14 = 0, $__length__41 = BB_JS::get($each_array__21, 'length'); (($__index__14 < $__length__41)); $__index__14++) {
+for ($__index__14 = 0, $__length__39 = BB_JS::get($each_array__21, 'length'); (($__index__14 < $__length__39)); $__index__14++) {
 $crumb = BB_JS::get($each_array__21, $__index__14);
 $__renderer__118->push(('<a' . BB_S::attr('href', BB_JS::add($base, BB_JS::get($crumb, 'href'))) . ' class="svelte-1dwxy4m">' . BB_S::escape(BB_JS::get($crumb, 'label')) . '</a><span aria-hidden="true">/</span>'));
 }
@@ -1554,7 +1535,7 @@ $photos = BB_JS::get($_d83, 'photos');
 $alt__3 = BB_JS::get($_d83, 'alt') ?? '';
 $__renderer__120->push('<ul class="wall svelte-p32y1z"><!--[-->');
 $each_array__22 = BB_S::ensure_array_like($photos);
-for ($__index__15 = 0, $__length__42 = BB_JS::get($each_array__22, 'length'); (($__index__15 < $__length__42)); $__index__15++) {
+for ($__index__15 = 0, $__length__40 = BB_JS::get($each_array__22, 'length'); (($__index__15 < $__length__40)); $__index__15++) {
 $photo__3 = BB_JS::get($each_array__22, $__index__15);
 $__renderer__120->push(('<li' . BB_S::attr_style(('--a:' . BB_JS::str($photoAspect($photo__3)))) . ' class="svelte-p32y1z">'));
 $Photo($__renderer__120, ['base' => $photo__3, 'alt' => $alt__3]);
@@ -1563,12 +1544,21 @@ $__renderer__120->push('<!----></li>');
 $__renderer__120->push('<!--]--></ul>');
 });
 };
-$_page_8 = function ($__renderer__121 = null, $__props__81 = null) use (&$services, &$bbText, &$advantages, &$serviceFaq, &$processFaq, &$PageHero, &$Check, &$Phone, &$PhotoWall, &$base, &$Send, &$Search, &$Wrench, &$Key_round, &$hexPoints, &$cardStyle, &$ProjectCard, &$Faq) {
-$__renderer__121->component(function ($__renderer__122 = null) use (&$__props__81, &$services, &$bbText, &$advantages, &$serviceFaq, &$processFaq, &$PageHero, &$Check, &$Phone, &$PhotoWall, &$base, &$Send, &$Search, &$Wrench, &$Key_round, &$hexPoints, &$cardStyle, &$ProjectCard, &$Faq) {
+$_page_8 = function ($__renderer__121 = null, $__props__81 = null) use (&$seoTexts, &$services, &$bbText, &$advantages, &$serviceFaq, &$processFaq, &$PageHero, &$Check, &$Phone, &$PhotoWall, &$base, &$Send, &$Search, &$Wrench, &$Key_round, &$hexPoints, &$cardStyle, &$ProjectCard, &$Faq) {
+$__renderer__121->component(function ($__renderer__122 = null) use (&$__props__81, &$seoTexts, &$services, &$bbText, &$advantages, &$serviceFaq, &$processFaq, &$PageHero, &$Check, &$Phone, &$PhotoWall, &$base, &$Send, &$Search, &$Wrench, &$Key_round, &$hexPoints, &$cardStyle, &$ProjectCard, &$Faq) {
 $_d84 = $__props__81;
 $data = BB_JS::get($_d84, 'data');
 $service__7 = BB_S::derived(function () use (&$data) {
 return BB_JS::get($data, 'service');
+});
+$seo = BB_S::derived(function () use (&$service__7) {
+return BB_JS::get($service__7(), 'seo');
+});
+$title__2 = BB_S::derived(function () use (&$seo, &$seoTexts, &$service__7) {
+return (BB_JS::t($_t85 = (BB_JS::t($_t86 = BB_JS::get($seo(), 'title')) ? $_t86 : BB_JS::get(BB_JS::get($seoTexts, BB_JS::get($service__7(), 'slug')), 'title'))) ? $_t85 : (BB_JS::str(BB_JS::get($service__7(), 'name')) . ' — Brobobber'));
+});
+$description = BB_S::derived(function () use (&$seo, &$seoTexts, &$service__7) {
+return (BB_JS::t($_t87 = (BB_JS::t($_t88 = BB_JS::get($seo(), 'description')) ? $_t88 : BB_JS::get(BB_JS::get($seoTexts, BB_JS::get($service__7(), 'slug')), 'description'))) ? $_t87 : (BB_JS::str(BB_JS::get($service__7(), 'name')) . ': ' . BB_JS::str(BB_JS::get($service__7(), 'short')) . ' Мастерская Brobobber, Москва.'));
 });
 $others__1 = BB_S::derived(function () use (&$services, &$service__7) {
 return BB_JS::call(BB_JS::call($services, 'filter', [function ($s__6 = null) use (&$service__7) {
@@ -1579,25 +1569,25 @@ $clip = BB_S::derived(function () use (&$service__7) {
 return BB_JS::get($service__7(), 'clip');
 });
 $steps = [['title' => $bbText('b5c87c46.e1149adf', 'Заявка'), 'text' => $bbText('b5c87c46.eb32cdb7', 'Присылаете фото мотоцикла и задачу: в Telegram, по телефону или через форму.')], ['title' => $bbText('b5c87c46.cceb0e32', 'Осмотр и расчёт'), 'text' => $bbText('b5c87c46.d4a5ebab', 'Смотрим мотоцикл, предлагаем решения и называем стоимость и сроки до начала работ.')], ['title' => $bbText('b5c87c46.112a8d15', 'Работа'), 'text' => $bbText('b5c87c46.a56418a3', 'Делаем в мастерской, присылаем фото с процесса, изменения согласовываем заранее.')], ['title' => $bbText('b5c87c46.30bcb0c9', 'Проверка и выдача'), 'text' => $bbText('b5c87c46.818c4e62', 'Проверяем результат, передаём мотоцикл и даём гарантию на работу.')]];
-$strengths = BB_JS::call($advantages, 'filter', [function ($___3 = null, $i__16 = null) {
-return BB_JS::call([0, 3, 4, 5], 'includes', [$i__16]);
+$strengths = BB_JS::call($advantages, 'filter', [function ($___3 = null, $i__15 = null) {
+return BB_JS::call([0, 3, 4, 5], 'includes', [$i__15]);
 }]);
 $questions = BB_S::derived(function () use (&$serviceFaq, &$service__7, &$processFaq) {
 return (BB_JS::get($serviceFaq, BB_JS::get($service__7(), 'slug')) ?? $processFaq);
 });
 $estimate = [$bbText('b5c87c46.aba7e454', 'Марка, модель и год мотоцикла'), $bbText('b5c87c46.1e45012f', 'Фото мотоцикла сейчас'), $bbText('b5c87c46.d6e5fbe2', 'Фото или пример желаемого результата'), $bbText('b5c87c46.3e0db10f', 'Детали и бренды, если уже выбраны')];
-BB_S::head('16cpy5m', $__renderer__122, function ($__renderer__123 = null) use (&$service__7) {
-$__renderer__123->title(function ($__renderer__124 = null) use (&$service__7) {
-$__renderer__124->push(('<title>' . BB_S::escape(BB_JS::get($service__7(), 'name')) . ' — Brobobber</title>'));
+BB_S::head('16cpy5m', $__renderer__122, function ($__renderer__123 = null) use (&$title__2, &$description) {
+$__renderer__123->title(function ($__renderer__124 = null) use (&$title__2) {
+$__renderer__124->push(('<title>' . BB_S::escape($title__2()) . '</title>'));
 });
-$__renderer__123->push(('<meta name="description"' . BB_S::attr('content', (BB_JS::str(BB_JS::get($service__7(), 'name')) . ': ' . BB_JS::str(BB_JS::get($service__7(), 'short')) . ' Мастерская Brobobber, Москва.')) . '/>'));
+$__renderer__123->push(('<meta name="description"' . BB_S::attr('content', $description()) . '/>'));
 });
 $PageHero($__renderer__122, ['title' => BB_JS::get($service__7(), 'name'), 'lead' => BB_JS::get($service__7(), 'lead'), 'photo' => BB_JS::get($service__7(), 'photo'), 'alt' => BB_JS::get($service__7(), 'name'), 'crumbs' => [['href' => '/', 'label' => 'Главная'], ['href' => '/uslugi', 'label' => 'Услуги']], 'children' => function ($__renderer__125 = null) use (&$bbText) {
 $__renderer__125->push(('<div class="actions svelte-16cpy5m"><a class="btn btn-signal" href="#zayavka">' . BB_S::escape($bbText('b5c87c46.d61c1bf6', 'Оставить заявку')) . '</a></div>'));
 }, '$$slots' => ['default' => true]]);
 $__renderer__122->push(('<!----> <section class="section"><div class="wrap two svelte-16cpy5m"><h2 class="h2">' . BB_S::escape($bbText('b5c87c46.b1cf4264', 'Что входит')) . '</h2> <div class="what svelte-16cpy5m"><ul class="points svelte-16cpy5m"><!--[-->'));
 $each_array__23 = BB_S::ensure_array_like(BB_JS::get($service__7(), 'points'));
-for ($__index__16 = 0, $__length__43 = BB_JS::get($each_array__23, 'length'); (($__index__16 < $__length__43)); $__index__16++) {
+for ($__index__16 = 0, $__length__41 = BB_JS::get($each_array__23, 'length'); (($__index__16 < $__length__41)); $__index__16++) {
 $point = BB_JS::get($each_array__23, $__index__16);
 $__renderer__122->push('<li class="svelte-16cpy5m">');
 $Check($__renderer__122, ['size' => 18]);
@@ -1613,7 +1603,7 @@ $__renderer__122->push('<!--]--> ');
 if (BB_JS::t(BB_JS::get(BB_JS::get($service__7(), 'phones'), 'length'))) {
 $__renderer__122->push('<!--[0--><ul class="phones svelte-16cpy5m" aria-label="Телефоны"><!--[-->');
 $each_array_1__10 = BB_S::ensure_array_like(BB_JS::get($service__7(), 'phones'));
-for ($__index_1__6 = 0, $__length__44 = BB_JS::get($each_array_1__10, 'length'); (($__index_1__6 < $__length__44)); $__index_1__6++) {
+for ($__index_1__6 = 0, $__length__42 = BB_JS::get($each_array_1__10, 'length'); (($__index_1__6 < $__length__42)); $__index_1__6++) {
 $item__8 = BB_JS::get($each_array_1__10, $__index_1__6);
 $__renderer__122->push(('<li><a' . BB_S::attr('href', BB_JS::get($item__8, 'href')) . ' class="svelte-16cpy5m">'));
 $Phone($__renderer__122, ['size' => 17]);
@@ -1656,10 +1646,10 @@ $__renderer__122->push(('<!--[0--><a class="link-steel"' . BB_S::attr('href', (B
 $__renderer__122->push('<!--[-1-->');
 }
 $__renderer__122->push('<!--]--></div> <ol class="steps svelte-16cpy5m"><!--[-->');
-$each_array_2__5 = BB_S::ensure_array_like($steps);
-for ($i__17 = 0, $__length__45 = BB_JS::get($each_array_2__5, 'length'); (($i__17 < $__length__45)); $i__17++) {
-$step__1 = BB_JS::get($each_array_2__5, $i__17);
-$Icon__3 = BB_JS::get([$Send, $Search, $Wrench, $Key_round], $i__17);
+$each_array_2__4 = BB_S::ensure_array_like($steps);
+for ($i__16 = 0, $__length__43 = BB_JS::get($each_array_2__4, 'length'); (($i__16 < $__length__43)); $i__16++) {
+$step__1 = BB_JS::get($each_array_2__4, $i__16);
+$Icon__3 = BB_JS::get([$Send, $Search, $Wrench, $Key_round], $i__16);
 $__renderer__122->push(('<li class="svelte-16cpy5m"><span class="num svelte-16cpy5m" aria-hidden="true"><svg class="hex svelte-16cpy5m" viewBox="-12 -12 24 24"><polygon' . BB_S::attr('points', $hexPoints) . ' class="svelte-16cpy5m"></polygon></svg>'));
 if (BB_JS::t($Icon__3)) {
 $__renderer__122->push('<!--[-->');
@@ -1672,16 +1662,16 @@ $__renderer__122->push('<!--]-->');
 $__renderer__122->push(('</span><h3 class="h3">' . BB_S::escape(BB_JS::get($step__1, 'title')) . '</h3><p class="muted">' . BB_S::escape(BB_JS::get($step__1, 'text')) . '</p></li>'));
 }
 $__renderer__122->push(('<!--]--></ol></div></section> <section class="section"><div class="wrap two svelte-16cpy5m"><h2 class="h2">' . BB_S::escape($bbText('b5c87c46.0b3da888', 'Почему у нас')) . '</h2> <ul class="strengths svelte-16cpy5m"><!--[-->'));
-$each_array_3__4 = BB_S::ensure_array_like($strengths);
-for ($__index_3__3 = 0, $__length__46 = BB_JS::get($each_array_3__4, 'length'); (($__index_3__3 < $__length__46)); $__index_3__3++) {
-$item__9 = BB_JS::get($each_array_3__4, $__index_3__3);
+$each_array_3__3 = BB_S::ensure_array_like($strengths);
+for ($__index_3__2 = 0, $__length__44 = BB_JS::get($each_array_3__3, 'length'); (($__index_3__2 < $__length__44)); $__index_3__2++) {
+$item__9 = BB_JS::get($each_array_3__3, $__index_3__2);
 $__renderer__122->push(('<li class="svelte-16cpy5m"><h3 class="h3">' . BB_S::escape(BB_JS::get($item__9, 'title')) . '</h3><p class="muted">' . BB_S::escape(BB_JS::get($item__9, 'text')) . '</p></li>'));
 }
 $__renderer__122->push('<!--]--></ul></div></section> ');
 if (BB_JS::t(BB_JS::get(BB_JS::get($data, 'related'), 'length'))) {
 $__renderer__122->push(('<!--[0--><section class="section"><div class="wrap"><div class="section-head"><h2 class="h2">' . BB_S::escape($bbText('b5c87c46.c9f0c34e', 'Работы по этой услуге')) . '</h2><a class="link-steel"' . BB_S::attr('href', (BB_S::stringify($base) . '/proekty')) . '>' . BB_S::escape($bbText('b5c87c46.2e39c118', 'Все проекты')) . '</a></div> <ul class="justified fill"><!--[-->'));
 $each_array_4__1 = BB_S::ensure_array_like(BB_JS::get($data, 'related'));
-for ($__index_4 = 0, $__length__47 = BB_JS::get($each_array_4__1, 'length'); (($__index_4 < $__length__47)); $__index_4++) {
+for ($__index_4 = 0, $__length__45 = BB_JS::get($each_array_4__1, 'length'); (($__index_4 < $__length__45)); $__index_4++) {
 $project__6 = BB_JS::get($each_array_4__1, $__index_4);
 $__renderer__122->push(('<li' . BB_S::attr_style($cardStyle($project__6)) . '>'));
 $ProjectCard($__renderer__122, ['project' => $project__6]);
@@ -1693,15 +1683,15 @@ $__renderer__122->push('<!--[-1-->');
 }
 $__renderer__122->push(('<!--]--> <section class="section"><div class="wrap two svelte-16cpy5m"><div class="estimate-copy svelte-16cpy5m"><h2 class="h2">' . BB_S::escape($bbText('b5c87c46.883e384e', 'Сколько стоит')) . '</h2> <p class="muted">' . BB_S::escape($bbText('b5c87c46.42ccdd4b', 'Цена зависит от мотоцикла и деталей, поэтому мы считаем её под задачу. Пришлите мастеру четыре вещи, и он назовёт стоимость и сроки.')) . '</p></div> <ol class="estimate svelte-16cpy5m"><!--[-->'));
 $each_array_5 = BB_S::ensure_array_like($estimate);
-for ($i__18 = 0, $__length__48 = BB_JS::get($each_array_5, 'length'); (($i__18 < $__length__48)); $i__18++) {
-$item__10 = BB_JS::get($each_array_5, $i__18);
-$__renderer__122->push(('<li class="svelte-16cpy5m"><span class="svelte-16cpy5m">' . BB_S::escape(BB_JS::add($i__18, 1)) . '</span>' . BB_S::escape($item__10) . '</li>'));
+for ($i__17 = 0, $__length__46 = BB_JS::get($each_array_5, 'length'); (($i__17 < $__length__46)); $i__17++) {
+$item__10 = BB_JS::get($each_array_5, $i__17);
+$__renderer__122->push(('<li class="svelte-16cpy5m"><span class="svelte-16cpy5m">' . BB_S::escape(BB_JS::add($i__17, 1)) . '</span>' . BB_S::escape($item__10) . '</li>'));
 }
 $__renderer__122->push(('<!--]--> <li class="cta svelte-16cpy5m"><a class="btn btn-signal" href="#zayavka">' . BB_S::escape($bbText('b5c87c46.d64f2ec2', 'Отправить для расчёта')) . '</a></li></ol></div></section> <section class="section"><div class="wrap two svelte-16cpy5m"><h2 class="h2">' . BB_S::escape($bbText('b5c87c46.6e2cdf27', 'Вопросы')) . '</h2> '));
 $Faq($__renderer__122, ['items' => $questions()]);
 $__renderer__122->push(('<!----></div></section> <section class="section"><div class="wrap"><h2 class="h3 others-title svelte-16cpy5m">' . BB_S::escape($bbText('b5c87c46.c547aca8', 'Другие услуги')) . '</h2> <ul class="others svelte-16cpy5m"><!--[-->'));
 $each_array_6 = BB_S::ensure_array_like($others__1());
-for ($__index_6 = 0, $__length__49 = BB_JS::get($each_array_6, 'length'); (($__index_6 < $__length__49)); $__index_6++) {
+for ($__index_6 = 0, $__length__47 = BB_JS::get($each_array_6, 'length'); (($__index_6 < $__length__47)); $__index_6++) {
 $item__11 = BB_JS::get($each_array_6, $__index_6);
 $__renderer__122->push(('<li><a' . BB_S::attr('href', (BB_JS::str($base) . '/uslugi/' . BB_JS::str(BB_JS::get($item__11, 'slug')))) . ' class="svelte-16cpy5m">' . BB_S::escape(BB_JS::get($item__11, 'name')) . '</a></li>'));
 }
@@ -1710,8 +1700,8 @@ $__renderer__122->push('<!--]--></ul></div></section>');
 };
 $PhotoCredit = function ($__renderer__126 = null, $__props__82 = null) use (&$bbText) {
 $__renderer__126->component(function ($__renderer__127 = null) use (&$__props__82, &$bbText) {
-$_d85 = $__props__82;
-$credit = BB_JS::get($_d85, 'credit');
+$_d89 = $__props__82;
+$credit = BB_JS::get($_d89, 'credit');
 $__renderer__127->push(('<p class="credit svelte-1ss2q2u">' . BB_S::escape($bbText('c9012677.f2441133', 'Пример стиля. Фото:')) . ' <a' . BB_S::attr('href', BB_JS::get($credit, 'page')) . ' target="_blank" rel="noopener" class="svelte-1ss2q2u">' . BB_S::escape(BB_JS::get($credit, 'author')) . '</a>, <a' . BB_S::attr('href', BB_JS::get($credit, 'licenseUrl')) . ' target="_blank" rel="noopener" class="svelte-1ss2q2u">' . BB_S::escape(BB_JS::get($credit, 'license')) . '</a></p>'));
 });
 };
@@ -1735,9 +1725,9 @@ $__renderer__130->push(('<meta name="description"' . BB_S::attr('content', $bbTe
 });
 $__renderer__129->push(('<section class="gearbox svelte-yt96du"><div class="wrap"><nav class="crumbs svelte-yt96du" aria-label="Вы здесь"><a' . BB_S::attr('href', (BB_S::stringify($base) . '/')) . ' class="svelte-yt96du">' . BB_S::escape($bbText('cd5f7047.047f5653', 'Главная')) . '</a><span aria-hidden="true">/</span></nav> <div class="intro svelte-yt96du"><div><span class="kicker svelte-yt96du">' . BB_S::escape($bbText('cd5f7047.4774821f', 'Коробка стилей')) . '</span> <h1 class="h1">' . BB_S::escape($bbText('cd5f7047.c12f2aff', 'Стили, в которых строим')) . '</h1></div> <p class="lead">' . BB_S::escape($bbText('cd5f7047.8561c825', 'Восемь стилей кастома. Переключайте передачи — расскажем, что важно в каждом, и покажем наши мотоциклы.')) . '</p></div> <div class="shifter svelte-yt96du"><div class="track svelte-yt96du" role="tablist" aria-label="Стили" aria-orientation="vertical" tabindex="-1"' . BB_S::attr_style(('--gear:' . BB_JS::str($gear))) . '><span class="rail svelte-yt96du" aria-hidden="true"></span> <span class="knob svelte-yt96du" aria-hidden="true"><svg viewBox="-12 -12 24 24" class="svelte-yt96du"><polygon' . BB_S::attr('points', $hex__2) . ' class="svelte-yt96du"></polygon></svg><b class="svelte-yt96du">' . BB_S::escape(1) . '</b></span> <!--[-->'));
 $each_array__24 = BB_S::ensure_array_like($styles);
-for ($i__19 = 0, $__length__50 = BB_JS::get($each_array__24, 'length'); (($i__19 < $__length__50)); $i__19++) {
-$s__7 = BB_JS::get($each_array__24, $i__19);
-$__renderer__129->push(('<button role="tab"' . BB_S::attr('aria-selected', BB_JS::eq($i__19, $gear)) . BB_S::attr('tabindex', ((BB_JS::eq($i__19, $gear)) ? 0 : (-BB_JS::num(1)))) . BB_S::attr_class('svelte-yt96du', null, ['on' => BB_JS::eq($i__19, $gear)]) . '><span class="notch svelte-yt96du" aria-hidden="true">' . BB_S::escape(BB_JS::add($i__19, 1)) . '</span> <span class="s-name svelte-yt96du">' . BB_S::escape(BB_JS::get($s__7, 'name')) . '</span></button>'));
+for ($i__18 = 0, $__length__48 = BB_JS::get($each_array__24, 'length'); (($i__18 < $__length__48)); $i__18++) {
+$s__7 = BB_JS::get($each_array__24, $i__18);
+$__renderer__129->push(('<button role="tab"' . BB_S::attr('aria-selected', BB_JS::eq($i__18, $gear)) . BB_S::attr('tabindex', ((BB_JS::eq($i__18, $gear)) ? 0 : (-BB_JS::num(1)))) . BB_S::attr_class('svelte-yt96du', null, ['on' => BB_JS::eq($i__18, $gear)]) . '><span class="notch svelte-yt96du" aria-hidden="true">' . BB_S::escape(BB_JS::add($i__18, 1)) . '</span> <span class="s-name svelte-yt96du">' . BB_S::escape(BB_JS::get($s__7, 'name')) . '</span></button>'));
 }
 $__renderer__129->push('<!--]--></div> <!---->');
 {
@@ -1745,10 +1735,10 @@ $__renderer__129->push(('<div class="showroom svelte-yt96du" role="tabpanel"' . 
 $Photo($__renderer__129, ['base' => BB_JS::get($style__2(), 'image'), 'alt' => BB_JS::get($style__2(), 'name'), 'sizes' => '(max-width: 900px) 100vw, 58vw', 'cover' => true, 'eager' => true]);
 $__renderer__129->push(('<!----> <span class="gear-big svelte-yt96du" aria-hidden="true">' . BB_S::escape(1) . '</span></a> <div class="sheet svelte-yt96du"><h2 class="name svelte-yt96du">' . BB_S::escape(BB_JS::get($style__2(), 'name')) . '</h2> <p class="lead-s svelte-yt96du">' . BB_S::escape(BB_JS::get($style__2(), 'lead')) . '</p> <dl class="traits svelte-yt96du"><!--[-->'));
 $each_array_1__11 = BB_S::ensure_array_like(BB_JS::get($style__2(), 'traits'));
-for ($__index_1__7 = 0, $__length__51 = BB_JS::get($each_array_1__11, 'length'); (($__index_1__7 < $__length__51)); $__index_1__7++) {
-$_d86 = BB_JS::get($each_array_1__11, $__index_1__7);
-$label__1 = BB_JS::get($_d86, 0);
-$value__1 = BB_JS::get($_d86, 1);
+for ($__index_1__7 = 0, $__length__49 = BB_JS::get($each_array_1__11, 'length'); (($__index_1__7 < $__length__49)); $__index_1__7++) {
+$_d90 = BB_JS::get($each_array_1__11, $__index_1__7);
+$label__1 = BB_JS::get($_d90, 0);
+$value__1 = BB_JS::get($_d90, 1);
 $__renderer__129->push(('<div class="svelte-yt96du"><dt class="svelte-yt96du">' . BB_S::escape($label__1) . '</dt><dd class="svelte-yt96du">' . BB_S::escape($value__1) . '</dd></div>'));
 }
 $__renderer__129->push(('<!--]--></dl> <div class="foot svelte-yt96du"><span class="own svelte-yt96du">' . BB_S::escape((BB_JS::t($own()) ? (BB_JS::str($own()) . ' ' . BB_JS::str($plural($own(), ['наш проект', 'наших проекта', 'наших проектов'])) . ' в этом стиле') : 'Соберём первый — под вас')) . '</span> <a class="btn btn-signal svelte-yt96du"' . BB_S::attr('href', (BB_JS::str($base) . '/motocikly/' . BB_JS::str(BB_JS::get($style__2(), 'slug')))) . '>' . BB_S::escape($bbText('cd5f7047.e8bd7114', 'Подробнее о стиле')) . ' '));
@@ -1768,9 +1758,9 @@ $ModelRange($__renderer__129, []);
 $__renderer__129->push(('<!----></div></section> <section class="section"><div class="wrap"><div class="section-head"><h2 class="h2">' . BB_S::escape($bbText('cd5f7047.1765b16b', 'Что дорабатываем')) . '</h2><p>' . BB_S::escape($bbText('cd5f7047.c06553f9', 'Независимо от стиля — эти узлы мы меняем чаще всего.')) . '</p></div> '));
 $ServiceBike($__renderer__129, []);
 $__renderer__129->push(('<!----></div></section> <section class="section"><div class="wrap"><div class="section-head"><h2 class="h2">' . BB_S::escape($bbText('cd5f7047.d4aba428', 'Наши проекты')) . '</h2><a class="link-steel"' . BB_S::attr('href', (BB_S::stringify($base) . '/proekty')) . '>' . BB_S::escape($bbText('cd5f7047.2e39c118', 'Все проекты')) . '</a></div> <ul class="justified fill"><!--[-->'));
-$each_array_2__6 = BB_S::ensure_array_like(BB_JS::call($projects, 'slice', [0, 4]));
-for ($__index_2__4 = 0, $__length__52 = BB_JS::get($each_array_2__6, 'length'); (($__index_2__4 < $__length__52)); $__index_2__4++) {
-$project__7 = BB_JS::get($each_array_2__6, $__index_2__4);
+$each_array_2__5 = BB_S::ensure_array_like(BB_JS::call($projects, 'slice', [0, 4]));
+for ($__index_2__3 = 0, $__length__50 = BB_JS::get($each_array_2__5, 'length'); (($__index_2__3 < $__length__50)); $__index_2__3++) {
+$project__7 = BB_JS::get($each_array_2__5, $__index_2__3);
 $__renderer__129->push(('<li' . BB_S::attr_style($cardStyle($project__7)) . '>'));
 $ProjectCard($__renderer__129, ['project' => $project__7]);
 $__renderer__129->push('<!----></li>');
@@ -1780,8 +1770,8 @@ $__renderer__129->push('<!--]--></ul></div></section>');
 };
 $_page_6 = function ($__renderer__132 = null, $__props__84 = null) use (&$styles, &$projects, &$Armchair, &$Frame, &$Wind, &$Puzzle, &$bbText, &$photoSrc, &$photoAspect, &$Photo, &$base, &$Chevron_left, &$Chevron_right, &$PhotoCredit, &$plural, &$cardStyle, &$ProjectCard, &$ServiceBike, &$Faq, &$styleFaq) {
 $__renderer__132->component(function ($__renderer__133 = null) use (&$__props__84, &$styles, &$projects, &$Armchair, &$Frame, &$Wind, &$Puzzle, &$bbText, &$photoSrc, &$photoAspect, &$Photo, &$base, &$Chevron_left, &$Chevron_right, &$PhotoCredit, &$plural, &$cardStyle, &$ProjectCard, &$ServiceBike, &$Faq, &$styleFaq) {
-$_d87 = $__props__84;
-$data__1 = BB_JS::get($_d87, 'data');
+$_d91 = $__props__84;
+$data__1 = BB_JS::get($_d91, 'data');
 $style__3 = BB_S::derived(function () use (&$data__1) {
 return BB_JS::get($data__1, 'style');
 });
@@ -1821,10 +1811,10 @@ $__renderer__133->push('<!--[-1-->');
 }
 $__renderer__133->push(('<!--]--></div></section> <section class="section"><div class="wrap"><div class="sheet svelte-8ga7uw"><div class="sheet-head svelte-8ga7uw"><h2 class="h2">' . BB_S::escape($bbText('937d351d.0a61abc8', 'Особенности стиля')) . '</h2> <dl class="title-block svelte-8ga7uw" aria-label="Штамп листа"><div class="svelte-8ga7uw"><dt class="svelte-8ga7uw">' . BB_S::escape($bbText('937d351d.dfde1ffd', 'Наименование')) . '</dt><dd class="svelte-8ga7uw">' . BB_S::escape(BB_JS::get($style__3(), 'name')) . '</dd></div> <div class="svelte-8ga7uw"><dt class="svelte-8ga7uw">' . BB_S::escape($bbText('937d351d.10e56031', 'Разработал')) . '</dt><dd class="svelte-8ga7uw">BROBOBBER</dd></div> <div class="svelte-8ga7uw"><dt class="svelte-8ga7uw">' . BB_S::escape($bbText('937d351d.22f8d1b1', 'Лист')) . '</dt><dd class="svelte-8ga7uw">' . BB_S::escape(BB_JS::add($gear__1(), 1)) . ' / ' . BB_S::escape(BB_JS::get($styles, 'length')) . '</dd></div></dl></div> <dl class="traits svelte-8ga7uw"><!--[-->'));
 $each_array__25 = BB_S::ensure_array_like(BB_JS::get($style__3(), 'traits'));
-for ($__index__17 = 0, $__length__53 = BB_JS::get($each_array__25, 'length'); (($__index__17 < $__length__53)); $__index__17++) {
-$_d88 = BB_JS::get($each_array__25, $__index__17);
-$term = BB_JS::get($_d88, 0);
-$value__2 = BB_JS::get($_d88, 1);
+for ($__index__17 = 0, $__length__51 = BB_JS::get($each_array__25, 'length'); (($__index__17 < $__length__51)); $__index__17++) {
+$_d92 = BB_JS::get($each_array__25, $__index__17);
+$term = BB_JS::get($_d92, 0);
+$value__2 = BB_JS::get($_d92, 1);
 $Icon__4 = (BB_JS::get($traitIcons, $term) ?? $Puzzle);
 $__renderer__133->push('<div class="svelte-8ga7uw"><dt class="svelte-8ga7uw"><span class="t-icon svelte-8ga7uw" aria-hidden="true">');
 if (BB_JS::t($Icon__4)) {
@@ -1845,7 +1835,7 @@ $__renderer__133->push(('<!--[-1--><p>' . BB_S::escape($bbText('937d351d.d1236c7
 }
 $__renderer__133->push(('<!--]--> <a class="link-steel"' . BB_S::attr('href', (BB_S::stringify($base) . '/proekty')) . '>' . BB_S::escape($bbText('937d351d.2e39c118', 'Все проекты')) . '</a></div> <ul class="justified fill"><!--[-->'));
 $each_array_1__12 = BB_S::ensure_array_like($shown__1());
-for ($__index_1__8 = 0, $__length__54 = BB_JS::get($each_array_1__12, 'length'); (($__index_1__8 < $__length__54)); $__index_1__8++) {
+for ($__index_1__8 = 0, $__length__52 = BB_JS::get($each_array_1__12, 'length'); (($__index_1__8 < $__length__52)); $__index_1__8++) {
 $project__8 = BB_JS::get($each_array_1__12, $__index_1__8);
 $__renderer__133->push(('<li' . BB_S::attr_style($cardStyle($project__8)) . '>'));
 $ProjectCard($__renderer__133, ['project' => $project__8]);
@@ -1856,31 +1846,31 @@ $ServiceBike($__renderer__133, []);
 $__renderer__133->push(('<!----></div></section> <section class="section"><div class="wrap two svelte-8ga7uw"><h2 class="h2">' . BB_S::escape($bbText('937d351d.ebb053f8', 'Вопросы о стиле')) . ' ' . BB_S::escape(BB_JS::call(BB_JS::get($style__3(), 'name'), 'toLowerCase', [])) . '</h2> '));
 $Faq($__renderer__133, ['items' => BB_JS::get($styleFaq, BB_JS::get($style__3(), 'slug'))]);
 $__renderer__133->push(('<!----></div></section> <section class="section"><div class="wrap"><h2 class="h3 others-title svelte-8ga7uw">' . BB_S::escape($bbText('937d351d.693c07e2', 'Переключить стиль')) . '</h2> <ol class="gears svelte-8ga7uw"><!--[-->'));
-$each_array_2__7 = BB_S::ensure_array_like($styles);
-for ($i__20 = 0, $__length__55 = BB_JS::get($each_array_2__7, 'length'); (($i__20 < $__length__55)); $i__20++) {
-$item__12 = BB_JS::get($each_array_2__7, $i__20);
-$__renderer__133->push(('<li><a' . BB_S::attr('href', (BB_JS::str($base) . '/motocikly/' . BB_JS::str(BB_JS::get($item__12, 'slug')))) . BB_S::attr('aria-current', ((BB_JS::eq(BB_JS::get($item__12, 'slug'), BB_JS::get($style__3(), 'slug'))) ? 'page' : null)) . BB_S::attr_class('svelte-8ga7uw', null, ['on' => BB_JS::eq(BB_JS::get($item__12, 'slug'), BB_JS::get($style__3(), 'slug'))]) . '><span class="g-no svelte-8ga7uw">' . BB_S::escape(BB_JS::add($i__20, 1)) . '</span><span class="g-name svelte-8ga7uw">' . BB_S::escape(BB_JS::get($item__12, 'name')) . '</span></a></li>'));
+$each_array_2__6 = BB_S::ensure_array_like($styles);
+for ($i__19 = 0, $__length__53 = BB_JS::get($each_array_2__6, 'length'); (($i__19 < $__length__53)); $i__19++) {
+$item__12 = BB_JS::get($each_array_2__6, $i__19);
+$__renderer__133->push(('<li><a' . BB_S::attr('href', (BB_JS::str($base) . '/motocikly/' . BB_JS::str(BB_JS::get($item__12, 'slug')))) . BB_S::attr('aria-current', ((BB_JS::eq(BB_JS::get($item__12, 'slug'), BB_JS::get($style__3(), 'slug'))) ? 'page' : null)) . BB_S::attr_class('svelte-8ga7uw', null, ['on' => BB_JS::eq(BB_JS::get($item__12, 'slug'), BB_JS::get($style__3(), 'slug'))]) . '><span class="g-no svelte-8ga7uw">' . BB_S::escape(BB_JS::add($i__19, 1)) . '</span><span class="g-name svelte-8ga7uw">' . BB_S::escape(BB_JS::get($item__12, 'name')) . '</span></a></li>'));
 }
 $__renderer__133->push('<!--]--></ol></div></section>');
 });
 };
 $Odometer = function ($__renderer__136 = null, $__props__85 = null) {
 $__renderer__136->component(function ($__renderer__137 = null) use (&$__props__85) {
-$_d89 = $__props__85;
-$value__3 = BB_JS::get($_d89, 'value');
-$unit = BB_JS::get($_d89, 'unit') ?? '';
-$label__2 = BB_JS::get($_d89, 'label') ?? '';
+$_d93 = $__props__85;
+$value__3 = BB_JS::get($_d93, 'value');
+$unit = BB_JS::get($_d93, 'unit') ?? '';
+$label__2 = BB_JS::get($_d93, 'label') ?? '';
 $chars = BB_S::derived(function () use (&$value__3) {
 return BB_JS::call($value__3, 'split', ['']);
 });
 $__renderer__137->push(('<div class="odometer svelte-phhuao"><span class="value svelte-phhuao"' . BB_S::attr('aria-label', BB_JS::add($value__3, (BB_JS::t($unit) ? (' ' . BB_JS::str($unit)) : ''))) . '><!--[-->'));
 $each_array__26 = BB_S::ensure_array_like($chars());
-for ($i__21 = 0, $__length__56 = BB_JS::get($each_array__26, 'length'); (($i__21 < $__length__56)); $i__21++) {
-$char = BB_JS::get($each_array__26, $i__21);
+for ($i__20 = 0, $__length__54 = BB_JS::get($each_array__26, 'length'); (($i__20 < $__length__54)); $i__20++) {
+$char = BB_JS::get($each_array__26, $i__20);
 if (BB_JS::t(BB_JS::call(new BB_JSRegex('\\d', ''), 'test', [$char]))) {
-$__renderer__137->push(('<!--[0--><span class="drum svelte-phhuao" aria-hidden="true"><span class="strip svelte-phhuao"' . BB_S::attr_style(('--to:0;--delay:' . BB_JS::str((BB_JS::num($i__21) * BB_JS::num(90))) . 'ms')) . '><!--[-->'));
+$__renderer__137->push(('<!--[0--><span class="drum svelte-phhuao" aria-hidden="true"><span class="strip svelte-phhuao"' . BB_S::attr_style(('--to:0;--delay:' . BB_JS::str((BB_JS::num($i__20) * BB_JS::num(90))) . 'ms')) . '><!--[-->'));
 $each_array_1__13 = BB_S::ensure_array_like(BB_JS::g_array(10));
-for ($d__2 = 0, $__length__57 = BB_JS::get($each_array_1__13, 'length'); (($d__2 < $__length__57)); $d__2++) {
+for ($d__2 = 0, $__length__55 = BB_JS::get($each_array_1__13, 'length'); (($d__2 < $__length__55)); $d__2++) {
 BB_JS::get($each_array_1__13, $d__2);
 $__renderer__137->push(('<span class="svelte-phhuao">' . BB_S::escape($d__2) . '</span>'));
 }
@@ -1907,10 +1897,10 @@ $__renderer__137->push('<!--]--></div>');
 };
 $ModelCard = function ($__renderer__138 = null, $__props__86 = null) use (&$base, &$Photo, &$plural, &$bbText, &$Wrench) {
 $__renderer__138->component(function ($__renderer__139 = null) use (&$__props__86, &$base, &$Photo, &$plural, &$bbText, &$Wrench) {
-$_d90 = $__props__86;
-$model__2 = BB_JS::get($_d90, 'model');
-$sizes__2 = BB_JS::get($_d90, 'sizes') ?? '(max-width: 700px) 85vw, 30vw';
-$eager__1 = BB_JS::get($_d90, 'eager') ?? false;
+$_d94 = $__props__86;
+$model__2 = BB_JS::get($_d94, 'model');
+$sizes__2 = BB_JS::get($_d94, 'sizes') ?? '(max-width: 700px) 85vw, 30vw';
+$eager__1 = BB_JS::get($_d94, 'eager') ?? false;
 $builds__1 = BB_S::derived(function () use (&$model__2) {
 return BB_JS::get(BB_JS::get($model__2, 'builds'), 'length');
 });
@@ -1948,8 +1938,8 @@ return (BB_JS::num(BB_JS::get(BB_JS::get($b__1, 'builds'), 'length')) - BB_JS::n
 $coverPhoto = BB_JS::get((BB_JS::call(BB_JS::get($cover__2, 'gallery'), 'find', [function ($g = null) use (&$photoAspect) {
 return ($photoAspect(BB_JS::get($g, 'src')) >= 1.25);
 }]) ?? BB_JS::get(BB_JS::get($cover__2, 'gallery'), 0)), 'src');
-$coverPoints = BB_JS::call(BB_JS::call(BB_JS::get($cover__2, 'tuning'), 'map', [function ($_p91 = null) {
-$items__2 = BB_JS::get($_p91, 1);
+$coverPoints = BB_JS::call(BB_JS::call(BB_JS::get($cover__2, 'tuning'), 'map', [function ($_p95 = null) {
+$items__2 = BB_JS::get($_p95, 1);
 return BB_JS::get($items__2, 0);
 }]), 'slice', [0, 4]);
 $brand = '';
@@ -1966,10 +1956,10 @@ BB_S::head('15mcwrf', $__renderer__141, function ($__renderer__142 = null) use (
 $__renderer__142->title(function ($__renderer__143 = null) use (&$bbText) {
 $__renderer__143->push(('<title>' . BB_S::escape($bbText('d4aba428.07ca4e3c', 'Проекты по моделям — Brobobber')) . '</title>'));
 });
-$__renderer__142->push(('<meta name="description"' . BB_S::attr('content', $bbText('d4aba428.98c0f683', 'Проекты мастерской Brobobber по моделям: Harley-Davidson Sportster, Triumph Bonneville, Fat Boy, V-Rod, Rocket 3 R и другие. Фото всех сборок и список тюнинга для каждой модели.')) . '/>'));
+$__renderer__142->push(('<meta name="description"' . BB_S::attr('content', $bbText('d4aba428.66fc657c', 'Проекты мастерской Brobobber по моделям: Harley-Davidson Sportster, Triumph Bonneville, Fat Boy, V-Rod, Rocket 3 R и другие. Фото сборок и список тюнинга для каждой модели.')) . '/>'));
 });
-$__renderer__141->push(('<section class="archive svelte-15mcwrf"><div class="wrap"><nav class="crumbs svelte-15mcwrf" aria-label="Вы здесь"><a' . BB_S::attr('href', (BB_S::stringify($base) . '/')) . ' class="svelte-15mcwrf">' . BB_S::escape($bbText('d4aba428.047f5653', 'Главная')) . '</a><span aria-hidden="true">/</span></nav> <div class="intro svelte-15mcwrf"><div class="svelte-15mcwrf"><span class="kicker svelte-15mcwrf">' . BB_S::escape($bbText('d4aba428.d693b650', 'Архив по моделям')) . '</span> <h1 class="h1">' . BB_S::escape($bbText('d4aba428.d4aba428', 'Наши проекты')) . '</h1> <p class="lead">' . BB_S::escape($bbText('d4aba428.b4d11c92', 'Проекты на одной модели собраны в одну карточку. Внутри фото всех мотоциклов и список того, что мы делали с этой моделью.')) . '</p></div> <div class="registry svelte-15mcwrf" aria-label="Архив в цифрах">'));
-$Odometer($__renderer__141, ['value' => BB_JS::g_string(BB_JS::get($projects, 'length')), 'label' => $plural(BB_JS::get($projects, 'length'), ['мотоцикл в архиве', 'мотоцикла в архиве', 'мотоциклов в архиве'])]);
+$__renderer__141->push(('<section class="archive svelte-15mcwrf"><div class="wrap"><nav class="crumbs svelte-15mcwrf" aria-label="Вы здесь"><a' . BB_S::attr('href', (BB_S::stringify($base) . '/')) . ' class="svelte-15mcwrf">' . BB_S::escape($bbText('d4aba428.047f5653', 'Главная')) . '</a><span aria-hidden="true">/</span></nav> <div class="intro svelte-15mcwrf"><div class="svelte-15mcwrf"><span class="kicker svelte-15mcwrf">' . BB_S::escape($bbText('d4aba428.c24a00e8', 'Примеры работ')) . '</span> <h1 class="h1">' . BB_S::escape($bbText('d4aba428.07216cc6', 'Наши лучшие проекты')) . '</h1> <p class="lead">' . BB_S::escape($bbText('d4aba428.e6670ed3', 'За 10 с лишним лет мы сделали больше 100 проектов. Здесь собраны лучшие из них по моделям. Внутри фото мотоциклов и список того, что мы делали с каждой моделью.')) . '</p></div> <div class="registry svelte-15mcwrf" aria-label="Проекты на сайте в цифрах">'));
+$Odometer($__renderer__141, ['value' => BB_JS::g_string(BB_JS::get($projects, 'length')), 'label' => $plural(BB_JS::get($projects, 'length'), ['мотоцикл на сайте', 'мотоцикла на сайте', 'мотоциклов на сайте'])]);
 $__renderer__141->push('<!----> ');
 $Odometer($__renderer__141, ['value' => BB_JS::g_string(BB_JS::get($models, 'length')), 'label' => $plural(BB_JS::get($models, 'length'), ['модель', 'модели', 'моделей'])]);
 $__renderer__141->push('<!----> ');
@@ -1978,7 +1968,7 @@ $__renderer__141->push(('<!----></div></div> <a class="cover svelte-15mcwrf"' . 
 $Photo($__renderer__141, ['base' => $coverPhoto, 'alt' => BB_JS::get($cover__2, 'name'), 'sizes' => '(max-width: 900px) 100vw, 55vw', 'cover' => true, 'eager' => true]);
 $__renderer__141->push(('<!----></span> <span class="cover-sheet svelte-15mcwrf"><span class="cover-tag svelte-15mcwrf">' . BB_S::escape($bbText('d4aba428.448da73b', 'Больше всего проектов')) . '</span> <span class="cover-name svelte-15mcwrf">' . BB_S::escape(BB_JS::get($cover__2, 'name')) . '</span> <span class="cover-meta svelte-15mcwrf">' . BB_S::escape($count(BB_JS::get(BB_JS::get($cover__2, 'builds'), 'length'), ['проект', 'проекта', 'проектов'])) . ' · ' . BB_S::escape(BB_JS::get($cover__2, 'photos')) . ' ' . BB_S::escape($bbText('d4aba428.8d78e2b5', 'фото ·')) . ' ' . BB_S::escape($count(BB_JS::get($cover__2, 'tuningCount'), ['пункт', 'пункта', 'пунктов'])) . ' ' . BB_S::escape($bbText('d4aba428.345b9257', 'тюнинга')) . '</span> <span class="cover-works svelte-15mcwrf"><!--[-->'));
 $each_array__27 = BB_S::ensure_array_like($coverPoints);
-for ($__index__18 = 0, $__length__58 = BB_JS::get($each_array__27, 'length'); (($__index__18 < $__length__58)); $__index__18++) {
+for ($__index__18 = 0, $__length__56 = BB_JS::get($each_array__27, 'length'); (($__index__18 < $__length__56)); $__index__18++) {
 $w__1 = BB_JS::get($each_array__27, $__index__18);
 $__renderer__141->push('<span class="svelte-15mcwrf">');
 $Wrench($__renderer__141, ['size' => 13]);
@@ -1988,22 +1978,22 @@ $__renderer__141->push(('<!--]--></span> <span class="cover-go svelte-15mcwrf">'
 $Arrow_right($__renderer__141, ['size' => 17]);
 $__renderer__141->push(('<!----></span></span></a></div></section> <section class="section catalog"><div class="wrap"><div class="filters svelte-15mcwrf" role="group" aria-label="Фильтры"><div class="emblems svelte-15mcwrf" role="group" aria-label="Марка"><button' . BB_S::attr_class('emblem svelte-15mcwrf', null, ['on' => true]) . BB_S::attr('aria-pressed', true) . '>' . BB_S::escape($bbText('d4aba428.2accdece', 'Все марки')) . '</button> <!--[-->'));
 $each_array_1__14 = BB_S::ensure_array_like($brands);
-for ($__index_1__9 = 0, $__length__59 = BB_JS::get($each_array_1__14, 'length'); (($__index_1__9 < $__length__59)); $__index_1__9++) {
+for ($__index_1__9 = 0, $__length__57 = BB_JS::get($each_array_1__14, 'length'); (($__index_1__9 < $__length__57)); $__index_1__9++) {
 $item__13 = BB_JS::get($each_array_1__14, $__index_1__9);
 $__renderer__141->push(('<button' . BB_S::attr_class('emblem svelte-15mcwrf', null, ['on' => BB_JS::eq($brand, $item__13)]) . BB_S::attr('aria-pressed', BB_JS::eq($brand, $item__13)) . '>' . BB_S::escape($item__13) . '</button>'));
 }
 $__renderer__141->push(('<!--]--></div> <div class="stamps svelte-15mcwrf" role="group" aria-label="Стиль"><button' . BB_S::attr_class('stamp svelte-15mcwrf', null, ['on' => true]) . BB_S::attr('aria-pressed', true) . '>' . BB_S::escape($bbText('d4aba428.b1a75035', 'Любой стиль')) . '</button> <!--[-->'));
-$each_array_2__8 = BB_S::ensure_array_like($usedStyles);
-for ($__index_2__5 = 0, $__length__60 = BB_JS::get($each_array_2__8, 'length'); (($__index_2__5 < $__length__60)); $__index_2__5++) {
-$item__14 = BB_JS::get($each_array_2__8, $__index_2__5);
+$each_array_2__7 = BB_S::ensure_array_like($usedStyles);
+for ($__index_2__4 = 0, $__length__58 = BB_JS::get($each_array_2__7, 'length'); (($__index_2__4 < $__length__58)); $__index_2__4++) {
+$item__14 = BB_JS::get($each_array_2__7, $__index_2__4);
 $__renderer__141->push(('<button' . BB_S::attr_class('stamp svelte-15mcwrf', null, ['on' => BB_JS::eq($style__4, BB_JS::get($item__14, 'slug'))]) . BB_S::attr('aria-pressed', BB_JS::eq($style__4, BB_JS::get($item__14, 'slug'))) . '>' . BB_S::escape(BB_JS::get($item__14, 'name')) . '</button>'));
 }
 $__renderer__141->push(('<!--]--></div> <p class="found svelte-15mcwrf" aria-live="polite">' . BB_S::escape($bbText('d4aba428.fccc6243', 'Моделей:')) . ' <b class="svelte-15mcwrf">' . BB_S::escape(BB_JS::get($shown__2(), 'length')) . '</b> ' . BB_S::escape($bbText('d4aba428.b98ccbc2', 'из')) . ' ' . BB_S::escape(BB_JS::get($models, 'length')) . '</p></div> '));
 if (BB_JS::t(BB_JS::get($shown__2(), 'length'))) {
 $__renderer__141->push('<!--[0--><ul class="justified builds"><!--[-->');
-$each_array_3__5 = BB_S::ensure_array_like($shown__2());
-for ($__index_3__4 = 0, $__length__61 = BB_JS::get($each_array_3__5, 'length'); (($__index_3__4 < $__length__61)); $__index_3__4++) {
-$model__3 = BB_JS::get($each_array_3__5, $__index_3__4);
+$each_array_3__4 = BB_S::ensure_array_like($shown__2());
+for ($__index_3__3 = 0, $__length__59 = BB_JS::get($each_array_3__4, 'length'); (($__index_3__3 < $__length__59)); $__index_3__3++) {
+$model__3 = BB_JS::get($each_array_3__4, $__index_3__3);
 $__renderer__141->push(('<li' . BB_S::attr_style($cardStyle($model__3)) . '>'));
 $ModelCard($__renderer__141, ['model' => $model__3]);
 $__renderer__141->push('<!----></li>');
@@ -2019,10 +2009,10 @@ $Faq($__renderer__141, []);
 $__renderer__141->push('<!----></div></section>');
 });
 };
-$_page_4 = function ($__renderer__144 = null, $__props__88 = null) use (&$plural, &$stock, &$bbText, &$base, &$Photo, &$Arrow_up_right, &$Odometer, &$Check, &$Arrow_right, &$cardStyle, &$ModelCard, &$photoSrc, &$X, &$Chevron_left, &$Chevron_right) {
-$__renderer__144->component(function ($__renderer__145 = null) use (&$__props__88, &$plural, &$stock, &$bbText, &$base, &$Photo, &$Arrow_up_right, &$Odometer, &$Check, &$Arrow_right, &$cardStyle, &$ModelCard, &$photoSrc, &$X, &$Chevron_left, &$Chevron_right) {
-$_d92 = $__props__88;
-$data__2 = BB_JS::get($_d92, 'data');
+$_page_4 = function ($__renderer__144 = null, $__props__88 = null) use (&$plural, &$seoTexts, &$stock, &$base, &$bbText, &$Photo, &$Arrow_up_right, &$Odometer, &$Check, &$Arrow_right, &$cardStyle, &$ModelCard, &$photoSrc, &$X, &$Chevron_left, &$Chevron_right) {
+$__renderer__144->component(function ($__renderer__145 = null) use (&$__props__88, &$plural, &$seoTexts, &$stock, &$base, &$bbText, &$Photo, &$Arrow_up_right, &$Odometer, &$Check, &$Arrow_right, &$cardStyle, &$ModelCard, &$photoSrc, &$X, &$Chevron_left, &$Chevron_right) {
+$_d96 = $__props__88;
+$data__2 = BB_JS::get($_d96, 'data');
 $model__4 = BB_S::derived(function () use (&$data__2) {
 return BB_JS::get($data__2, 'model');
 });
@@ -2043,8 +2033,8 @@ return (BB_JS::t($build__2()) ? BB_JS::get($build__2(), 'gallery') : BB_JS::get(
 $opening = BB_S::derived(function () use (&$photos__1) {
 $row = [];
 $sum = 0;
-foreach (BB_JS::iter($photos__1()) as $_i93) {
-$photo__4 = $_i93;
+foreach (BB_JS::iter($photos__1()) as $_i97) {
+$photo__4 = $_i97;
 BB_JS::push($row, $photo__4);
 ($sum = BB_JS::add($sum, BB_JS::div(BB_JS::get($photo__4, 'w'), BB_JS::get($photo__4, 'h'))));
 if (((($sum >= 2.1)) || (BB_JS::eq(BB_JS::get($row, 'length'), 3)))) {
@@ -2074,43 +2064,56 @@ return BB_JS::get($build__2(), 'clip');
 $tuningTitle = BB_S::derived(function () use (&$multi, &$model__4, &$short) {
 return ((BB_JS::t($multi()) || ((BB_JS::get(BB_JS::get($model__4(), 'tuning'), 'length') > 1))) ? ('Что можно сделать с ' . BB_JS::str($short())) : 'Что сделали');
 });
-$description = BB_S::derived(function () use (&$model__4, &$meta) {
-return BB_JS::call((BB_JS::str(BB_JS::get($model__4(), 'name')) . ' в мастерской Brobobber: ' . BB_JS::str(BB_JS::call($meta(), 'toLowerCase', [])) . ' ' . BB_JS::str(BB_JS::call(BB_JS::call(BB_JS::call(BB_JS::get($model__4(), 'tuning'), 'flatMap', [function ($_p94 = null) {
-$items__3 = BB_JS::get($_p94, 1);
+$own__1 = BB_S::derived(function () use (&$data__2, &$model__4, &$multi) {
+return (BB_JS::t(BB_JS::get($data__2, 'pick')) ? BB_JS::call(BB_JS::get($model__4(), 'builds'), 'find', [function ($b__3 = null) use (&$data__2) {
+return BB_JS::eq(BB_JS::get($b__3, 'slug'), BB_JS::get($data__2, 'pick'));
+}]) : (BB_JS::t($multi()) ? $model__4() : BB_JS::get(BB_JS::get($model__4(), 'builds'), 0)));
+});
+$heading = BB_S::derived(function () use (&$data__2, &$build__2, &$model__4) {
+return ((BB_JS::t(BB_JS::get($data__2, 'pick')) && BB_JS::t($build__2())) ? BB_JS::get($build__2(), 'name') : BB_JS::get($model__4(), 'name'));
+});
+$subject = BB_S::derived(function () use (&$data__2, &$own__1, &$model__4) {
+return ((BB_JS::t(BB_JS::get($data__2, 'pick')) && BB_JS::t($own__1())) ? BB_JS::get($own__1(), 'name') : BB_JS::get($model__4(), 'name'));
+});
+$facts = BB_S::derived(function () use (&$data__2, &$own__1, &$model__4) {
+return ((BB_JS::t(BB_JS::get($data__2, 'pick')) && BB_JS::t(BB_JS::get(BB_JS::get($own__1(), 'works'), 'length'))) ? BB_JS::get($own__1(), 'works') : BB_JS::call(BB_JS::get($model__4(), 'tuning'), 'flatMap', [function ($_p98 = null) {
+$items__3 = BB_JS::get($_p98, 1);
 return $items__3;
-}]), 'slice', [0, 3]), 'join', ['. '])) . '.'), 'slice', [0, 300]);
+}]));
+});
+$title__3 = BB_S::derived(function () use (&$own__1, &$seoTexts, &$subject) {
+return (BB_JS::t($_t99 = (BB_JS::t($_t100 = BB_JS::get(BB_JS::get($own__1(), 'seo'), 'title')) ? $_t100 : BB_JS::get(BB_JS::get($seoTexts, (BB_JS::get($own__1(), 'slug') ?? '')), 'title'))) ? $_t99 : (BB_JS::str($subject()) . ' — проекты и тюнинг в Brobobber'));
+});
+$description__1 = BB_S::derived(function () use (&$own__1, &$seoTexts, &$subject, &$data__2, &$meta, &$facts) {
+return (BB_JS::t($_t101 = (BB_JS::t($_t102 = BB_JS::get(BB_JS::get($own__1(), 'seo'), 'description')) ? $_t102 : BB_JS::get(BB_JS::get($seoTexts, (BB_JS::get($own__1(), 'slug') ?? '')), 'description'))) ? $_t101 : BB_JS::call((BB_JS::str($subject()) . ' в мастерской Brobobber: ' . BB_JS::str((BB_JS::t(BB_JS::get($data__2, 'pick')) ? 'фото проекта.' : BB_JS::call($meta(), 'toLowerCase', []))) . ' ' . BB_JS::str(BB_JS::call(BB_JS::call(BB_JS::call($facts(), 'slice', [0, 3]), 'map', [function ($fact = null) {
+return BB_JS::call($fact, 'replace', [new BB_JSRegex('\\.$', ''), '']);
+}]), 'join', ['. '])) . '.'), 'slice', [0, 300]));
 });
 $key = BB_S::derived(function () use (&$short) {
 return BB_JS::get(BB_JS::call($short(), 'split', [' ']), 0);
 });
 $onSale = BB_S::derived(function () use (&$stock, &$key) {
 return BB_JS::call($stock, 'filter', [function ($bike__3 = null) use (&$key) {
-return (BB_JS::t($_t95 = BB_JS::eq(BB_JS::get($bike__3, 'status'), 'sale')) ? (BB_JS::t($_t96 = BB_JS::call(BB_JS::get($bike__3, 'name'), 'includes', [$key()])) ? $_t96 : (BB_JS::t($_t97 = BB_JS::eq($key(), 'Sportster')) ? BB_JS::call(new BB_JSRegex('Forty', ''), 'test', [BB_JS::get($bike__3, 'name')]) : $_t97)) : $_t95);
+return (BB_JS::t($_t103 = BB_JS::eq(BB_JS::get($bike__3, 'status'), 'sale')) ? (BB_JS::t($_t104 = BB_JS::call(BB_JS::get($bike__3, 'name'), 'includes', [$key()])) ? $_t104 : (BB_JS::t($_t105 = BB_JS::eq($key(), 'Sportster')) ? BB_JS::call(new BB_JSRegex('Forty', ''), 'test', [BB_JS::get($bike__3, 'name')]) : $_t105)) : $_t103);
 }]);
 });
 $money__2 = function ($n__5 = null) {
 return (!BB_JS::t($n__5) ? 'цена по запросу' : (BB_JS::str(BB_JS::call(BB_JS::call($n__5, 'toLocaleString', ['ru-RU']), 'replace', [new BB_JSRegex('\\s', 'g'), ' '])) . ' ₽'));
 };
 $shown__3 = 0;
-BB_S::head('172k1u5', $__renderer__145, function ($__renderer__146 = null) use (&$model__4, &$bbText, &$description, &$data__2) {
-$__renderer__146->title(function ($__renderer__147 = null) use (&$model__4, &$bbText) {
-$__renderer__147->push(('<title>' . BB_S::escape(BB_JS::get($model__4(), 'name')) . ' ' . BB_S::escape($bbText('3eeafe2e.46a3b2fb', '— проекты и тюнинг в Brobobber')) . '</title>'));
+BB_S::head('172k1u5', $__renderer__145, function ($__renderer__146 = null) use (&$title__3, &$description__1) {
+$__renderer__146->title(function ($__renderer__147 = null) use (&$title__3) {
+$__renderer__147->push(('<title>' . BB_S::escape($title__3()) . '</title>'));
 });
-$__renderer__146->push(('<meta name="description"' . BB_S::attr('content', $description()) . '/> '));
-if (BB_JS::t(BB_JS::get($data__2, 'pick'))) {
-$__renderer__146->push('<!--[0--><meta name="robots" content="noindex, follow"/>');
-} else {
-$__renderer__146->push('<!--[-1-->');
-}
-$__renderer__146->push('<!--]-->');
+$__renderer__146->push(('<meta name="description"' . BB_S::attr('content', $description__1()) . '/>'));
 });
-$__renderer__145->push(('<section class="project-hero svelte-172k1u5"><div class="wrap top svelte-172k1u5"><nav class="crumbs svelte-172k1u5" aria-label="Вы здесь"><a' . BB_S::attr('href', (BB_S::stringify($base) . '/')) . ' class="svelte-172k1u5">' . BB_S::escape($bbText('3eeafe2e.047f5653', 'Главная')) . '</a><span>/</span><a' . BB_S::attr('href', (BB_S::stringify($base) . '/proekty')) . ' class="svelte-172k1u5">' . BB_S::escape($bbText('3eeafe2e.799c4e2e', 'Проекты')) . '</a><span>/</span></nav> <h1 class="h1 svelte-172k1u5">' . BB_S::escape(BB_JS::get($model__4(), 'name')) . '</h1> <p class="meta svelte-172k1u5">' . BB_S::escape($meta()) . '</p> '));
+$__renderer__145->push(('<section class="project-hero svelte-172k1u5"><div class="wrap top svelte-172k1u5"><nav class="crumbs svelte-172k1u5" aria-label="Вы здесь"><a' . BB_S::attr('href', (BB_S::stringify($base) . '/')) . ' class="svelte-172k1u5">' . BB_S::escape($bbText('3eeafe2e.047f5653', 'Главная')) . '</a><span>/</span><a' . BB_S::attr('href', (BB_S::stringify($base) . '/proekty')) . ' class="svelte-172k1u5">' . BB_S::escape($bbText('3eeafe2e.799c4e2e', 'Проекты')) . '</a><span>/</span></nav> <h1 class="h1 svelte-172k1u5">' . BB_S::escape($heading()) . '</h1> <p class="meta svelte-172k1u5">' . BB_S::escape($meta()) . '</p> '));
 if (BB_JS::t($multi())) {
-$__renderer__145->push(('<!--[0--><div class="builds svelte-172k1u5" role="group" aria-label="Проекты на этой модели"><button' . BB_S::attr('aria-pressed', !BB_JS::t($pick__2())) . BB_S::attr_class('svelte-172k1u5', null, ['on' => !BB_JS::t($pick__2())]) . '>' . BB_S::escape($bbText('3eeafe2e.69002069', 'Лучшие фото')) . '</button> <!--[-->'));
+$__renderer__145->push(('<!--[0--><div class="builds svelte-172k1u5" role="group" aria-label="Проекты на этой модели"><a' . BB_S::attr('aria-current', (!BB_JS::t($pick__2()) ? 'true' : null)) . BB_S::attr('href', (BB_JS::str($base) . '/proekty/' . BB_JS::str(BB_JS::get($model__4(), 'slug')))) . BB_S::attr_class('svelte-172k1u5', null, ['on' => !BB_JS::t($pick__2())]) . '>' . BB_S::escape($bbText('3eeafe2e.69002069', 'Лучшие фото')) . '</a> <!--[-->'));
 $each_array__28 = BB_S::ensure_array_like(BB_JS::get($model__4(), 'builds'));
-for ($__index__19 = 0, $__length__62 = BB_JS::get($each_array__28, 'length'); (($__index__19 < $__length__62)); $__index__19++) {
+for ($__index__19 = 0, $__length__60 = BB_JS::get($each_array__28, 'length'); (($__index__19 < $__length__60)); $__index__19++) {
 $item__15 = BB_JS::get($each_array__28, $__index__19);
-$__renderer__145->push(('<button' . BB_S::attr('aria-pressed', BB_JS::eq($pick__2(), BB_JS::get($item__15, 'slug'))) . BB_S::attr_class('svelte-172k1u5', null, ['on' => BB_JS::eq($pick__2(), BB_JS::get($item__15, 'slug'))]) . '>' . BB_S::escape($brandless(BB_JS::get($item__15, 'name'))) . '<i class="svelte-172k1u5">' . BB_S::escape(BB_JS::get(BB_JS::get($item__15, 'gallery'), 'length')) . '</i></button>'));
+$__renderer__145->push(('<a' . BB_S::attr('aria-current', ((BB_JS::eq($pick__2(), BB_JS::get($item__15, 'slug'))) ? 'true' : null)) . BB_S::attr('href', (BB_JS::str($base) . '/proekty/' . BB_JS::str(BB_JS::get($item__15, 'slug')))) . BB_S::attr_class('svelte-172k1u5', null, ['on' => BB_JS::eq($pick__2(), BB_JS::get($item__15, 'slug'))]) . '>' . BB_S::escape($brandless(BB_JS::get($item__15, 'name'))) . '<i class="svelte-172k1u5">' . BB_S::escape(BB_JS::get(BB_JS::get($item__15, 'gallery'), 'length')) . '</i></a>'));
 }
 $__renderer__145->push('<!--]--></div>');
 } else {
@@ -2120,10 +2123,10 @@ $__renderer__145->push('<!--]--></div> <!---->');
 if (BB_JS::t(BB_JS::get(BB_JS::get($opening(), 'row'), 'length'))) {
 $__renderer__145->push(('<!--[0--><div class="cover-row svelte-172k1u5"' . BB_S::attr_style(('--sum:' . BB_JS::str(BB_JS::get($opening(), 'sum')))) . '><!--[-->'));
 $each_array_1__15 = BB_S::ensure_array_like(BB_JS::get($opening(), 'row'));
-for ($i__22 = 0, $__length__63 = BB_JS::get($each_array_1__15, 'length'); (($i__22 < $__length__63)); $i__22++) {
-$photo__5 = BB_JS::get($each_array_1__15, $i__22);
-$__renderer__145->push(('<button' . BB_S::attr_style(('--a:' . BB_JS::str(BB_JS::div(BB_JS::get($photo__5, 'w'), BB_JS::get($photo__5, 'h'))))) . BB_S::attr('aria-label', ('Фото ' . BB_JS::str(BB_JS::add($i__22, 1)) . ' на весь экран')) . ' class="svelte-172k1u5">'));
-$Photo($__renderer__145, ['base' => BB_JS::get($photo__5, 'src'), 'alt' => ((BB_JS::eq($i__22, 0)) ? (BB_JS::get($build__2(), 'name') ?? BB_JS::get($model__4(), 'name')) : ''), 'sizes' => '50vw', 'eager' => true, 'w' => BB_JS::get($photo__5, 'w'), 'h' => BB_JS::get($photo__5, 'h')]);
+for ($i__21 = 0, $__length__61 = BB_JS::get($each_array_1__15, 'length'); (($i__21 < $__length__61)); $i__21++) {
+$photo__5 = BB_JS::get($each_array_1__15, $i__21);
+$__renderer__145->push(('<button' . BB_S::attr_style(('--a:' . BB_JS::str(BB_JS::div(BB_JS::get($photo__5, 'w'), BB_JS::get($photo__5, 'h'))))) . BB_S::attr('aria-label', ('Фото ' . BB_JS::str(BB_JS::add($i__21, 1)) . ' на весь экран')) . ' class="svelte-172k1u5">'));
+$Photo($__renderer__145, ['base' => BB_JS::get($photo__5, 'src'), 'alt' => ((BB_JS::eq($i__21, 0)) ? (BB_JS::get($build__2(), 'name') ?? BB_JS::get($model__4(), 'name')) : (BB_JS::str((BB_JS::get($build__2(), 'name') ?? BB_JS::get($model__4(), 'name'))) . ', фото ' . BB_JS::str(BB_JS::add($i__21, 1)))), 'sizes' => '50vw', 'eager' => true, 'w' => BB_JS::get($photo__5, 'w'), 'h' => BB_JS::get($photo__5, 'h')]);
 $__renderer__145->push('<!----></button>');
 }
 $__renderer__145->push('<!--]--></div>');
@@ -2134,10 +2137,10 @@ $__renderer__145->push('<!--]-->');
 $__renderer__145->push('<!----></section> ');
 if (((BB_JS::t($build__2()) && (BB_JS::t(BB_JS::get(BB_JS::get($build__2(), 'story'), 'length')) || BB_JS::t(BB_JS::get($build__2(), 'post')))) || BB_JS::t(BB_JS::get($model__4(), 'note')))) {
 $__renderer__145->push(('<!--[0--><section class="section story-block"><div class="wrap two svelte-172k1u5"><h2 class="h2">' . BB_S::escape(((BB_JS::t($build__2()) && BB_JS::t($multi())) ? $brandless(BB_JS::get($build__2(), 'name')) : 'О проекте')) . '</h2> <div class="story svelte-172k1u5"><!--[-->'));
-$each_array_2__9 = BB_S::ensure_array_like((BB_JS::get($build__2(), 'story') ?? []));
-for ($i__23 = 0, $__length__64 = BB_JS::get($each_array_2__9, 'length'); (($i__23 < $__length__64)); $i__23++) {
-$paragraph = BB_JS::get($each_array_2__9, $i__23);
-$__renderer__145->push(('<p' . BB_S::attr_class('svelte-172k1u5', null, ['first' => BB_JS::eq($i__23, 0)]) . '>' . BB_S::escape($paragraph) . '</p>'));
+$each_array_2__8 = BB_S::ensure_array_like((BB_JS::get($build__2(), 'story') ?? []));
+for ($i__22 = 0, $__length__62 = BB_JS::get($each_array_2__8, 'length'); (($i__22 < $__length__62)); $i__22++) {
+$paragraph = BB_JS::get($each_array_2__8, $i__22);
+$__renderer__145->push(('<p' . BB_S::attr_class('svelte-172k1u5', null, ['first' => BB_JS::eq($i__22, 0)]) . '>' . BB_S::escape($paragraph) . '</p>'));
 }
 $__renderer__145->push('<!--]--> ');
 if ((BB_JS::t(BB_JS::get($model__4(), 'note')) && (!BB_JS::t($build__2()) || !BB_JS::t($multi())))) {
@@ -2168,11 +2171,11 @@ if (BB_JS::t(BB_JS::get($rest__1(), 'length'))) {
 $__renderer__145->push('<!--[0--><section class="section photos svelte-172k1u5"><div class="wrap"><!---->');
 {
 $__renderer__145->push('<ul class="gallery svelte-172k1u5"><!--[-->');
-$each_array_3__6 = BB_S::ensure_array_like($rest__1());
-for ($i__24 = 0, $__length__65 = BB_JS::get($each_array_3__6, 'length'); (($i__24 < $__length__65)); $i__24++) {
-$photo__6 = BB_JS::get($each_array_3__6, $i__24);
-$__renderer__145->push(('<li class="svelte-172k1u5"><button' . BB_S::attr('aria-label', ('Фото ' . BB_JS::str(BB_JS::add(BB_JS::add($i__24, BB_JS::get(BB_JS::get($opening(), 'row'), 'length')), 1)) . ' из ' . BB_JS::str(BB_JS::get($photos__1(), 'length')))) . ' class="svelte-172k1u5">'));
-$Photo($__renderer__145, ['base' => BB_JS::get($photo__6, 'src'), 'alt' => (BB_JS::str((BB_JS::get($build__2(), 'name') ?? BB_JS::get($model__4(), 'name'))) . ', фото ' . BB_JS::str(BB_JS::add(BB_JS::add($i__24, BB_JS::get(BB_JS::get($opening(), 'row'), 'length')), 1))), 'sizes' => '(max-width: 700px) 50vw, 25vw', 'w' => BB_JS::get($photo__6, 'w'), 'h' => BB_JS::get($photo__6, 'h')]);
+$each_array_3__5 = BB_S::ensure_array_like($rest__1());
+for ($i__23 = 0, $__length__63 = BB_JS::get($each_array_3__5, 'length'); (($i__23 < $__length__63)); $i__23++) {
+$photo__6 = BB_JS::get($each_array_3__5, $i__23);
+$__renderer__145->push(('<li class="svelte-172k1u5"><button' . BB_S::attr('aria-label', ('Фото ' . BB_JS::str(BB_JS::add(BB_JS::add($i__23, BB_JS::get(BB_JS::get($opening(), 'row'), 'length')), 1)) . ' из ' . BB_JS::str(BB_JS::get($photos__1(), 'length')))) . ' class="svelte-172k1u5">'));
+$Photo($__renderer__145, ['base' => BB_JS::get($photo__6, 'src'), 'alt' => (BB_JS::str((BB_JS::get($build__2(), 'name') ?? BB_JS::get($model__4(), 'name'))) . ', фото ' . BB_JS::str(BB_JS::add(BB_JS::add($i__23, BB_JS::get(BB_JS::get($opening(), 'row'), 'length')), 1))), 'sizes' => '(max-width: 700px) 50vw, 25vw', 'w' => BB_JS::get($photo__6, 'w'), 'h' => BB_JS::get($photo__6, 'h')]);
 $__renderer__145->push('<!----></button></li>');
 }
 $__renderer__145->push('<!--]--></ul>');
@@ -2185,11 +2188,11 @@ $__renderer__145->push('<!--]--> ');
 if (BB_JS::t(BB_JS::get(BB_JS::get($model__4(), 'specs'), 'length'))) {
 $__renderer__145->push('<!--[0--><section class="section specs svelte-172k1u5"><div class="wrap grid3 svelte-172k1u5"><!--[-->');
 $each_array_4__2 = BB_S::ensure_array_like(BB_JS::get($model__4(), 'specs'));
-for ($__index_4__1 = 0, $__length__66 = BB_JS::get($each_array_4__2, 'length'); (($__index_4__1 < $__length__66)); $__index_4__1++) {
-$_d98 = BB_JS::get($each_array_4__2, $__index_4__1);
-$value__4 = BB_JS::get($_d98, 0);
-$unit__1 = BB_JS::get($_d98, 1);
-$label__3 = BB_JS::get($_d98, 2);
+for ($__index_4__1 = 0, $__length__64 = BB_JS::get($each_array_4__2, 'length'); (($__index_4__1 < $__length__64)); $__index_4__1++) {
+$_d106 = BB_JS::get($each_array_4__2, $__index_4__1);
+$value__4 = BB_JS::get($_d106, 0);
+$unit__1 = BB_JS::get($_d106, 1);
+$label__3 = BB_JS::get($_d106, 2);
 $Odometer($__renderer__145, ['value' => $value__4, 'unit' => $unit__1, 'label' => $label__3]);
 }
 $__renderer__145->push('<!--]--></div></section>');
@@ -2206,10 +2209,10 @@ $__renderer__145->push(('<!--[-1-->' . BB_S::escape($bbText('3eeafe2e.6262dee4',
 }
 $__renderer__145->push(('<!--]--></p> <a class="btn btn-signal" href="#zayavka">' . BB_S::escape($bbText('3eeafe2e.f5ead3b2', 'Обсудить мой')) . ' ' . BB_S::escape($short()) . '</a></div> <div class="tuning svelte-172k1u5"><!--[-->'));
 $each_array_5__1 = BB_S::ensure_array_like(BB_JS::get($model__4(), 'tuning'));
-for ($__index_6__1 = 0, $__length__67 = BB_JS::get($each_array_5__1, 'length'); (($__index_6__1 < $__length__67)); $__index_6__1++) {
-$_d99 = BB_JS::get($each_array_5__1, $__index_6__1);
-$group__1 = BB_JS::get($_d99, 0);
-$items__4 = BB_JS::get($_d99, 1);
+for ($__index_6__1 = 0, $__length__65 = BB_JS::get($each_array_5__1, 'length'); (($__index_6__1 < $__length__65)); $__index_6__1++) {
+$_d107 = BB_JS::get($each_array_5__1, $__index_6__1);
+$group__1 = BB_JS::get($_d107, 0);
+$items__4 = BB_JS::get($_d107, 1);
 $__renderer__145->push('<div class="group svelte-172k1u5">');
 if (BB_JS::t($group__1)) {
 $__renderer__145->push(('<!--[0--><h3 class="svelte-172k1u5">' . BB_S::escape($group__1) . '</h3>'));
@@ -2218,7 +2221,7 @@ $__renderer__145->push('<!--[-1-->');
 }
 $__renderer__145->push('<!--]--> <ul class="works svelte-172k1u5"><!--[-->');
 $each_array_6__1 = BB_S::ensure_array_like($items__4);
-for ($__index_5 = 0, $__length__68 = BB_JS::get($each_array_6__1, 'length'); (($__index_5 < $__length__68)); $__index_5++) {
+for ($__index_5 = 0, $__length__66 = BB_JS::get($each_array_6__1, 'length'); (($__index_5 < $__length__66)); $__index_5++) {
 $work = BB_JS::get($each_array_6__1, $__index_5);
 $__renderer__145->push(('<li class="svelte-172k1u5"><span class="n svelte-172k1u5" aria-hidden="true"></span><span>' . BB_S::escape($work) . '</span>'));
 $Check($__renderer__145, ['size' => 16]);
@@ -2234,7 +2237,7 @@ $__renderer__145->push('<!--]--> ');
 if (BB_JS::t(BB_JS::get($onSale(), 'length'))) {
 $__renderer__145->push(('<!--[0--><section class="section sale svelte-172k1u5"><div class="wrap"><a class="sale-strip svelte-172k1u5"' . BB_S::attr('href', (BB_S::stringify($base) . '/v-nalichii')) . '><span class="sale-label svelte-172k1u5">' . BB_S::escape($bbText('3eeafe2e.db4630d7', 'Сейчас в продаже')) . '</span> <span class="sale-list svelte-172k1u5"><!--[-->'));
 $each_array_7 = BB_S::ensure_array_like($onSale());
-for ($__index_7 = 0, $__length__69 = BB_JS::get($each_array_7, 'length'); (($__index_7 < $__length__69)); $__index_7++) {
+for ($__index_7 = 0, $__length__67 = BB_JS::get($each_array_7, 'length'); (($__index_7 < $__length__67)); $__index_7++) {
 $bike__4 = BB_JS::get($each_array_7, $__index_7);
 $__renderer__145->push(('<span>' . BB_S::escape(BB_JS::get($bike__4, 'name')) . ', ' . BB_S::escape(BB_JS::get($bike__4, 'year')) . ' · ' . BB_S::escape($money__2(BB_JS::get($bike__4, 'price'))) . '</span>'));
 }
@@ -2248,7 +2251,7 @@ $__renderer__145->push(('<!--]--> <section class="section"><div class="wrap"><di
 $Arrow_right($__renderer__145, ['size' => 18]);
 $__renderer__145->push('<!----></a></div> <ul class="justified fill"><!--[-->');
 $each_array_8 = BB_S::ensure_array_like(BB_JS::get($data__2, 'more'));
-for ($__index_8 = 0, $__length__70 = BB_JS::get($each_array_8, 'length'); (($__index_8 < $__length__70)); $__index_8++) {
+for ($__index_8 = 0, $__length__68 = BB_JS::get($each_array_8, 'length'); (($__index_8 < $__length__68)); $__index_8++) {
 $item__16 = BB_JS::get($each_array_8, $__index_8);
 $__renderer__145->push(('<li' . BB_S::attr_style($cardStyle($item__16)) . '>'));
 $ModelCard($__renderer__145, ['model' => $item__16]);
@@ -2311,10 +2314,10 @@ $__renderer__149->push(('<!---->' . BB_S::escape($bbText('35044955.8410fcc6', 'T
 $Odometer($__renderer__149, ['value' => BB_JS::g_string(BB_JS::get($live__1, 'length')), 'label' => $plural(BB_JS::get($live__1, 'length'), ['мотоцикл в наличии', 'мотоцикла в наличии', 'мотоциклов в наличии'])]);
 $__renderer__149->push('<!----> <ul class="tally svelte-1ii3pnv"><!--[-->');
 $each_array__29 = BB_S::ensure_array_like(BB_JS::object_entries($stockKinds));
-for ($__index__20 = 0, $__length__71 = BB_JS::get($each_array__29, 'length'); (($__index__20 < $__length__71)); $__index__20++) {
-$_d100 = BB_JS::get($each_array__29, $__index__20);
-$key__1 = BB_JS::get($_d100, 0);
-$item__17 = BB_JS::get($_d100, 1);
+for ($__index__20 = 0, $__length__69 = BB_JS::get($each_array__29, 'length'); (($__index__20 < $__length__69)); $__index__20++) {
+$_d108 = BB_JS::get($each_array__29, $__index__20);
+$key__1 = BB_JS::get($_d108, 0);
+$item__17 = BB_JS::get($_d108, 1);
 if (BB_JS::t($count__1($key__1))) {
 $__renderer__149->push(('<!--[0--><li class="svelte-1ii3pnv"><span' . BB_S::attr_class(('dot ' . BB_JS::str($key__1)), 'svelte-1ii3pnv') . '></span>' . BB_S::escape(BB_JS::get($item__17, 'short')) . '<b class="svelte-1ii3pnv">' . BB_S::escape($count__1($key__1)) . '</b></li>'));
 } else {
@@ -2338,10 +2341,10 @@ $__renderer__149->push('<!--]--></aside></div></section> <section class="section
 if ((BB_JS::t(BB_JS::get($live__1, 'length')) || BB_JS::t(BB_JS::get($sold__1, 'length')))) {
 $__renderer__149->push(('<!--[0--><div class="switch svelte-1ii3pnv" role="group" aria-label="Категория"><button' . BB_S::attr('aria-pressed', true) . BB_S::attr_class('svelte-1ii3pnv', null, ['on' => true]) . '>' . BB_S::escape($bbText('35044955.4a5c7d76', 'В продаже')) . '<i class="svelte-1ii3pnv">' . BB_S::escape(BB_JS::get($live__1, 'length')) . '</i></button> <!--[-->'));
 $each_array_1__16 = BB_S::ensure_array_like(BB_JS::object_entries($stockKinds));
-for ($__index_1__10 = 0, $__length__72 = BB_JS::get($each_array_1__16, 'length'); (($__index_1__10 < $__length__72)); $__index_1__10++) {
-$_d101 = BB_JS::get($each_array_1__16, $__index_1__10);
-$key__2 = BB_JS::get($_d101, 0);
-$item__18 = BB_JS::get($_d101, 1);
+for ($__index_1__10 = 0, $__length__70 = BB_JS::get($each_array_1__16, 'length'); (($__index_1__10 < $__length__70)); $__index_1__10++) {
+$_d109 = BB_JS::get($each_array_1__16, $__index_1__10);
+$key__2 = BB_JS::get($_d109, 0);
+$item__18 = BB_JS::get($_d109, 1);
 if (BB_JS::t($count__1($key__2))) {
 $__renderer__149->push(('<!--[0--><button' . BB_S::attr('aria-pressed', BB_JS::eq($kind__1, $key__2)) . BB_S::attr_class('svelte-1ii3pnv', null, ['on' => BB_JS::eq($kind__1, $key__2)]) . '>' . BB_S::escape(BB_JS::get($item__18, 'short')) . '<i class="svelte-1ii3pnv">' . BB_S::escape($count__1($key__2)) . '</i></button>'));
 } else {
@@ -2356,23 +2359,23 @@ $__renderer__149->push(('<!--[0--><button' . BB_S::attr_class('sold-tab svelte-1
 $__renderer__149->push('<!--[-1-->');
 }
 $__renderer__149->push('<!--]--></div> <ol class="lots svelte-1ii3pnv"><!--[-->');
-$each_array_2__10 = BB_S::ensure_array_like($shown__4());
-for ($i__25 = 0, $__length__73 = BB_JS::get($each_array_2__10, 'length'); (($i__25 < $__length__73)); $i__25++) {
-$bike__10 = BB_JS::get($each_array_2__10, $i__25);
+$each_array_2__9 = BB_S::ensure_array_like($shown__4());
+for ($i__24 = 0, $__length__71 = BB_JS::get($each_array_2__9, 'length'); (($i__24 < $__length__71)); $i__24++) {
+$bike__10 = BB_JS::get($each_array_2__9, $i__24);
 $n__7 = (BB_JS::get($frame__1, BB_JS::get($bike__10, 'slug')) ?? 0);
 $sale = BB_JS::eq(BB_JS::get($bike__10, 'status'), 'sale');
-$__renderer__149->push(('<li' . BB_S::attr_class('lot svelte-1ii3pnv', null, ['flip' => BB_JS::eq(BB_JS::mod($i__25, 2), 1), 'gone' => !BB_JS::t($sale)]) . '><div class="gallery svelte-1ii3pnv"><div class="shot tag-host svelte-1ii3pnv">'));
+$__renderer__149->push(('<li' . BB_S::attr_class('lot svelte-1ii3pnv', null, ['flip' => BB_JS::eq(BB_JS::mod($i__24, 2), 1), 'gone' => !BB_JS::t($sale)]) . '><div class="gallery svelte-1ii3pnv"><div class="shot tag-host svelte-1ii3pnv">'));
 $Photo($__renderer__149, ['base' => BB_JS::get(BB_JS::get($bike__10, 'photos'), $n__7), 'alt' => (BB_JS::str(BB_JS::get($bike__10, 'name')) . ', фото ' . BB_JS::str(BB_JS::add($n__7, 1))), 'sizes' => '(max-width: 900px) 100vw, 46vw']);
 $__renderer__149->push('<!----> ');
-$PriceTag($__renderer__149, ['kind' => ((BB_JS::t($sale) || !(BB_JS::t(BB_JS::get($bike__10, 'sold')) || BB_JS::t(BB_JS::get($bike__10, 'price')))) ? BB_JS::get(BB_JS::get($stockKinds, BB_JS::get($bike__10, 'kind')), 'short') : 'Продан'), 'price' => (BB_JS::t($sale) ? BB_JS::get($bike__10, 'price') : (BB_JS::get($bike__10, 'sold') ?? BB_JS::get($bike__10, 'price'))), 'was' => (BB_JS::t($sale) ? 0 : BB_JS::get($bike__10, 'price')), 'sold' => !BB_JS::t($sale), 'year' => BB_JS::get($bike__10, 'year'), 'km' => BB_JS::get($bike__10, 'km'), 'swing' => (BB_JS::t(BB_JS::mod($i__25, 2)) ? 5 : (-BB_JS::num(6))), 'size' => 'l']);
+$PriceTag($__renderer__149, ['kind' => ((BB_JS::t($sale) || !(BB_JS::t(BB_JS::get($bike__10, 'sold')) || BB_JS::t(BB_JS::get($bike__10, 'price')))) ? BB_JS::get(BB_JS::get($stockKinds, BB_JS::get($bike__10, 'kind')), 'short') : 'Продан'), 'price' => (BB_JS::t($sale) ? BB_JS::get($bike__10, 'price') : (BB_JS::get($bike__10, 'sold') ?? BB_JS::get($bike__10, 'price'))), 'was' => (BB_JS::t($sale) ? 0 : BB_JS::get($bike__10, 'price')), 'sold' => !BB_JS::t($sale), 'year' => BB_JS::get($bike__10, 'year'), 'km' => BB_JS::get($bike__10, 'km'), 'swing' => (BB_JS::t(BB_JS::mod($i__24, 2)) ? 5 : (-BB_JS::num(6))), 'size' => 'l']);
 $__renderer__149->push('<!----></div> ');
 if (((BB_JS::get(BB_JS::get($bike__10, 'photos'), 'length') > 1))) {
 $__renderer__149->push('<!--[0--><div class="frames svelte-1ii3pnv" role="group" aria-label="Фото"><!--[-->');
-$each_array_3__7 = BB_S::ensure_array_like(BB_JS::get($bike__10, 'photos'));
-for ($j = 0, $__length__74 = BB_JS::get($each_array_3__7, 'length'); (($j < $__length__74)); $j++) {
-$photo__7 = BB_JS::get($each_array_3__7, $j);
+$each_array_3__6 = BB_S::ensure_array_like(BB_JS::get($bike__10, 'photos'));
+for ($j = 0, $__length__72 = BB_JS::get($each_array_3__6, 'length'); (($j < $__length__72)); $j++) {
+$photo__7 = BB_JS::get($each_array_3__6, $j);
 $__renderer__149->push(('<button' . BB_S::attr('aria-label', ('Фото ' . BB_JS::str(BB_JS::add($j, 1)))) . BB_S::attr('aria-pressed', BB_JS::eq($j, $n__7)) . BB_S::attr_class('svelte-1ii3pnv', null, ['on' => BB_JS::eq($j, $n__7)]) . '>'));
-$Photo($__renderer__149, ['base' => $photo__7, 'sizes' => '110px', 'cover' => true]);
+$Photo($__renderer__149, ['base' => $photo__7, 'alt' => (BB_JS::str(BB_JS::get($bike__10, 'name')) . ', фото ' . BB_JS::str(BB_JS::add($j, 1))), 'sizes' => '110px', 'cover' => true]);
 $__renderer__149->push('<!----></button>');
 }
 $__renderer__149->push('<!--]--></div>');
@@ -2419,8 +2422,8 @@ $__renderer__149->push('<!--]--> ');
 if (BB_JS::t(BB_JS::get(BB_JS::get($bike__10, 'works'), 'length'))) {
 $__renderer__149->push(('<!--[0--><div class="works svelte-1ii3pnv"><span class="works-title svelte-1ii3pnv">' . BB_S::escape((BB_JS::get($bike__10, 'worksTitle') ?? 'Сделано в мастерской')) . '</span> <ul class="svelte-1ii3pnv"><!--[-->'));
 $each_array_4__3 = BB_S::ensure_array_like(BB_JS::get($bike__10, 'works'));
-for ($__index_3__5 = 0, $__length__75 = BB_JS::get($each_array_4__3, 'length'); (($__index_3__5 < $__length__75)); $__index_3__5++) {
-$work__1 = BB_JS::get($each_array_4__3, $__index_3__5);
+for ($__index_3__4 = 0, $__length__73 = BB_JS::get($each_array_4__3, 'length'); (($__index_3__4 < $__length__73)); $__index_3__4++) {
+$work__1 = BB_JS::get($each_array_4__3, $__index_3__4);
 $__renderer__149->push(('<li class="svelte-1ii3pnv"><span class="nut svelte-1ii3pnv" aria-hidden="true"><svg viewBox="-12 -12 24 24" class="svelte-1ii3pnv"><polygon' . BB_S::attr('points', $hex__4) . ' class="svelte-1ii3pnv"></polygon></svg>'));
 $Check($__renderer__149, ['size' => 11, 'strokeWidth' => 3]);
 $__renderer__149->push(('<!----></span>' . BB_S::escape($work__1) . '</li>'));
@@ -2465,7 +2468,7 @@ $__renderer__149->push('<!--]--></ol> ');
 if (BB_JS::t(BB_JS::get($stockAds, 'length'))) {
 $__renderer__149->push(('<!--[0--><div class="more-ads svelte-1ii3pnv"><h2 class="h3">' . BB_S::escape($bbText('35044955.e97b86ec', 'Ещё в продаже')) . '</h2> <p class="muted">' . BB_S::escape($bbText('35044955.b21e0d7d', 'Фото, цена и подробности — в объявлениях. Спросите мастера: расскажем о мотоцикле и покажем вживую.')) . '</p> <ul class="svelte-1ii3pnv"><!--[-->'));
 $each_array_5__2 = BB_S::ensure_array_like($stockAds);
-for ($__index_5__1 = 0, $__length__76 = BB_JS::get($each_array_5__2, 'length'); (($__index_5__1 < $__length__76)); $__index_5__1++) {
+for ($__index_5__1 = 0, $__length__74 = BB_JS::get($each_array_5__2, 'length'); (($__index_5__1 < $__length__74)); $__index_5__1++) {
 $ad = BB_JS::get($each_array_5__2, $__index_5__1);
 $__renderer__149->push(('<li><a' . BB_S::attr('href', BB_JS::get($ad, 'ad')) . ' target="_blank" rel="noopener" class="svelte-1ii3pnv"><span class="ad-name svelte-1ii3pnv">' . BB_S::escape(BB_JS::get($ad, 'name')) . '</span><span class="ad-meta svelte-1ii3pnv">' . BB_S::escape(BB_JS::get($ad, 'year')) . ' · ' . BB_S::escape(BB_JS::call(BB_JS::get($ad, 'km'), 'toLocaleString', ['ru-RU'])) . ' ' . BB_S::escape($bbText('35044955.181b4f8a', 'км')) . '</span>'));
 $Arrow_up_right($__renderer__149, ['size' => 16]);
@@ -2486,8 +2489,8 @@ $__renderer__149->push('<!----></div></section>');
 };
 $IdeaSlider = function ($__renderer__152 = null, $__props__90 = null) use (&$bb, &$photoSrc, &$base, &$bbText, &$Arrow_right) {
 $__renderer__152->component(function ($__renderer__153 = null) use (&$bb, &$photoSrc, &$base, &$bbText, &$Arrow_right) {
-$bikes = BB_JS::call(BB_JS::get($bb, 'idea'), 'map', [function ($b__3 = null) use (&$photoSrc) {
-return array_replace(BB_JS::spread($b__3), ['drawing' => $photoSrc(BB_JS::get($b__3, 'drawing')), 'bike' => $photoSrc(BB_JS::get($b__3, 'bike')), 'thumb' => BB_JS::get($photoSrc(BB_JS::get($b__3, 'thumb')), 'src')]);
+$bikes = BB_JS::call(BB_JS::get($bb, 'idea'), 'map', [function ($b__4 = null) use (&$photoSrc) {
+return array_replace(BB_JS::spread($b__4), ['drawing' => $photoSrc(BB_JS::get($b__4, 'drawing')), 'bike' => $photoSrc(BB_JS::get($b__4, 'bike')), 'thumb' => BB_JS::get($photoSrc(BB_JS::get($b__4, 'thumb')), 'src')]);
 }]);
 BB_JS::str($base);
 $hex__5 = '5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96';
@@ -2498,18 +2501,18 @@ return BB_JS::get($bikes, $pick__3);
 $at = 86;
 $glide = false;
 $held = false;
-$set = function ($b__4 = null, $kind__2 = null) {
-return BB_JS::get(BB_JS::get($b__4, $kind__2), 'srcset');
+$set = function ($b__5 = null, $kind__2 = null) {
+return BB_JS::get(BB_JS::get($b__5, $kind__2), 'srcset');
 };
 $__renderer__153->push(('<div' . BB_S::attr_class('stage svelte-2xl2r5', null, ['glide' => $glide, 'held' => $held]) . BB_S::attr_style(('--p:' . BB_JS::str($at) . '%')) . '><div class="layer paper svelte-2xl2r5"><!---->'));
-$__renderer__153->push(('<img' . BB_S::attr('src', BB_JS::get(BB_JS::get($bike__11(), 'drawing'), 'src')) . BB_S::attr('srcset', $set($bike__11(), 'drawing')) . ' sizes="(max-width: 1320px) 100vw, 1320px" alt="" width="1320" height="910" loading="lazy" decoding="async" draggable="false" class="svelte-2xl2r5"/>'));
+$__renderer__153->push(('<img' . BB_S::attr('src', BB_JS::get(BB_JS::get($bike__11(), 'drawing'), 'src')) . BB_S::attr('srcset', $set($bike__11(), 'drawing')) . ' sizes="(max-width: 1320px) 100vw, 1320px"' . BB_S::attr('alt', (BB_JS::str(BB_JS::get($bike__11(), 'name')) . ': рисунок проекта')) . ' width="1320" height="910" loading="lazy" decoding="async" draggable="false" class="svelte-2xl2r5"/>'));
 $__renderer__153->push(('<!----> <span class="tag left svelte-2xl2r5" aria-hidden="true">' . BB_S::escape($bbText('173ddb54.71288c3f', 'Идея')) . '</span></div> <div class="layer studio svelte-2xl2r5"><!---->'));
 $__renderer__153->push(('<img' . BB_S::attr('src', BB_JS::get(BB_JS::get($bike__11(), 'bike'), 'src')) . BB_S::attr('srcset', $set($bike__11(), 'bike')) . ' sizes="(max-width: 1320px) 100vw, 1320px"' . BB_S::attr('alt', (BB_JS::str(BB_JS::get($bike__11(), 'name')) . ' из мастерской Brobobber')) . ' width="1320" height="910" loading="lazy" decoding="async" draggable="false" class="svelte-2xl2r5"/>'));
 $__renderer__153->push(('<!----> <span class="tag right svelte-2xl2r5" aria-hidden="true">' . BB_S::escape($bbText('173ddb54.163eb6b8', 'Мотоцикл')) . '</span></div> <span class="seam svelte-2xl2r5" aria-hidden="true"></span> <div class="nut svelte-2xl2r5" role="slider" tabindex="0" aria-label="Сравнить идею и готовый мотоцикл" aria-valuemin="0" aria-valuemax="100"' . BB_S::attr('aria-valuenow', BB_JS::math_round($at)) . BB_S::attr('aria-valuetext', ('Идея видна на ' . BB_JS::str(BB_JS::math_round($at)) . '%')) . '><svg class="hex svelte-2xl2r5" viewBox="-12 -12 24 24"' . BB_S::attr_style(('transform:rotate(' . BB_JS::str(BB_JS::call((BB_JS::num($at) * BB_JS::num(3.6)), 'toFixed', [1])) . 'deg)')) . ' aria-hidden="true"><polygon' . BB_S::attr('points', $hex__5) . ' class="svelte-2xl2r5"></polygon></svg> <svg class="arrows svelte-2xl2r5" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5" class="svelte-2xl2r5"></path></svg></div></div> <div class="row svelte-2xl2r5"><div class="garage svelte-2xl2r5" role="group" aria-label="Выбрать мотоцикл"><!--[-->'));
 $each_array__30 = BB_S::ensure_array_like($bikes);
-for ($i__26 = 0, $__length__77 = BB_JS::get($each_array__30, 'length'); (($i__26 < $__length__77)); $i__26++) {
-$b__5 = BB_JS::get($each_array__30, $i__26);
-$__renderer__153->push(('<button' . BB_S::attr('aria-pressed', BB_JS::eq($i__26, $pick__3)) . BB_S::attr_class('svelte-2xl2r5', null, ['on' => BB_JS::eq($i__26, $pick__3)]) . '><img' . BB_S::attr('src', BB_JS::get($b__5, 'thumb')) . ' alt="" width="260" height="179" loading="lazy" decoding="async" class="svelte-2xl2r5"/> <span class="svelte-2xl2r5">' . BB_S::escape(BB_JS::get($b__5, 'short')) . '</span></button>'));
+for ($i__25 = 0, $__length__75 = BB_JS::get($each_array__30, 'length'); (($i__25 < $__length__75)); $i__25++) {
+$b__6 = BB_JS::get($each_array__30, $i__25);
+$__renderer__153->push(('<button' . BB_S::attr('aria-label', BB_JS::get($b__6, 'name')) . BB_S::attr('aria-pressed', BB_JS::eq($i__25, $pick__3)) . BB_S::attr_class('svelte-2xl2r5', null, ['on' => BB_JS::eq($i__25, $pick__3)]) . '><img' . BB_S::attr('src', BB_JS::get($b__6, 'thumb')) . BB_S::attr('alt', BB_JS::get($b__6, 'name')) . ' width="260" height="179" loading="lazy" decoding="async" class="svelte-2xl2r5"/> <span class="svelte-2xl2r5">' . BB_S::escape(BB_JS::get($b__6, 'short')) . '</span></button>'));
 }
 $__renderer__153->push('<!--]--></div> ');
 if (BB_JS::t(BB_JS::get($bike__11(), 'slug'))) {
@@ -2525,7 +2528,7 @@ $__renderer__153->push('<!--]--></div>');
 $_page_2 = function ($__renderer__154 = null, $__props__91 = null) use (&$process, &$bbText, &$base, &$Flag, &$Odometer, &$ProcessRoad, &$IdeaSlider, &$VideoReel, &$projects, &$cardStyle, &$ProjectCard, &$Faq, &$processFaq) {
 $__renderer__154->component(function ($__renderer__155 = null) use (&$process, &$bbText, &$base, &$Flag, &$Odometer, &$ProcessRoad, &$IdeaSlider, &$VideoReel, &$projects, &$cardStyle, &$ProjectCard, &$Faq, &$processFaq) {
 $short__1 = BB_JS::call($process, 'map', [function ($step__2 = null) {
-return (BB_JS::t($_t102 = BB_JS::get($step__2, 'short')) ? $_t102 : BB_JS::get($step__2, 'title'));
+return (BB_JS::t($_t110 = BB_JS::get($step__2, 'short')) ? $_t110 : BB_JS::get($step__2, 'title'));
 }]);
 $legs = [['name' => $bbText('04fbee09.71288c3f', 'Идея'), 'from' => 0, 'to' => 2], ['name' => $bbText('04fbee09.8caf75e3', 'Проект и договор'), 'from' => 3, 'to' => 5], ['name' => $bbText('04fbee09.f6e08324', 'Постройка и после'), 'from' => 6, 'to' => 9]];
 $hex__6 = '5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96';
@@ -2539,14 +2542,14 @@ $__renderer__155->push(('<section class="route-hero svelte-afnr3e"><div class="w
 $Flag($__renderer__155, ['size' => 18]);
 $__renderer__155->push(('<!----><span class="svelte-afnr3e">' . BB_S::escape($bbText('04fbee09.85aa4751', 'Старт')) . '</span></li> <!--[-->'));
 $each_array__31 = BB_S::ensure_array_like($legs);
-for ($l__2 = 0, $__length__78 = BB_JS::get($each_array__31, 'length'); (($l__2 < $__length__78)); $l__2++) {
-$leg = BB_JS::get($each_array__31, $l__2);
-$__renderer__155->push(('<li class="leg svelte-afnr3e"' . BB_S::attr_style(('--n:' . BB_JS::str(BB_JS::add((BB_JS::num(BB_JS::get($leg, 'to')) - BB_JS::num(BB_JS::get($leg, 'from'))), 1)))) . '><span class="leg-name svelte-afnr3e"><b class="svelte-afnr3e">' . BB_S::escape(BB_JS::get(['I', 'II', 'III'], $l__2)) . '</b>' . BB_S::escape(BB_JS::get($leg, 'name')) . '</span> <ol class="svelte-afnr3e"><!--[-->'));
+for ($l = 0, $__length__76 = BB_JS::get($each_array__31, 'length'); (($l < $__length__76)); $l++) {
+$leg = BB_JS::get($each_array__31, $l);
+$__renderer__155->push(('<li class="leg svelte-afnr3e"' . BB_S::attr_style(('--n:' . BB_JS::str(BB_JS::add((BB_JS::num(BB_JS::get($leg, 'to')) - BB_JS::num(BB_JS::get($leg, 'from'))), 1)))) . '><span class="leg-name svelte-afnr3e"><b class="svelte-afnr3e">' . BB_S::escape(BB_JS::get(['I', 'II', 'III'], $l)) . '</b>' . BB_S::escape(BB_JS::get($leg, 'name')) . '</span> <ol class="svelte-afnr3e"><!--[-->'));
 $each_array_1__17 = BB_S::ensure_array_like(BB_JS::call($process, 'slice', [BB_JS::get($leg, 'from'), BB_JS::add(BB_JS::get($leg, 'to'), 1)]));
-for ($k__4 = 0, $__length__79 = BB_JS::get($each_array_1__17, 'length'); (($k__4 < $__length__79)); $k__4++) {
+for ($k__4 = 0, $__length__77 = BB_JS::get($each_array_1__17, 'length'); (($k__4 < $__length__77)); $k__4++) {
 $step__3 = BB_JS::get($each_array_1__17, $k__4);
-$i__27 = BB_JS::add(BB_JS::get($leg, 'from'), $k__4);
-$__renderer__155->push(('<li><a' . BB_S::attr('href', ('#step-' . BB_JS::str(BB_JS::add($i__27, 1)))) . BB_S::attr('title', BB_JS::get($step__3, 'title')) . ' class="svelte-afnr3e"><span class="node svelte-afnr3e"><svg viewBox="-12 -12 24 24" aria-hidden="true" class="svelte-afnr3e"><polygon' . BB_S::attr('points', $hex__6) . ' class="svelte-afnr3e"></polygon></svg><b class="svelte-afnr3e">' . BB_S::escape(BB_JS::add($i__27, 1)) . '</b></span> <span class="node-name svelte-afnr3e">' . BB_S::escape(BB_JS::get($short__1, $i__27)) . '</span></a></li>'));
+$i__26 = BB_JS::add(BB_JS::get($leg, 'from'), $k__4);
+$__renderer__155->push(('<li><a' . BB_S::attr('href', ('#step-' . BB_JS::str(BB_JS::add($i__26, 1)))) . BB_S::attr('title', BB_JS::get($step__3, 'title')) . ' class="svelte-afnr3e"><span class="node svelte-afnr3e"><svg viewBox="-12 -12 24 24" aria-hidden="true" class="svelte-afnr3e"><polygon' . BB_S::attr('points', $hex__6) . ' class="svelte-afnr3e"></polygon></svg><b class="svelte-afnr3e">' . BB_S::escape(BB_JS::add($i__26, 1)) . '</b></span> <span class="node-name svelte-afnr3e">' . BB_S::escape(BB_JS::get($short__1, $i__26)) . '</span></a></li>'));
 }
 $__renderer__155->push('<!--]--></ol></li>');
 }
@@ -2563,9 +2566,9 @@ $IdeaSlider($__renderer__155, []);
 $__renderer__155->push(('<!----> <h3 class="h3 reel-title svelte-afnr3e">' . BB_S::escape($bbText('04fbee09.da4c0306', 'Как это выглядит в работе')) . '</h3> '));
 $VideoReel($__renderer__155, []);
 $__renderer__155->push(('<!----></div></section> <section class="section"><div class="wrap"><div class="section-head"><h2 class="h2">' . BB_S::escape($bbText('04fbee09.620abc97', 'Наш результат')) . '</h2><a class="link-steel"' . BB_S::attr('href', (BB_S::stringify($base) . '/proekty')) . '>' . BB_S::escape($bbText('04fbee09.2e39c118', 'Все проекты')) . '</a></div> <ul class="justified fill"><!--[-->'));
-$each_array_2__11 = BB_S::ensure_array_like(BB_JS::call($projects, 'slice', [0, 3]));
-for ($__index_2__6 = 0, $__length__80 = BB_JS::get($each_array_2__11, 'length'); (($__index_2__6 < $__length__80)); $__index_2__6++) {
-$project__9 = BB_JS::get($each_array_2__11, $__index_2__6);
+$each_array_2__10 = BB_S::ensure_array_like(BB_JS::call($projects, 'slice', [0, 3]));
+for ($__index_2__5 = 0, $__length__78 = BB_JS::get($each_array_2__10, 'length'); (($__index_2__5 < $__length__78)); $__index_2__5++) {
+$project__9 = BB_JS::get($each_array_2__10, $__index_2__5);
 $__renderer__155->push(('<li' . BB_S::attr_style($cardStyle($project__9)) . '>'));
 $ProjectCard($__renderer__155, ['project' => $project__9]);
 $__renderer__155->push('<!----></li>');
@@ -2593,10 +2596,10 @@ $__renderer__159->push(('<!----><b class="svelte-12yjfak">' . BB_S::escape(BB_JS
 $Clock($__renderer__159, ['size' => 14]);
 $__renderer__159->push(('<!---->' . BB_S::escape(BB_JS::get($contacts, 'hoursShort')) . '</span></span></a> <p class="visit svelte-12yjfak">' . BB_S::escape(BB_JS::get($contacts, 'hours')) . '. ' . BB_S::escape(BB_JS::get($contacts, 'visit')) . '.</p></div></section> <section class="section rack-section"><div class="wrap"><h2 class="h2 head svelte-12yjfak">' . BB_S::escape($bbText('75768c49.d3a8e522', 'Ключи от мастерской')) . '</h2> <ul class="rack svelte-12yjfak"><!--[-->'));
 $each_array__32 = BB_S::ensure_array_like($fobs);
-for ($i__28 = 0, $__length__81 = BB_JS::get($each_array__32, 'length'); (($i__28 < $__length__81)); $i__28++) {
-$fob = BB_JS::get($each_array__32, $i__28);
+for ($i__27 = 0, $__length__79 = BB_JS::get($each_array__32, 'length'); (($i__27 < $__length__79)); $i__27++) {
+$fob = BB_JS::get($each_array__32, $i__27);
 $Icon__5 = BB_JS::get($fob, 'icon');
-$__renderer__159->push(('<li' . BB_S::attr_style(('--swing:' . BB_JS::str(BB_JS::get([(-BB_JS::num(4)), 3, (-BB_JS::num(2)), 4], BB_JS::mod($i__28, 4))) . 'deg')) . ' class="svelte-12yjfak"><span class="hook svelte-12yjfak" aria-hidden="true"></span> <a' . BB_S::attr_class(('fob ' . BB_JS::str(BB_JS::get($fob, 'tone'))), 'svelte-12yjfak') . BB_S::attr('href', BB_JS::get($fob, 'href')) . BB_S::attr('target', (BB_JS::t(BB_JS::get($fob, 'ext')) ? '_blank' : null)) . BB_S::attr('rel', (BB_JS::t(BB_JS::get($fob, 'ext')) ? 'noopener' : null)) . '><span class="ring svelte-12yjfak" aria-hidden="true"></span> <span class="fob-no svelte-12yjfak" aria-hidden="true">'));
+$__renderer__159->push(('<li' . BB_S::attr_style(('--swing:' . BB_JS::str(BB_JS::get([(-BB_JS::num(4)), 3, (-BB_JS::num(2)), 4], BB_JS::mod($i__27, 4))) . 'deg')) . ' class="svelte-12yjfak"><span class="hook svelte-12yjfak" aria-hidden="true"></span> <a' . BB_S::attr_class(('fob ' . BB_JS::str(BB_JS::get($fob, 'tone'))), 'svelte-12yjfak') . BB_S::attr('href', BB_JS::get($fob, 'href')) . BB_S::attr('target', (BB_JS::t(BB_JS::get($fob, 'ext')) ? '_blank' : null)) . BB_S::attr('rel', (BB_JS::t(BB_JS::get($fob, 'ext')) ? 'noopener' : null)) . '><span class="ring svelte-12yjfak" aria-hidden="true"></span> <span class="fob-no svelte-12yjfak" aria-hidden="true">'));
 $Key_round($__renderer__159, ['size' => 16]);
 $__renderer__159->push('<!----></span> <span class="fob-icon svelte-12yjfak">');
 if (BB_JS::t($Icon__5)) {
@@ -2617,10 +2620,10 @@ $Copy($__renderer__159, ['size' => 16]);
 $__renderer__159->push(('<!---->' . BB_S::escape($bbText('75768c49.dee0da8c', 'Скопировать'))));
 $__renderer__159->push('<!--]--></button></div> <dl class="svelte-12yjfak"><!--[-->');
 $each_array_1__18 = BB_S::ensure_array_like(BB_JS::get($contacts, 'requisites'));
-for ($__index_1__11 = 0, $__length__82 = BB_JS::get($each_array_1__18, 'length'); (($__index_1__11 < $__length__82)); $__index_1__11++) {
-$_d103 = BB_JS::get($each_array_1__18, $__index_1__11);
-$label__4 = BB_JS::get($_d103, 0);
-$value__5 = BB_JS::get($_d103, 1);
+for ($__index_1__11 = 0, $__length__80 = BB_JS::get($each_array_1__18, 'length'); (($__index_1__11 < $__length__80)); $__index_1__11++) {
+$_d111 = BB_JS::get($each_array_1__18, $__index_1__11);
+$label__4 = BB_JS::get($_d111, 0);
+$value__5 = BB_JS::get($_d111, 1);
 $__renderer__159->push(('<div class="svelte-12yjfak"><dt class="svelte-12yjfak">' . BB_S::escape($label__4) . '</dt><dd class="svelte-12yjfak">' . BB_S::escape($value__5) . '</dd></div>'));
 }
 $__renderer__159->push('<!--]--></dl></div></div></section> ');
@@ -2641,7 +2644,7 @@ $__renderer__164->push(('<meta name="description"' . BB_S::attr('content', $bbTe
 });
 $__renderer__163->push(('<section class="hero svelte-w3zg7"><div class="wrap"><nav class="crumbs svelte-w3zg7" aria-label="Вы здесь"><a' . BB_S::attr('href', (BB_S::stringify($base) . '/')) . ' class="svelte-w3zg7">' . BB_S::escape($bbText('c6dab243.047f5653', 'Главная')) . '</a><span aria-hidden="true">/</span></nav> <h1 class="h1">' . BB_S::escape($bbText('c6dab243.893f2e4c', 'Гарантия и сервис')) . '</h1> <p class="lead svelte-w3zg7">' . BB_S::escape($bbText('c6dab243.156bdbb9', 'Год гарантии на работы и запчасти мастерской. Ниже все условия.')) . '</p> <article class="coupon svelte-w3zg7"><div class="stub svelte-w3zg7" aria-hidden="true"><span class="term svelte-w3zg7"><b class="svelte-w3zg7">1</b>' . BB_S::escape($bbText('c6dab243.6270693d', 'год')) . '</span> <span class="stub-note svelte-w3zg7">' . BB_S::escape($bbText('c6dab243.8250727f', 'гарантии на работы и запчасти мастерской')) . '</span></div> <div class="body svelte-w3zg7"><header class="svelte-w3zg7"><span class="doc svelte-w3zg7">' . BB_S::escape($bbText('c6dab243.e23567f7', 'Гарантийный талон')) . '</span> <span class="brand svelte-w3zg7">Brobobber Custom Workshop</span></header> <ol class="clauses svelte-w3zg7"><!--[-->'));
 $each_array__33 = BB_S::ensure_array_like($clauses);
-for ($__index__21 = 0, $__length__83 = BB_JS::get($each_array__33, 'length'); (($__index__21 < $__length__83)); $__index__21++) {
+for ($__index__21 = 0, $__length__81 = BB_JS::get($each_array__33, 'length'); (($__index__21 < $__length__81)); $__index__21++) {
 $clause = BB_JS::get($each_array__33, $__index__21);
 $Icon__6 = BB_JS::get($clause, 'icon');
 $__renderer__163->push('<li class="svelte-w3zg7"><span class="ico svelte-w3zg7" aria-hidden="true">');
@@ -2652,10 +2655,10 @@ $__renderer__163->push('<!--]--></ol> <span class="seal svelte-w3zg7" aria-hidde
 $Logo($__renderer__163, ['size' => 92, 'word' => false, 'ring' => true]);
 $__renderer__163->push(('<!----></span></div></article></div></section> <section class="section"><div class="wrap"><div class="section-head"><h2 class="h2">' . BB_S::escape($bbText('c6dab243.c2846ec4', 'Мотоциклы из наличия')) . '</h2><p>' . BB_S::escape($bbText('c6dab243.d4bdc95b', 'Условия зависят от того, чей это мотоцикл. Говорим о них до покупки.')) . '</p></div> <ul class="kinds svelte-w3zg7"><!--[-->'));
 $each_array_1__19 = BB_S::ensure_array_like(BB_JS::object_entries($stockKinds));
-for ($__index_1__12 = 0, $__length__84 = BB_JS::get($each_array_1__19, 'length'); (($__index_1__12 < $__length__84)); $__index_1__12++) {
-$_d104 = BB_JS::get($each_array_1__19, $__index_1__12);
-$key__3 = BB_JS::get($_d104, 0);
-$kind__3 = BB_JS::get($_d104, 1);
+for ($__index_1__12 = 0, $__length__82 = BB_JS::get($each_array_1__19, 'length'); (($__index_1__12 < $__length__82)); $__index_1__12++) {
+$_d112 = BB_JS::get($each_array_1__19, $__index_1__12);
+$key__3 = BB_JS::get($_d112, 0);
+$kind__3 = BB_JS::get($_d112, 1);
 $__renderer__163->push(('<li' . BB_S::attr_class(BB_S::clsx($key__3), 'svelte-w3zg7') . '><span class="k-name svelte-w3zg7">' . BB_S::escape(BB_JS::get($kind__3, 'name')) . '</span> <span class="k-terms svelte-w3zg7">'));
 $Shield_check($__renderer__163, ['size' => 18]);
 $__renderer__163->push(('<!---->' . BB_S::escape(BB_JS::get($kind__3, 'warranty')) . '</span></li>'));
@@ -2721,8 +2724,8 @@ return BB_JS::eq(BB_JS::get($p__7, 'slug'), $slug__3);
 };
 $plural = function ($n__8 = null, $forms__1 = null) {
 $a__3 = BB_JS::mod(BB_JS::math_abs($n__8), 100);
-$b__6 = BB_JS::mod($a__3, 10);
-return BB_JS::get($forms__1, (((($a__3 > 10)) && (($a__3 < 20))) ? 2 : ((BB_JS::eq($b__6, 1)) ? 0 : (((($b__6 >= 2)) && (($b__6 <= 4))) ? 1 : 2))));
+$b__7 = BB_JS::mod($a__3, 10);
+return BB_JS::get($forms__1, (((($a__3 > 10)) && (($a__3 < 20))) ? 2 : ((BB_JS::eq($b__7, 1)) ? 0 : (((($b__7 >= 2)) && (($b__7 <= 4))) ? 1 : 2))));
 };
 $photoSrc = function ($stem = null) use (&$bb) {
 $p__8 = BB_JS::get(BB_JS::get($bb, 'photos'), $stem);
@@ -2740,9 +2743,9 @@ return array_replace(BB_JS::spread($entry__2), ['builds' => BB_JS::call(BB_JS::g
 return $projectBySlug($slug__4);
 }])]);
 }]);
-$grouped = BB_JS::call(BB_JS::call($listed, 'map', [function ($entry__3 = null, $i__29 = null) use (&$listed) {
-return array_replace(BB_JS::spread($entry__3), ['builds' => BB_JS::call(BB_JS::get($entry__3, 'builds'), 'filter', [function ($slug__5 = null) use (&$listed, &$i__29) {
-return !BB_JS::t(BB_JS::call(BB_JS::call($listed, 'slice', [0, $i__29]), 'some', [function ($e = null) use (&$slug__5) {
+$grouped = BB_JS::call(BB_JS::call($listed, 'map', [function ($entry__3 = null, $i__28 = null) use (&$listed) {
+return array_replace(BB_JS::spread($entry__3), ['builds' => BB_JS::call(BB_JS::get($entry__3, 'builds'), 'filter', [function ($slug__5 = null) use (&$listed, &$i__28) {
+return !BB_JS::t(BB_JS::call(BB_JS::call($listed, 'slice', [0, $i__28]), 'some', [function ($e = null) use (&$slug__5) {
 return BB_JS::call(BB_JS::get($e, 'builds'), 'includes', [$slug__5]);
 }]));
 }])]);
@@ -2762,16 +2765,16 @@ return $projectBySlug($slug__6);
 }]);
 $single = BB_JS::eq(BB_JS::get($builds__3, 'length'), 1);
 $tuning = (BB_JS::t(BB_JS::get(BB_JS::get($entry__5, 'tuning'), 'length')) ? BB_JS::get($entry__5, 'tuning') : null);
-return array_replace(BB_JS::spread($entry__5), ['builds' => $builds__3, 'brand' => BB_JS::get(BB_JS::get($builds__3, 0), 'brand'), 'styles' => array_merge(BB_JS::iter(BB_JS::set(BB_JS::call(BB_JS::call($builds__3, 'map', [function ($b__7 = null) {
-return BB_JS::get($b__7, 'style');
-}]), 'filter', [BB_JS::fn('Boolean')])))), 'tuning' => ($tuning ?? (BB_JS::t(BB_JS::get(BB_JS::get(BB_JS::get($builds__3, 0), 'works'), 'length')) ? [['', BB_JS::get(BB_JS::get($builds__3, 0), 'works')]] : [])), 'specs' => (BB_JS::t($single) ? BB_JS::get(BB_JS::get($builds__3, 0), 'specs') : []), 'gallery' => (BB_JS::t($single) ? BB_JS::get(BB_JS::get($builds__3, 0), 'gallery') : BB_JS::call($builds__3, 'flatMap', [function ($b__8 = null) use (&$BEST) {
-return BB_JS::call(BB_JS::get($b__8, 'gallery'), 'slice', [0, $BEST]);
-}])), 'cover' => BB_JS::get(BB_JS::get(BB_JS::get($builds__3, 0), 'gallery'), 0), 'photos' => BB_JS::call($builds__3, 'reduce', [function ($sum__1 = null, $b__9 = null) {
-return BB_JS::add($sum__1, BB_JS::get(BB_JS::get($b__9, 'gallery'), 'length'));
-}, 0]), 'tuningCount' => (BB_JS::t($_t105 = BB_JS::call(($tuning ?? []), 'reduce', [function ($sum__2 = null, $_p106 = null) {
-$items__5 = BB_JS::get($_p106, 1);
+return array_replace(BB_JS::spread($entry__5), ['builds' => $builds__3, 'brand' => BB_JS::get(BB_JS::get($builds__3, 0), 'brand'), 'styles' => array_merge(BB_JS::iter(BB_JS::set(BB_JS::call(BB_JS::call($builds__3, 'map', [function ($b__8 = null) {
+return BB_JS::get($b__8, 'style');
+}]), 'filter', [BB_JS::fn('Boolean')])))), 'tuning' => ($tuning ?? (BB_JS::t(BB_JS::get(BB_JS::get(BB_JS::get($builds__3, 0), 'works'), 'length')) ? [['', BB_JS::get(BB_JS::get($builds__3, 0), 'works')]] : [])), 'specs' => (BB_JS::t($single) ? BB_JS::get(BB_JS::get($builds__3, 0), 'specs') : []), 'gallery' => (BB_JS::t($single) ? BB_JS::get(BB_JS::get($builds__3, 0), 'gallery') : BB_JS::call($builds__3, 'flatMap', [function ($b__9 = null) use (&$BEST) {
+return BB_JS::call(BB_JS::get($b__9, 'gallery'), 'slice', [0, $BEST]);
+}])), 'cover' => BB_JS::get(BB_JS::get(BB_JS::get($builds__3, 0), 'gallery'), 0), 'photos' => BB_JS::call($builds__3, 'reduce', [function ($sum__1 = null, $b__10 = null) {
+return BB_JS::add($sum__1, BB_JS::get(BB_JS::get($b__10, 'gallery'), 'length'));
+}, 0]), 'tuningCount' => (BB_JS::t($_t113 = BB_JS::call(($tuning ?? []), 'reduce', [function ($sum__2 = null, $_p114 = null) {
+$items__5 = BB_JS::get($_p114, 1);
 return BB_JS::add($sum__2, BB_JS::get($items__5, 'length'));
-}, 0])) ? $_t105 : BB_JS::get(BB_JS::get(BB_JS::get($builds__3, 0), 'works'), 'length'))]);
+}, 0])) ? $_t113 : BB_JS::get(BB_JS::get(BB_JS::get($builds__3, 0), 'works'), 'length'))]);
 }]);
 $modelBySlug = function ($slug__7 = null) use (&$models) {
 return BB_JS::call($models, 'find', [function ($m__7 = null) use (&$slug__7) {
@@ -2780,13 +2783,13 @@ return BB_JS::eq(BB_JS::get($m__7, 'slug'), $slug__7);
 };
 $modelOfBuild = function ($slug__8 = null) use (&$models) {
 return BB_JS::call($models, 'find', [function ($m__8 = null) use (&$slug__8) {
-return BB_JS::call(BB_JS::get($m__8, 'builds'), 'some', [function ($b__10 = null) use (&$slug__8) {
-return BB_JS::eq(BB_JS::get($b__10, 'slug'), $slug__8);
+return BB_JS::call(BB_JS::get($m__8, 'builds'), 'some', [function ($b__11 = null) use (&$slug__8) {
+return BB_JS::eq(BB_JS::get($b__11, 'slug'), $slug__8);
 }]);
 }]);
 };
-$bbText = function ($key__4 = null, $text__2 = null) use (&$bb) {
-return (BB_JS::get(BB_JS::get($bb, 'texts'), $key__4) ?? $text__2);
+$bbText = function ($key__4 = null, $text__1 = null) use (&$bb) {
+return (BB_JS::get(BB_JS::get($bb, 'texts'), $key__4) ?? $text__1);
 };
 $base = BB_JS::get($bb, 'base');
 $assets = BB_JS::get($bb, 'assets');
@@ -2907,4 +2910,5 @@ $processFaq = BB_JS::get($bb, 'processFaq');
 $serviceFaq = BB_JS::get($bb, 'serviceFaq');
 $styleFaq = BB_JS::get($bb, 'styleFaq');
 $stockFaq = BB_JS::get($bb, 'stockFaq');
+$seoTexts = ['harley-davidson-sportster' => ['title' => 'Кастом Harley-Davidson Sportster: проекты и тюнинг — Brobobber', 'description' => 'Тюнинг Harley-Davidson Sportster в мастерской Brobobber в Москве: проекты с фото, от небольших доработок до полной пересборки. Посадка, покраска, свет, выхлоп и ходовая.'], 'harley-davidson-sportster-883' => ['title' => 'Harley-Davidson Sportster 883: чёрный боббер — Brobobber', 'description' => 'Кастом Harley-Davidson Sportster 883: покраска в чёрный глянец, укороченные крылья, выхлоп Vance & Hines, прямой руль, LED-оптика и резина Avon Cobra. Фото проекта.'], 'harley-davidson-sportster-1200-2019' => ['title' => 'Harley-Davidson Sportster 1200 2019: покраска и новый свет — Brobobber', 'description' => 'Доработка Harley-Davidson Sportster 1200 2019 года: покрасили бак и боковые крышки, поменяли руль, поставили белобокую резину и новый свет, сделали полное ТО и детейлинг.'], 'harley-davidson-sportster-883-2008' => ['title' => 'Боббер из Harley-Davidson Sportster 883 2008 года — Brobobber', 'description' => 'Sportster 883 2008 года переделали в боббер: руль-палка, выхлоп Vance & Hines, заднее крыло своего изготовления, лифт бака, сиденье в ромб на пружинах. Фото проекта и список работ.'], 'harley-davidson-48-nardo-gray' => ['title' => 'Harley-Davidson 48 в цвете Nardo Gray: кастом-боббер — Brobobber', 'description' => 'Harley-Davidson 48 Nardo Gray: разобрали и покрасили больше 50 деталей, поставили прямой руль, сиденье-боббер в ромб, выхлоп Vance & Hines, LED-оптику и форварды. Фото проекта.'], 'harley-davidson-sportster-1200-full-back' => ['title' => 'Harley-Davidson Sportster 1200 Full Back: фото кастома — Brobobber', 'description' => 'Sportster 1200 Full Back переделывали ради удобства: перенесли спидометр, поставили беспроводную зарядку, обновили свет и заднюю часть, доработали раму и посадку. Фото проекта.'], 'harley-davidson-1200-roadster' => ['title' => 'Harley-Davidson 1200 Roadster в матовом синем цвете — Brobobber', 'description' => 'Кастом Harley-Davidson 1200 Roadster: матовый синий цвет, руль Z-bar, выхлоп Vance & Hines, своё заднее крыло, сиденье на пружинах, сигнализация с бесключевым доступом.'], 'harley-davidson-forty-eight-white' => ['title' => 'Harley-Davidson Sportster 1200 White: молочный боббер — Brobobber', 'description' => 'Sportster 1200 2015 года после полной пересборки: бак в молочном цвете, выхлоп Vance & Hines Shortshot, сиденье-боббер на пружинах, перебранная вилка и новые амортизаторы.'], 'harley-davidson-scrambler' => ['title' => 'Скремблер Harley-Davidson с оранжевым баком — Brobobber', 'description' => 'Скремблер на базе Harley-Davidson: увеличенные клиренс и ход подвески, руль Z-bar, эндуро-подножки, решётка на фаре, выхлоп Vance & Hines Shortshot, золотая цепь. Фото проекта.'], 'harley-davidson-sportster-48-2026' => ['title' => 'Harley-Davidson Sportster 48: перекраска и низкая посадка — Brobobber', 'description' => 'Комплексный тюнинг Harley-Davidson Sportster 48: полная перекраска, заниженная посадка, кастомное седло, новый руль и выхлоп, переделанная проводка, поворотники со стоп-габаритом.'], 'suzuki-boulevard' => ['title' => 'Тюнинг Suzuki Boulevard M50 и M109R: проекты — Brobobber', 'description' => 'Тюнинг Suzuki Boulevard в мастерской Brobobber в Москве: проекты M50 и M109R с фото. Покраска и аэрография, пневмоподвеска, заднее колесо 300 мм, свой выхлоп и электроника.'], 'suzuki-boulevard-m50' => ['title' => 'Suzuki Boulevard M50: чёрный боббер для дальних поездок — Brobobber', 'description' => 'Чёрный боббер на базе Suzuki Boulevard M50, работали почти 8 месяцев: аэрография, состаренные кожаные сумки, видеорегистраторы, GPS-метки и датчики слепых зон. Фото проекта.'], 'suzuki-boulevard-m109r' => ['title' => 'Suzuki Boulevard M109R с задним колесом 300 мм — Brobobber', 'description' => 'Кастом Suzuki Boulevard M109R: заднее колесо 300 мм, пневмоподвеска, выхлоп BROBOBBER, фара Ducati Diavel, пластик из США, зеркала Rizoma и полная покраска. Фото проекта.'], 'triumph-bonneville' => ['title' => 'Кастом Triumph Bonneville Bobber и T100: проекты — Brobobber', 'description' => 'Тюнинг Triumph Bonneville в мастерской Brobobber в Москве: проекты на Bobber и T100 с фото. Свой выхлоп или ZARD, прошивка на стенде, сиденья, покраска, свет Motogadget и Rizoma.'], 'triumph-bonneville-bobber' => ['title' => 'Triumph Bonneville Bobber Black: кастом с фото — Brobobber', 'description' => 'Кастом Triumph Bonneville Bobber Black: выхлоп BROBOBBER, короткие крылья, сиденье с подогревом, прямой руль с поворотниками Motogadget, чёрные глянцевые диски, дуги Triumph.'], 'triumph-bonneville-t100' => ['title' => 'Triumph Bonneville T100 в стиле боббер — Brobobber', 'description' => 'Боббер на базе Triumph Bonneville T100: выхлоп BROBOBBER, короткие крылья, перешитое сиденье с подогревом, чёрный инжектор и диски, защита радиатора и картера. Фото проекта.'], 'triumph-neo-cafe' => ['title' => 'Triumph Neo Cafe: кафе-рейсер из Bonneville T100 — Brobobber', 'description' => 'Кафе-рейсер из Triumph Bonneville T100 2014 года: от донора остались двигатель, рама и бензобак. Новая геометрия рамы, выхлоп BROBOBBER, приборная панель T&T, зеркала Motogadget.'], 'triumph-bobber-total-black' => ['title' => 'Triumph Bonneville Bobber Total Black: чёрный кастом — Brobobber', 'description' => 'Полностью чёрный Triumph Bonneville Bobber: выхлоп ZARD с керамическим покрытием, сиденье в алькантаре, короткие крылья, круговой видеорегистратор, прошивка на стенде.'], 'kastomizaciya' => ['title' => 'Кастомизация мотоциклов в Москве — мастерская Brobobber', 'description' => 'Кастомизация мотоциклов под владельца: дизайн-проект, обвес, посадка, свет, выхлоп, покраска и аэрография. Есть примеры работ с фото. Пришлите модель и идею, посчитаем стоимость.']];
 return ['App' => $App];

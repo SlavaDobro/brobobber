@@ -3,7 +3,7 @@ import { projects } from '$lib/site/data.js'
 import { models, modelBySlug, modelOfBuild } from '$lib/site/models.js'
 
 // A model page lives at the model's slug. The old project addresses (/proekty/<build>) still work:
-// they open the model page with that build picked, and point search engines to the model address.
+// they open the model page with that build picked, with a title and a heading of their own.
 export const entries = () => [...new Set([...models.map(m => m.slug), ...projects.map(p => p.slug)])].map(slug => ({ slug }))
 
 export function load({ params }) {

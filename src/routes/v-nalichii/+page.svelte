@@ -83,7 +83,7 @@
               {#if bike.photos.length > 1}
                 <div class="frames" role="group" aria-label="Фото">
                   {#each bike.photos as photo, j}
-                    <button class:on={j === n} aria-label={`Фото ${j + 1}`} aria-pressed={j === n} onclick={() => frame[bike.slug] = j}><Photo base={photo} sizes="110px" cover /></button>
+                    <button class:on={j === n} aria-label={`Фото ${j + 1}`} aria-pressed={j === n} onclick={() => frame[bike.slug] = j}><Photo base={photo} alt={`${bike.name}, фото ${j + 1}`} sizes="110px" cover /></button>
                   {/each}
                 </div>
               {/if}

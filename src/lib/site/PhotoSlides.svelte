@@ -65,7 +65,7 @@
   <div class="thumbs" role="group" aria-label="Выбрать мотоцикл">
     {#each slides as slide, i (slide.slug)}
       <button class:on={i === index} aria-label={slide.name} aria-pressed={i === index} onclick={() => show(i)}>
-        <Photo base={slide.stem} sizes="120px" cover />
+        <Photo base={slide.stem} alt={slide.name} sizes="120px" cover />
       </button>
     {/each}
   </div>

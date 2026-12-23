@@ -28,7 +28,7 @@
 
 <svelte:head>
   <title>Проекты по моделям — Brobobber</title>
-  <meta name="description" content="Проекты мастерской Brobobber по моделям: Harley-Davidson Sportster, Triumph Bonneville, Fat Boy, V-Rod, Rocket 3 R и другие. Фото всех сборок и список тюнинга для каждой модели." />
+  <meta name="description" content="Проекты мастерской Brobobber по моделям: Harley-Davidson Sportster, Triumph Bonneville, Fat Boy, V-Rod, Rocket 3 R и другие. Фото сборок и список тюнинга для каждой модели." />
 </svelte:head>
 
 <section class="archive">
@@ -36,12 +36,12 @@
     <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span aria-hidden="true">/</span></nav>
     <div class="intro">
       <div>
-        <span class="kicker">Архив по моделям</span>
-        <h1 class="h1">Наши проекты</h1>
-        <p class="lead">Проекты на одной модели собраны в одну карточку. Внутри фото всех мотоциклов и список того, что мы делали с этой моделью.</p>
+        <span class="kicker">Примеры работ</span>
+        <h1 class="h1">Наши лучшие проекты</h1>
+        <p class="lead">За 10 с лишним лет мы сделали больше 100 проектов. Здесь собраны лучшие из них по моделям. Внутри фото мотоциклов и список того, что мы делали с каждой моделью.</p>
       </div>
-      <div class="registry" aria-label="Архив в цифрах">
-        <Odometer value={String(projects.length)} label={plural(projects.length, ['мотоцикл в архиве', 'мотоцикла в архиве', 'мотоциклов в архиве'])} />
+      <div class="registry" aria-label="Проекты на сайте в цифрах">
+        <Odometer value={String(projects.length)} label={plural(projects.length, ['мотоцикл на сайте', 'мотоцикла на сайте', 'мотоциклов на сайте'])} />
         <Odometer value={String(models.length)} label={plural(models.length, ['модель', 'модели', 'моделей'])} />
         <Odometer value={String(brands.length)} label={plural(brands.length, ['марка', 'марки', 'марок'])} />
       </div>
