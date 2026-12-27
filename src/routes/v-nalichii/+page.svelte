@@ -29,7 +29,7 @@
 </script>
 
 <svelte:head>
-  <title>Мотоциклы в наличии — Brobobber</title>
+  <title>Мотоциклы в продаже — Brobobber</title>
   <meta name="description" content="Мотоциклы, которые можно купить в мастерской Brobobber в Москве: новые проекты мастерской и мотоциклы на комиссии. Фото, пробег, цена, гарантия и где посмотреть." />
 </svelte:head>
 
@@ -37,7 +37,7 @@
   <div class="wrap garage-grid">
     <div class="copy">
       <nav class="crumbs" aria-label="Вы здесь"><a href="{base}/">Главная</a><span aria-hidden="true">/</span></nav>
-      <h1 class="h1">Мотоциклы в наличии</h1>
+      <h1 class="h1">Мотоциклы в продаже</h1>
       <p class="lead">Новые проекты мастерской и мотоциклы на комиссии. На каждой карточке видно, где стоит мотоцикл и какая на него гарантия.</p>
       <div class="actions">
         <a class="btn btn-signal" href="#zayavka">Спросить о мотоцикле</a>
@@ -49,7 +49,7 @@
     <aside class="board" aria-label="Сейчас в гараже">
       <span class="rivets" aria-hidden="true"></span>
       <span class="board-title">Гараж · учёт</span>
-      <Odometer value={String(live.length)} label={plural(live.length, ['мотоцикл в наличии', 'мотоцикла в наличии', 'мотоциклов в наличии'])} />
+      <Odometer value={String(live.length)} label={plural(live.length, ['мотоцикл в продаже', 'мотоцикла в продаже', 'мотоциклов в продаже'])} />
       <ul class="tally">
         {#each Object.entries(stockKinds) as [key, item]}{#if count(key)}<li><span class={`dot ${key}`}></span>{item.short}<b>{count(key)}</b></li>{/if}{/each}
         {#if sold.length}<li class="sold-row"><span class="dot sold"></span>Продано<b>{sold.length}</b></li>{/if}

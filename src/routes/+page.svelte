@@ -143,8 +143,8 @@
 <section class="section sale">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="h2">Мотоциклы в наличии</h2>
-      <a class="link-steel" href="{base}/v-nalichii">Все мотоциклы в наличии</a>
+      <h2 class="h2">Мотоциклы в продаже</h2>
+      <a class="link-steel" href="{base}/v-nalichii">Все мотоциклы в продаже</a>
     </div>
     <StockTeaser />
   </div>

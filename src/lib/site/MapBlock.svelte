@@ -19,7 +19,7 @@
         <a class="btn btn-line" href={mapLinks.dgis} target="_blank" rel="noopener">2ГИС</a>
         <a class="btn btn-line" href={mapLinks.google} target="_blank" rel="noopener">Google Maps</a>
       </div>
-      <p class="channel">Новые проекты и мотоциклы в наличии — в <a class="link-steel" href={contacts.channel.href} target="_blank" rel="noopener">Telegram-канале {contacts.channel.handle}</a></p>
+      <p class="channel">Новые проекты и мотоциклы в продаже — в <a class="link-steel" href={contacts.channel.href} target="_blank" rel="noopener">Telegram-канале {contacts.channel.handle}</a></p>
     </div>
     <div class="frame">
       {#if showMap}

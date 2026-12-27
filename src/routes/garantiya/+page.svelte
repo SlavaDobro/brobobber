@@ -70,7 +70,7 @@
         </li>
       {/each}
     </ul>
-    <a class="link-steel to-stock" href="{base}/v-nalichii">Мотоциклы в наличии</a>
+    <a class="link-steel to-stock" href="{base}/v-nalichii">Мотоциклы в продаже</a>
   </div>
 </section>
 

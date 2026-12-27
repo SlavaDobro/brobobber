@@ -7,6 +7,7 @@
   import Shutter from '$lib/site/Shutter.svelte'
   import RequestForm from '$lib/site/RequestForm.svelte'
   import MapBlock from '$lib/site/MapBlock.svelte'
+  import NewYear from '$lib/site/NewYear.svelte'
 
   let { children } = $props()
   /** @type {Shutter} */
@@ -63,6 +64,7 @@
 <a class="skip-link" href="#content">Перейти к содержанию</a>
 <Header />
 <Shutter bind:this={shutter} />
+<NewYear />
 
 <main id="content">
   {@render children()}
@@ -70,4 +72,5 @@
 
 <RequestForm topic={page.data?.topic ?? ''} title={page.data?.requestTitle} />
 {#if !route.startsWith('/kontakty')}<MapBlock />{/if}
+<NewYear foot />
 <Footer />

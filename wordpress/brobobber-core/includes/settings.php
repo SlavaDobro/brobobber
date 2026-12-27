@@ -18,6 +18,7 @@ function bbc_tabs() {
 		'videos'   => 'Ролики',
 		'telegram' => 'Telegram',
 		'cookies'  => 'Куки и счётчики',
+		'newyear'  => 'Новый год',
 	);
 	return get_option( 'bbc_import_done' ) ? $tabs : $tabs + array( 'import' => 'Импорт' );
 }
@@ -224,6 +225,9 @@ function bbc_settings_page() {
 		foreach ( bbc_cookies_fields() as $field ) {
 			bbc_render_field( $field, in_array( $field[0], array( 'title', 'banner', 'about' ), true ) ? $shown[ $field[0] ] : ( $saved[ $field[0] ] ?? '' ), 'bbc' );
 		}
+	} elseif ( 'newyear' === $tab ) {
+		echo '<p>Гирлянда из мотоциклетных фонарей, номер с годом и снег на всех страницах сайта. Показываются с 1 декабря по 14 января, в остальные дни их нет, даже если стоит «Включено».</p>';
+		bbc_render_field( array( 'newyear', 'select', 'Новогоднее оформление', array( '1' => 'Включено', '0' => 'Выключено' ) ), bbc_newyear() ? '1' : '0', 'bbc' );
 	}
 	submit_button( 'Сохранить' );
 	echo '</form></div>';
@@ -273,6 +277,8 @@ add_action(
 			update_option( 'bbc_promo', $promo );
 		} elseif ( 'cookies' === $tab ) {
 			bbc_cookies_save( $clean( bbc_cookies_fields() ), $input );
+		} elseif ( 'newyear' === $tab ) {
+			update_option( 'bbc_newyear', '0' === ( $input['newyear'] ?? '1' ) ? '0' : '1' );
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=brobobber&tab=' . $tab . '&saved=1' ) );
 		exit;

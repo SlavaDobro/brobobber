@@ -429,8 +429,8 @@ function bbc_import_menu( $pages ) {
 			array( 'page', $pages['o-nas'], 'О нас' ),
 			array( 'archive', 'bb_service', 'Услуги' ),
 			array( 'archive', 'bb_style', 'Мотоциклы' ),
+			array( 'page', $pages['v-nalichii'], 'В продаже' ),
 			array( 'archive', 'bb_project', 'Наши проекты' ),
-			array( 'page', $pages['v-nalichii'], 'В наличии' ),
 			array( 'page', $pages['process'], 'Процесс' ),
 			array( 'page', $pages['kontakty'], 'Контакты' ),
 		);
@@ -447,6 +447,85 @@ function bbc_import_menu( $pages ) {
 	$locations['primary'] = $id;
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
+
+/** Address of a menu item inside the site, without the closing slash. */
+function bbc_menu_path( $item ) {
+	return untrailingslashit( (string) wp_parse_url( $item->url, PHP_URL_PATH ) );
+}
+
+/**
+ * Version 2.6.3: the bikes for sale get their own item in the main menu, right after "Мотоциклы".
+ * Runs once, so an item that the owner deletes later stays deleted.
+ */
+function bbc_menu_sale_item() {
+	if ( get_option( 'bbc_menu_sale' ) || ! get_option( 'bbc_import_done' ) ) {
+		return;
+	}
+	$menu = (int) ( get_nav_menu_locations()['primary'] ?? 0 );
+	$page = get_page_by_path( 'v-nalichii' );
+	if ( ! $menu || ! wp_get_nav_menu_object( $menu ) || ! $page || 'publish' !== $page->post_status ) {
+		return;
+	}
+	// add_option() succeeds for one visitor only: two at once cannot add the item twice.
+	if ( ! add_option( 'bbc_menu_sale', BBC_VERSION ) ) {
+		return;
+	}
+
+	// The page itself is now called "Мотоциклы в продаже": one answer on the site names it.
+	$service = get_page_by_path( 'dopolnitelnye', OBJECT, 'bb_service' );
+	$faq     = $service ? bbc_meta( $service->ID, 'faq', array() ) : array();
+	if ( is_array( $faq ) && false !== strpos( (string) wp_json_encode( $faq, JSON_UNESCAPED_UNICODE ), '«Мотоциклы в наличии»' ) ) {
+		array_walk_recursive(
+			$faq,
+			static function ( &$text ) {
+				$text = is_string( $text ) ? str_replace( '«Мотоциклы в наличии»', '«Мотоциклы в продаже»', $text ) : $text;
+			}
+		);
+		update_post_meta( $service->ID, '_bb_faq', wp_slash( $faq ) );
+	}
+
+	$items = (array) wp_get_nav_menu_items( $menu );
+	$after = null;
+	foreach ( $items as $item ) {
+		if ( ( 'page' === $item->object && (int) $item->object_id === $page->ID ) || '/v-nalichii' === substr( bbc_menu_path( $item ), -11 ) ) {
+			if ( 'В наличии' === $item->title ) {
+				wp_update_post( array( 'ID' => $item->ID, 'post_title' => 'В продаже' ) );
+			}
+			return;
+		}
+		if ( ! $item->menu_item_parent && '/motocikly' === substr( bbc_menu_path( $item ), -10 ) ) {
+			$after = $item;
+		}
+	}
+
+	$place = $items ? max( wp_list_pluck( $items, 'menu_order' ) ) : 0;
+	if ( $after ) {
+		$place = $after->menu_order;
+		foreach ( $items as $item ) { // Its own sub-items stay with it.
+			if ( (int) $item->menu_item_parent === (int) $after->ID ) {
+				$place = max( $place, $item->menu_order );
+			}
+		}
+		foreach ( $items as $item ) {
+			if ( $item->menu_order > $place ) {
+				wp_update_post( array( 'ID' => $item->ID, 'menu_order' => $item->menu_order + 1 ) );
+			}
+		}
+	}
+	wp_update_nav_menu_item(
+		$menu,
+		0,
+		array(
+			'menu-item-title'     => 'В продаже',
+			'menu-item-type'      => 'post_type',
+			'menu-item-object'    => 'page',
+			'menu-item-object-id' => $page->ID,
+			'menu-item-position'  => $place + 1,
+			'menu-item-status'    => 'publish',
+		)
+	);
+}
+add_action( 'init', 'bbc_menu_sale_item', 30 );
 
 // If the theme is activated after the import, it still gets the main menu.
 add_action(

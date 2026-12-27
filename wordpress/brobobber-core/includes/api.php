@@ -310,7 +310,7 @@ function bbc_nav() {
 		}
 	}
 	if ( ! $items ) {
-		foreach ( array( '/o-nas' => 'О нас', '/uslugi' => 'Услуги', '/motocikly' => 'Мотоциклы', '/proekty' => 'Наши проекты', '/v-nalichii' => 'В наличии', '/process' => 'Процесс', '/kontakty' => 'Контакты' ) as $href => $label ) {
+		foreach ( array( '/o-nas' => 'О нас', '/uslugi' => 'Услуги', '/motocikly' => 'Мотоциклы', '/v-nalichii' => 'В продаже', '/proekty' => 'Наши проекты', '/process' => 'Процесс', '/kontakty' => 'Контакты' ) as $href => $label ) {
 			$items[] = array( 'href' => $href, 'label' => $label );
 		}
 	}
@@ -665,6 +665,7 @@ function bbc_build_content() {
 			'widget' => 'https://yandex.ru/map-widget/v1/?z=15&text=' . $query,
 		),
 		'nav'        => bbc_nav(),
+		'newYear'    => bbc_newyear(),
 		'services'   => $services,
 		'styles'     => $styles,
 		'projects'   => $projects,
@@ -691,6 +692,11 @@ function bbc_build_content() {
 		'texts'      => bbc_changed_texts(),
 		'photos'     => $photos->all(),
 	);
+}
+
+/** New Year decoration: on unless switched off on the "Новый год" tab. */
+function bbc_newyear() {
+	return '0' !== (string) get_option( 'bbc_newyear', '1' );
 }
 
 /** Content with a cache that lives until something is edited. */

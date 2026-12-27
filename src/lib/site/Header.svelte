@@ -8,6 +8,10 @@
   import { Menu, X, ChevronDown, Phone, LayoutGrid, Wrench, Send, Clock, MapPin as Pin, House, Users, Motorbike, Tag, Route, MapPin } from '@lucide/svelte'
   import Logo from './Logo.svelte'
   import { nav, services, styles, contacts, mapLinks } from './data.js'
+  import { stock } from './stock.js'
+
+  /** How many bikes are for sale: the number beside that section in both menus. */
+  const onSale = stock.filter(bike => bike.status === 'sale').length
 
   /** Phone menu: each section gets its own icon inside the hex nut from the logo. */
   /** @type {Record<string, typeof House>} */
@@ -94,7 +98,7 @@
             {/if}
           </div>
         {:else}
-          <a href={base + item.href} class:active={active(item.href)}>{item.label}</a>
+          <a href={base + item.href} class:active={active(item.href)}>{item.label}{#if item.href === '/v-nalichii' && onSale}<span class="count"><span class="sr-only">, мотоциклов: </span>{onSale}</span>{/if}</a>
         {/if}
       {/each}
     </nav>
@@ -149,7 +153,7 @@
           <span class="nut" aria-hidden="true">
             <svg viewBox="-12 -12 24 24"><polygon points="5.75,-9.96 11.5,0 5.75,9.96 -5.75,9.96 -11.5,0 -5.75,-9.96" /></svg>
             <Icon size={16} strokeWidth={2.2} />
-          </span>{item.label}
+          </span>{item.label}{#if item.href === '/v-nalichii' && onSale}<span class="count"><span class="sr-only">, мотоциклов: </span>{onSale}</span>{/if}
         </a>
       {/each}
     </nav>
@@ -186,6 +190,8 @@
   .nav a.active::after { transform: none; }
   .nav a:hover::after { transform: scale(.7); background: var(--concrete); }
   .nav a.active:hover::after { transform: none; background: var(--signal); }
+  /* Bikes for sale: their number on a red plate. */
+  .count { display: inline-grid; place-items: center; flex: none; min-width: 20px; height: 18px; margin-left: 3px; padding: 0 5px; border-radius: 3px; background: var(--signal); color: #fff; font-family: var(--display); font-weight: 700; font-stretch: 100%; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
   .has-menu { position: relative; }
   .dropdown { position: absolute; top: calc(100% + 6px); left: -8px; min-width: 240px; padding: 8px; background: var(--asphalt-2); border: 1px solid var(--rule); border-top: 2px solid var(--signal); border-radius: 0 0 6px 6px; display: grid; box-shadow: 0 20px 40px -20px #000c; }
   .dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
@@ -256,6 +262,7 @@
     .sheet-nav a.active .nut polygon { fill: var(--signal); stroke: var(--signal); }
     .sheet-nav a:not(.active):is(:hover, :active) .nut polygon { stroke: var(--signal); }
     .sheet-nav a.active { color: var(--paper); }
+    .sheet-nav .count { min-width: 34px; height: 30px; margin-left: 0; padding: 0 8px; border-radius: 4px; font-size: 18px; }
     .sheet-foot { display: flex; gap: 10px; margin-top: auto; padding-top: 24px; }
     .sheet-foot .btn { flex: 1; }
     @keyframes door { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }

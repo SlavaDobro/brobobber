@@ -27,7 +27,7 @@
   {/each}
   <li class="more">
     <div class="more-in">
-      <span class="count"><b>{live.length}</b> в наличии</span>
+      <span class="count"><b>{live.length}</b> в продаже</span>
       <p>Не нашли свой? Подберём мотоцикл на рынке под ваш проект.</p>
       <a class="btn btn-signal" href="{base}/v-nalichii">Все мотоциклы <ArrowRight size={17} /></a>
       <a class="link-steel" href={contacts.channel.href} target="_blank" rel="noopener"><Send size={14} /> Новые — в {contacts.channel.handle}</a>

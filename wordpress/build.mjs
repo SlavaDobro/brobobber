@@ -82,6 +82,7 @@ mkdirSync(`${theme}/assets/images/photos/poster`, { recursive: true })
 const poster = read('src/lib/site/ServiceBike.svelte').match(/const photo = '\/images\/photos\/poster\/([\w-]+)'/)[1]
 for (const f of ['800', '1600', 'blur'].map(size => `${poster}-${size}.webp`)) copyFileSync(`public/images/photos/poster/${f}`, `${theme}/assets/images/photos/poster/${f}`)
 copyTree('public/images/logo', `${theme}/assets/images/logo`)
+copyTree('public/images/newyear', `${theme}/assets/images/newyear`)
 mkdirSync(`${theme}/assets/video`, { recursive: true })
 for (const f of ['promo-teaser.mp4', 'promo-teaser.webp']) copyFileSync(`public/video/${f}`, `${theme}/assets/video/${f}`)
 for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png']) copyFileSync(`public/${f}`, `${theme}/assets/${f}`)

@@ -39,12 +39,15 @@ export const mapLinks = {
   widget: 'https://yandex.ru/map-widget/v1/?z=15&text=' + encodeURIComponent(`${contacts.postal}, ${contacts.address}`),
 }
 
+/** New Year garland and snow, 1 December – 14 January. In WordPress: Brobobber → «Новый год». */
+export const newYear = true
+
 export const nav = [
   { href: '/o-nas', label: 'О нас' },
   { href: '/uslugi', label: 'Услуги', menu: 'services' },
   { href: '/motocikly', label: 'Мотоциклы', menu: 'styles' },
+  { href: '/v-nalichii', label: 'В продаже' },
   { href: '/proekty', label: 'Наши проекты' },
-  { href: '/v-nalichii', label: 'В наличии' },
   { href: '/process', label: 'Процесс' },
   { href: '/kontakty', label: 'Контакты' },
 ]

@@ -15,7 +15,7 @@
   const fobs = [
     { tone: 'red', icon: Send, title: 'Мастеру в Telegram', value: `@${master.telegram}`, note: 'Фото мотоцикла и идея — быстрее всего сюда.', href: `https://t.me/${master.telegram}`, ext: true },
     { tone: 'paper', icon: Mail, title: 'Почта', value: contacts.email, note: 'Для заявок, фото и вопросов по проекту.', href: `mailto:${contacts.email}` },
-    { tone: 'dark', icon: Radio, title: 'Канал мастерской', value: contacts.channel.handle, note: 'Новые проекты, ролики и мотоциклы в наличии.', href: contacts.channel.href, ext: true },
+    { tone: 'dark', icon: Radio, title: 'Канал мастерской', value: contacts.channel.handle, note: 'Новые проекты, ролики и мотоциклы в продаже.', href: contacts.channel.href, ext: true },
     { tone: 'steel', icon: MapPin, title: 'Адрес', value: contacts.addressShort, note: `${contacts.hours}. Индекс ${contacts.postal}.`, href: mapLinks.yandex, ext: true },
   ]
 </script>

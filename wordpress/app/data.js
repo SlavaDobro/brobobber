@@ -12,6 +12,8 @@ export const faq = bb.faq
 export const reviews = bb.reviews
 export const advantages = bb.advantages
 export const projects = bb.projects
+// A plugin older than the switch says nothing: the decoration is on.
+export const newYear = bb.newYear ?? true
 
 export const projectBySlug = slug => projects.find(p => p.slug === slug)
 export const serviceBySlug = slug => services.find(s => s.slug === slug)
